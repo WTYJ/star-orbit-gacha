@@ -49,9 +49,9 @@ import {
   type UserPrefs,
 } from '../storage';
 
-export type AppTab = 'simulator' | 'analytics' | 'workshop' | 'research';
+export type AppTab = 'simulator' | 'analytics' | 'workshop' | 'research' | 'about';
 
-const VALID_TABS: ReadonlySet<string> = new Set(['simulator', 'analytics', 'workshop', 'research']);
+const VALID_TABS: ReadonlySet<string> = new Set(['simulator', 'analytics', 'workshop', 'research', 'about']);
 const CR_SIMPLIFIED_RANDOM_CHANCE = 0.04212200316174691;
 
 interface UndoEntry {
@@ -77,7 +77,7 @@ function parseLocationHash(): ParsedHash {
 }
 
 function formatLocationHash(tab: AppTab, packId: string, poolId?: string): string {
-  if (tab === 'research') return '#/research';
+  if (tab === 'research' || tab === 'about') return `#/${tab}`;
   const base = `#/${tab}/${encodeURIComponent(packId)}`;
   return poolId ? `${base}/${encodeURIComponent(poolId)}` : base;
 }

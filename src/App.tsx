@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BarChart3, History, Power, SlidersHorizontal, Sparkles, Undo2 } from 'lucide-react';
+import { BarChart3, History, Info, Power, SlidersHorizontal, Sparkles, Undo2 } from 'lucide-react';
+import { AboutView } from './components/AboutView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { GameSwitcherPopover } from './components/chrome/GameSwitcherPopover';
 import { SettingsPopover } from './components/chrome/SettingsPopover';
@@ -120,6 +121,13 @@ export function App() {
           >
             <SlidersHorizontal size={15} /> 自定义规则
           </button>
+          <button
+            type="button"
+            className={tab === 'about' ? 'active' : ''}
+            onClick={() => setTab('about')}
+          >
+            <Info size={15} /> 关于
+          </button>
         </nav>
 
         <div className="header-actions">
@@ -184,6 +192,7 @@ export function App() {
         {tab === 'analytics' && <AnalyticsView />}
         {tab === 'workshop' && <WorkshopView />}
         {tab === 'research' && <ResearchView />}
+        {tab === 'about' && <AboutView />}
         {isPackLoading && !activePack && (
           <div className="loading-shell">
             <div className="loading-spinner" />
@@ -193,10 +202,18 @@ export function App() {
       </div>
 
       <footer className="app-footer">
-        <span>星轨工坊 · 非官方抽卡模拟工具 · 数据仅保存在本地浏览器</span>
-        <button type="button" className="link-button" onClick={() => setTab('research')}>
-          官方概率出处与机制说明
-        </button>
+        <span>
+          星轨工坊 v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'} · 非官方抽卡模拟工具 · 数据仅保存在本地浏览器
+        </span>
+        <div className="footer-links">
+          <button type="button" className="link-button" onClick={() => setTab('about')}>
+            关于
+          </button>
+          <span className="footer-sep">·</span>
+          <button type="button" className="link-button" onClick={() => setTab('research')}>
+            官方概率出处与机制说明
+          </button>
+        </div>
       </footer>
 
       <nav className="mobile-bottom-nav" aria-label="移动端底部导航">

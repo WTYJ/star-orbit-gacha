@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BookOpen, Download, Settings, Upload } from 'lucide-react';
+import { BookOpen, Download, Info, Settings, Upload } from 'lucide-react';
 import { useGachaStore } from '../../state/GachaStore';
 import { downloadJson, normalizeEngineState } from '../../storage';
 
@@ -184,6 +184,18 @@ export function SettingsPopover() {
             >
               <BookOpen size={14} />
               <span>概率数据来源与机制说明</span>
+            </button>
+            <button
+              type="button"
+              className="popover-link-row"
+              style={{ marginTop: 6 }}
+              onClick={() => {
+                setTab('about');
+                setOpen(false);
+              }}
+            >
+              <Info size={14} />
+              <span>关于星轨工坊（v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'}）</span>
             </button>
           </div>
         </div>
