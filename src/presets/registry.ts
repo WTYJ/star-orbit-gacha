@@ -96,70 +96,7 @@ export const GAME_MANIFEST: PackSummary[] = [
   },
 ];
 
-export const TEMPLATE_MANIFEST: PackSummary[] = [
-  {
-    id: 'lab-arcadia',
-    title: '星港观测站 · 原创机制实验室',
-    shortTitle: '星港实验室',
-    gameLabel: '原创虚构 · 开箱即用',
-    kind: 'original',
-    themeColor: '#63d8ff',
-    poolCount: 5,
-    defaultPoolId: 'lab-up-frost',
-  },
-  {
-    id: 'ref-mihoyo-character',
-    title: '角色活动祈愿 / 角色跃迁机制参考',
-    shortTitle: '米系角色池参考',
-    gameLabel: '机制参考 · 捕获明光模板',
-    kind: 'mechanism-reference',
-    themeColor: '#6cdcff',
-    poolCount: 2,
-    defaultPoolId: 'ref-char-a',
-  },
-  {
-    id: 'ref-mihoyo-weapon',
-    title: '双 UP 武器定轨结构参考（神铸赋形）',
-    shortTitle: '双 UP 定轨参考',
-    gameLabel: '机制参考 · 武器定轨模板',
-    kind: 'mechanism-reference',
-    themeColor: '#f5c451',
-    poolCount: 1,
-    defaultPoolId: 'gw-pool',
-  },
-  {
-    id: 'ref-signal-engine',
-    title: '75% 单 UP 音擎 / 光锥结构参考',
-    shortTitle: '75% 单 UP 参考',
-    gameLabel: '机制参考 · S/A/B 标签示例',
-    kind: 'mechanism-reference',
-    themeColor: '#c4f178',
-    poolCount: 2,
-    defaultPoolId: 'zs-engine-a',
-  },
-  {
-    id: 'ref-ak-limited',
-    title: '阶梯软保底 · 权值 UP · 当期契约井参考',
-    shortTitle: '阶梯软保底+井参考',
-    gameLabel: '机制参考 · 明日方舟公开规则结构',
-    kind: 'mechanism-reference',
-    themeColor: '#ff9f68',
-    poolCount: 2,
-    defaultPoolId: 'ak-limited-now',
-  },
-  {
-    id: 'ref-spark-200',
-    title: '无硬保底 3% + 200 点当期井结构参考',
-    shortTitle: '200 井日系参考',
-    gameLabel: '井机制参考 · 蔚蓝档案结构',
-    kind: 'mechanism-reference',
-    themeColor: '#77d9ff',
-    poolCount: 1,
-    defaultPoolId: 'ba-pool',
-  },
-];
-
-export const BUILTIN_MANIFEST: PackSummary[] = [...GAME_MANIFEST, ...TEMPLATE_MANIFEST];
+export const BUILTIN_MANIFEST: PackSummary[] = [...GAME_MANIFEST];
 export const BUILTIN_IDS = new Set(BUILTIN_MANIFEST.map((m) => m.id));
 
 export function summarizePack(pack: BannerPack): PackSummary {
@@ -190,12 +127,6 @@ const loaders: Record<string, () => Promise<BannerPack>> = {
   'game-zzz': async () => (await import('./games/zzz.json')).default as unknown as BannerPack,
   'game-arknights': async () => (await import('./games/arknights.json')).default as unknown as BannerPack,
   'game-endfield': async () => (await import('./games/endfield.json')).default as unknown as BannerPack,
-  'lab-arcadia': async () => (await import('./lab')).labPack,
-  'ref-mihoyo-character': async () => (await import('./references')).refMihoyoCharacterPack,
-  'ref-mihoyo-weapon': async () => (await import('./references')).refMihoyoWeaponPack,
-  'ref-signal-engine': async () => (await import('./references')).refSignalEnginePack,
-  'ref-ak-limited': async () => (await import('./references')).refArknightsPack,
-  'ref-spark-200': async () => (await import('./references')).refSpark200Pack,
 };
 
 export async function loadPackById(id: string, customPacks: BannerPack[]): Promise<BannerPack> {

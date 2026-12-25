@@ -34,7 +34,6 @@ export function GameSwitcherPopover() {
   const activeEntry = packManifest.find((p) => p.id === activePackId);
   const gameEntries = packManifest.filter((p) => p.kind === 'game');
   const customEntries = packManifest.filter((p) => p.kind === 'custom');
-  const templateEntries = packManifest.filter((p) => p.kind !== 'game' && p.kind !== 'custom');
 
   const displayName =
     activeEntry?.gameShortName ||
@@ -152,27 +151,6 @@ export function GameSwitcherPopover() {
             </div>
           )}
 
-          {templateEntries.length > 0 && (
-            <details className="popover-details">
-              <summary>机制参考模板（{templateEntries.length}）</summary>
-              <div className="popover-list">
-                {templateEntries.map((tp) => (
-                  <button
-                    key={tp.id}
-                    type="button"
-                    className={`popover-list-item ${tp.id === activePackId ? 'active' : ''}`}
-                    onClick={() => {
-                      switchPack(tp.id);
-                      setOpen(false);
-                    }}
-                  >
-                    <strong>{tp.shortTitle}</strong>
-                    <small>{tp.gameLabel}</small>
-                  </button>
-                ))}
-              </div>
-            </details>
-          )}
         </div>
       )}
     </div>

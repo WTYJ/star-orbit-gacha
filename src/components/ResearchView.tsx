@@ -120,7 +120,7 @@ export function ResearchView() {
 
       <section className="panel-card research-table-panel">
         <div className="panel-title-row">
-          <div><h2>六款游戏官方规则矩阵（核对日期 2026-12-24）</h2><p>点击右侧「官方出处」打开公告或实时公示入口。模拟器顶部的六款正式游戏卡包均已按此矩阵建模并配齐真实角色/武器与头像；早期原创实验模板保留在卡包下拉底部。</p></div>
+          <div><h2>六款游戏官方规则矩阵（核对日期 2026-12-24）</h2><p>点击右侧「官方出处」打开公告或实时公示入口。模拟器内置的六款正式游戏卡包均已按此矩阵建模并配齐真实角色/武器与头像。</p></div>
         </div>
         <div className="table-scroll">
           <table className="data-table research-matrix">
@@ -173,7 +173,7 @@ export function ResearchView() {
           <div><code>src/engine/plugins.ts &amp; src/plugins/gameMechanics.ts</code><span>声明式插件契约（含状态 HUD、解析曲线与作用域重置）及六游戏机制实现</span></div>
           <div><code>src/engine/analytics.ts &amp; src/workers/</code><span>精确解析曲线、Web Worker 蒙特卡洛、CDF 预算反查与 20 万件稳态采样</span></div>
           <div><code>src/engine/validation.ts &amp; scripts/validate_packs.mjs</code><span>Zod Schema + 跨表引用/重复 ID/权重键严格校验与 CLI 自检</span></div>
-          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>六款正式游戏按需懒加载清单与 JSON 卡包 + 早期原创/参考模板</span></div>
+          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>六款正式游戏按需懒加载清单与 JSON 卡包</span></div>
           <div><code>src/state/GachaStore.tsx &amp; src/storage.ts</code><span>统一状态 Store、URL Hash 路由同步、撤销栈与防丢档本地持久化</span></div>
           <div><code>src/components/simulator/ &amp; src/styles/</code><span>高内聚拆分组件、零游戏硬编码 HUD 与模块化 CSS 设计体系</span></div>
           <div><code>docs/RESEARCH.md &amp; ARCHITECTURE.md</code><span>调研出处索引、公式推导与新游戏接入文档</span></div>
@@ -195,7 +195,7 @@ export function ResearchView() {
       </section>
 
       <div className="disclaimer-box">
-        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星等厂商无关联。六款正式游戏卡包依据 2026-12-24 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设；早期原创实验室与机制参考模板保留在模板下拉菜单中。抽卡模拟结果不构成消费建议，请理性消费。
+        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星等厂商无关联。六款正式游戏卡包依据 2026-12-24 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设。抽卡模拟结果不构成消费建议，请理性消费。
       </div>
     </div>
   );
