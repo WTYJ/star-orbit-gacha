@@ -161,7 +161,7 @@ export interface MonteCarloResult {
   closedRate: number;
   meanAchievedPulls: number;
   stdAchievedPulls: number;
-  quantiles: { p50?: number; p75?: number; p90?: number; p95?: number; p99?: number };
+  quantiles: { p25?: number; p50?: number; p75?: number; p90?: number; p95?: number; p99?: number };
   currency: { currencyId: string; perPull: number; mean: number; p50: number; p90: number; p95: number };
   meanSparkExchanges: number;
   sparkUsageRate: number;
@@ -337,20 +337,30 @@ export function runMonteCarlo(
     }
   }
 
+  // 无条件分位数：按全部 trials 计算（而非仅按达成样本），与滑块达成率 CDF 严格一致！
   const targetCum = (q: number): number | undefined => {
     if (achieved === 0) return undefined;
-    const threshold = Math.ceil(achieved * q);
+    const threshold = Math.ceil(trials * q);
+    if (achieved < threshold) return undefined;
     let acc = 0;
     for (let p = 1; p <= maxPulls; p += 1) {
       acc += pullAt[p];
       if (acc >= threshold) return p;
     }
-    return maxPulls;
+    return undefined;
   };
 
-  // 构建累计达成概率序列（<=600 全保留，超出则按步长采样，保证端点精确）
+  let maxObserved = 0;
+  for (let p = maxPulls; p >= 1; p -= 1) {
+    if (pullAt[p] > 0) {
+      maxObserved = p;
+      break;
+    }
+  }
+
+  // 构建累计达成概率序列（<=1500 全保留，确保与分位数精确一致）
   const cdf: Array<{ units: number; rate: number }> = [];
-  const cdfStep = maxPulls <= 600 ? 1 : Math.ceil(maxPulls / 400);
+  const cdfStep = maxPulls <= 1500 ? 1 : Math.ceil(maxPulls / 600);
   let cumCount = 0;
   for (let p = 1; p <= maxPulls; p += 1) {
     cumCount += pullAt[p];
@@ -359,14 +369,16 @@ export function runMonteCarlo(
     }
   }
 
+  // 直方图范围裁剪至实际有样本的最大抽数（消除大段空白死区），让柱状图铺满画布且精度更高
+  const histEnd = Math.max(1, maxObserved > 0 ? maxObserved : maxPulls);
   const widthCandidates = [1, 2, 5, 10, 20, 25, 50, 100];
   const bucketWidth =
-    (maxPulls <= 36 ? 1 : widthCandidates.find((width) => width >= 5 && Math.ceil(maxPulls / width) <= 36)) ||
-    Math.ceil(maxPulls / 30 / 50) * 50;
-  const bucketCount = Math.ceil(maxPulls / bucketWidth);
+    (histEnd <= 36 ? 1 : widthCandidates.find((width) => width >= 5 && Math.ceil(histEnd / width) <= 36)) ||
+    Math.ceil(histEnd / 30 / 50) * 50;
+  const bucketCount = Math.ceil(histEnd / bucketWidth);
   const histogram = Array.from({ length: bucketCount }, (_, index) => {
     const start = index * bucketWidth + 1;
-    const end = Math.min(maxPulls, (index + 1) * bucketWidth);
+    const end = Math.min(histEnd, (index + 1) * bucketWidth);
     let count = 0;
     for (let p = start; p <= end; p += 1) count += pullAt[p];
     return { start, end, count, ratio: count / trials };
@@ -374,9 +386,12 @@ export function runMonteCarlo(
 
   const mean = achieved > 0 ? achievedSum / achieved : 0;
   const variance = achieved > 1 ? Math.max(0, achievedSquareSum / achieved - mean * mean) : 0;
-  const q50 = targetCum(0.5) ?? maxPulls;
-  const q90 = targetCum(0.9) ?? maxPulls;
-  const q95 = targetCum(0.95) ?? maxPulls;
+  const q25 = targetCum(0.25);
+  const q50 = targetCum(0.5);
+  const q75 = targetCum(0.75);
+  const q90 = targetCum(0.9);
+  const q95 = targetCum(0.95);
+  const q99 = targetCum(0.99);
   const eq = pool.pricingEquivalent || { currencyId: pack.pricing.currencyId, perUnit: pack.pricing.perPull };
   const perPull = eq.perUnit;
 
@@ -446,19 +461,20 @@ export function runMonteCarlo(
     meanAchievedPulls: mean,
     stdAchievedPulls: Math.sqrt(variance),
     quantiles: {
-      p50: targetCum(0.5),
-      p75: targetCum(0.75),
-      p90: targetCum(0.9),
-      p95: targetCum(0.95),
-      p99: targetCum(0.99),
+      p25: q25,
+      p50: q50,
+      p75: q75,
+      p90: q90,
+      p95: q95,
+      p99: q99,
     },
     currency: {
       currencyId: eq.currencyId,
       perPull,
       mean: mean * perPull,
-      p50: q50 * perPull,
-      p90: q90 * perPull,
-      p95: q95 * perPull,
+      p50: (q50 ?? maxPulls) * perPull,
+      p90: (q90 ?? maxPulls) * perPull,
+      p95: (q95 ?? maxPulls) * perPull,
     },
     meanSparkExchanges: totalSparks / trials,
     sparkUsageRate: sparkUsedTrials / trials,
@@ -610,30 +626,40 @@ export function runComboMonteCarlo(
 
   const targetCum = (q: number): number | undefined => {
     if (achieved === 0) return undefined;
-    const threshold = Math.ceil(achieved * q);
+    const threshold = Math.ceil(trials * q);
+    if (achieved < threshold) return undefined;
     let acc = 0;
     for (let p = 1; p <= maxPulls; p += 1) {
       acc += pullAt[p];
       if (acc >= threshold) return p;
     }
-    return maxPulls;
+    return undefined;
   };
 
+  let maxObserved = 0;
+  for (let p = maxPulls; p >= 1; p -= 1) {
+    if (pullAt[p] > 0) {
+      maxObserved = p;
+      break;
+    }
+  }
+
   const cdf: Array<{ units: number; rate: number }> = [];
-  const cdfStep = maxPulls <= 600 ? 1 : Math.ceil(maxPulls / 400);
+  const cdfStep = maxPulls <= 1500 ? 1 : Math.ceil(maxPulls / 600);
   let cumCount = 0;
   for (let p = 1; p <= maxPulls; p += 1) {
     cumCount += pullAt[p];
     if (p === 1 || p === maxPulls || p % cdfStep === 0) cdf.push({ units: p, rate: cumCount / trials });
   }
 
+  const histEnd = Math.max(1, maxObserved > 0 ? maxObserved : maxPulls);
   const widthCandidates = [5, 10, 20, 25, 50, 100];
   const bucketWidth =
-    widthCandidates.find((w) => Math.ceil(maxPulls / w) <= 36) || Math.ceil(maxPulls / 30 / 50) * 50;
-  const bucketCount = Math.ceil(maxPulls / bucketWidth);
+    widthCandidates.find((w) => Math.ceil(histEnd / w) <= 36) || Math.ceil(histEnd / 30 / 50) * 50;
+  const bucketCount = Math.ceil(histEnd / bucketWidth);
   const histogram = Array.from({ length: bucketCount }, (_, i) => {
     const start = i * bucketWidth + 1;
-    const end = Math.min(maxPulls, (i + 1) * bucketWidth);
+    const end = Math.min(histEnd, (i + 1) * bucketWidth);
     let count = 0;
     for (let p = start; p <= end; p += 1) count += pullAt[p];
     return { start, end, count, ratio: count / trials };
@@ -641,9 +667,12 @@ export function runComboMonteCarlo(
 
   const mean = achieved > 0 ? achievedSum / achieved : 0;
   const variance = achieved > 1 ? Math.max(0, achievedSquareSum / achieved - mean * mean) : 0;
-  const q50 = targetCum(0.5) ?? maxPulls;
-  const q90 = targetCum(0.9) ?? maxPulls;
-  const q95 = targetCum(0.95) ?? maxPulls;
+  const q25 = targetCum(0.25);
+  const q50 = targetCum(0.5);
+  const q75 = targetCum(0.75);
+  const q90 = targetCum(0.9);
+  const q95 = targetCum(0.95);
+  const q99 = targetCum(0.99);
   const perPull = pack.pricing.perPull;
 
   const targetLabel = validStages
@@ -674,19 +703,20 @@ export function runComboMonteCarlo(
     meanAchievedPulls: mean,
     stdAchievedPulls: Math.sqrt(variance),
     quantiles: {
-      p50: targetCum(0.5),
-      p75: targetCum(0.75),
-      p90: targetCum(0.9),
-      p95: targetCum(0.95),
-      p99: targetCum(0.99),
+      p25: q25,
+      p50: q50,
+      p75: q75,
+      p90: q90,
+      p95: q95,
+      p99: q99,
     },
     currency: {
       currencyId: pack.pricing.currencyId,
       perPull,
       mean: mean * perPull,
-      p50: q50 * perPull,
-      p90: q90 * perPull,
-      p95: q95 * perPull,
+      p50: (q50 ?? maxPulls) * perPull,
+      p90: (q90 ?? maxPulls) * perPull,
+      p95: (q95 ?? maxPulls) * perPull,
     },
     meanSparkExchanges: 0,
     sparkUsageRate: 0,

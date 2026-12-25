@@ -25,9 +25,9 @@ function PluginOptionsEditor({
     setBad(false);
   }, [value]);
 
-  // 为常见内置插件提供可视化数字表单，告别手写 JSON！
+  // 为常见内置插件提供可视化数字表单，参数键与引擎插件 100% 一致
   if (pluginId === 'capturing-radiance') {
-    const streak = typeof value.guaranteedAfterLosses === 'number' ? value.guaranteedAfterLosses : 3;
+    const streak = typeof value.consecutiveDelayedCycles === 'number' ? value.consecutiveDelayedCycles : 3;
     const chance = typeof value.randomChance === 'number' ? value.randomChance : 0;
     return (
       <div className="field-grid-2">
@@ -38,11 +38,13 @@ function PluginOptionsEditor({
             min={1}
             max={10}
             value={streak}
-            onChange={(e) => onChange({ ...value, guaranteedAfterLosses: Math.max(1, Number(e.target.value) || 1) })}
+            onChange={(e) =>
+              onChange({ ...value, consecutiveDelayedCycles: Math.max(1, Number(e.target.value) || 1) })
+            }
           />
         </label>
         <label className="field-block">
-          <span>每次小保底歪时随机触发明光概率（%）</span>
+          <span>每次小保底随机触发明光概率（%）</span>
           <input
             type="number"
             step="0.1"
@@ -59,7 +61,7 @@ function PluginOptionsEditor({
   }
 
   if (pluginId === 'ak-selector-pity') {
-    const threshold = typeof value.threshold === 'number' ? value.threshold : 150;
+    const atCount = typeof value.atCount === 'number' ? value.atCount : 150;
     return (
       <label className="field-block">
         <span>连续多少抽未出 UP 后，下一只高星必为 UP</span>
@@ -67,24 +69,24 @@ function PluginOptionsEditor({
           type="number"
           min={1}
           max={1000}
-          value={threshold}
-          onChange={(e) => onChange({ ...value, threshold: Math.max(1, Number(e.target.value) || 150) })}
+          value={atCount}
+          onChange={(e) => onChange({ ...value, atCount: Math.max(1, Number(e.target.value) || 150) })}
         />
       </label>
     );
   }
 
-  if (pluginId === 'ef-120-pity') {
-    const limit = typeof value.limit === 'number' ? value.limit : 120;
+  if (pluginId === 'ef-headhunt-guarantees') {
+    const upLimit = typeof value.upLimit === 'number' ? value.upLimit : 120;
     return (
       <label className="field-block">
-        <span>多少抽必出当期 UP（每池限一次）</span>
+        <span>多少抽触发首次 UP 大保底（默认 120，每池/系列限一次）</span>
         <input
           type="number"
           min={1}
           max={1000}
-          value={limit}
-          onChange={(e) => onChange({ ...value, limit: Math.max(1, Number(e.target.value) || 120) })}
+          value={upLimit}
+          onChange={(e) => onChange({ ...value, upLimit: Math.max(1, Number(e.target.value) || 120) })}
         />
       </label>
     );

@@ -494,5 +494,72 @@ describe('Phase 1 重构回归测试：引擎纠偏、插件契约与卡包数�
     const opChars = hsr.items.filter((i) => i.imageUrl?.includes('operation-webstatic.mihoyo.com/gacha_info/'));
     expect(opChars.length).toBeGreaterThan(0);
     expect(opChars.every((i) => i.imageFit === 'cover-right')).toBe(true);
+    expect(findPool(hsr, 'hsr-newbie').tenPullDiscount?.count).toBe(5);
+  });
+
+  it('六大游戏硬保底不变量严格验证：终末地 120 抽必达 100%、武库 8 次必达 100%、绝区零新人首 S 50 抽曲线', () => {
+    // 1. 终末地「绯红瑰宝·重构寻访#1」与「特许寻访」从零测算：120 抽必须 100% 达成，直方图不超出 120
+    const ef = findPack('game-endfield');
+    for (const poolId of ['ef-reforge-luoxi-1', 'ef-charter-kay']) {
+      const pool = findPool(ef, poolId);
+      const upId = pool.featuredRules[0].upItemIds[0];
+      const res = runMonteCarlo(ef, pool, {
+        target: { kind: 'item', itemId: upId, copies: 1 },
+        trials: 2000,
+        maxPulls: 240,
+        seed: `strict-${poolId}`,
+        autoUseFreePulls: true,
+        includeLongRun: false,
+      });
+      const rateAt120 = res.cdf.find((pt) => pt.units === 120)?.rate ?? 0;
+      expect(rateAt120).toBe(1);
+      expect(res.quantiles.p90).toBeLessThanOrEqual(120);
+      expect(res.quantiles.p99).toBeLessThanOrEqual(120);
+      expect(res.histogram.at(-1)?.end).toBeLessThanOrEqual(120);
+    }
+
+    // 2. 终末地消耗 120 大保底后，插件巡检必须给出清晰的 consumedWarning
+    const efPool = findPool(ef, 'ef-reforge-luoxi-1');
+    const spentSt = createInitialState(ef);
+    spentSt.plugins['ef-headhunt::reforge::series-luoxi-reforge'] = {
+      normalPulls: 10,
+      up120Done: true,
+      grantedFreeAt: [],
+      nextTokenAt: 240,
+      grantedInfoBook: false,
+    };
+    const efMetrics = inspectPoolPlugins(ef, efPool, spentSt).metrics;
+    expect(efMetrics.find((m) => m.id === 'ef-120-up-pity')?.consumedWarning).toContain('120');
+
+    // 3. 终末地武库申领：8 次申领必须 100% 出 UP 武器
+    const efWeapon = findPool(ef, 'ef-weapon-reforge');
+    const efWeaponRes = runMonteCarlo(ef, efWeapon, {
+      target: { kind: 'item', itemId: efWeapon.featuredRules[0].upItemIds[0], copies: 1 },
+      trials: 1000,
+      maxPulls: 36,
+      seed: 'strict-ef-weapon',
+      includeLongRun: false,
+    });
+    expect(efWeaponRes.cdf.find((pt) => pt.units === 8)?.rate).toBe(1);
+    expect(efWeaponRes.histogram.at(-1)?.end).toBeLessThanOrEqual(8);
+
+    // 4. 鸣潮武器活动（100% UP）：80 抽必达 100%
+    const ww = findPack('game-wuwa');
+    const wwWeapon = findPool(ww, 'ww-weapon-yan');
+    const wwWRes = runMonteCarlo(ww, wwWeapon, {
+      target: { kind: 'item', itemId: wwWeapon.featuredRules[0].upItemIds[0], copies: 1 },
+      trials: 1000,
+      maxPulls: 160,
+      seed: 'strict-ww-weapon',
+      includeLongRun: false,
+    });
+    expect(wwWRes.cdf.find((pt) => pt.units === 80)?.rate).toBe(1);
+
+    // 5. 绝区零常驻频段首个 S 新人保底解析曲线：必须精确收敛在 50 抽内
+    const zzz = findPack('game-zzz');
+    const zzzStd = findPool(zzz, 'zzz-standard');
+    const zzzCurve = computeTierCurve(zzzStd, createInitialState(zzz), 5, true);
+    expect(zzzCurve.points.length).toBe(50);
+    expect(zzzCurve.quantiles.p99).toBeLessThanOrEqual(50);
   });
 });

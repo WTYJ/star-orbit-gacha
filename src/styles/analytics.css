@@ -99,6 +99,23 @@
 .fate-inline-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #ffe09c; }
 .fate-inline-pick select { padding: 4px 8px; font-size: 11px; }
 
+.planner-state-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  border: 1px solid rgba(246, 196, 83, 0.45);
+  background: rgba(246, 196, 83, 0.1);
+  color: #ffe5a3;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.planner-state-warning svg { color: var(--gold); flex-shrink: 0; }
+.planner-warning-text { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 2px; }
+.planner-warning-text strong { font-size: 12px; color: #ffebba; }
+.planner-warning-text span { font-size: 11px; color: #e2d4ae; line-height: 1.45; }
+
 /* 核心决策结论卡 + 预算滑块 */
 .planner-verdict-box {
   padding: 16px 18px;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BarChart3, CheckCircle2, Pencil, Play, SlidersHorizontal, TrendingUp } from 'lucide-react';
+import { AlertTriangle, BarChart3, CheckCircle2, Pencil, Play, SlidersHorizontal, TrendingUp } from 'lucide-react';
 import {
   computeTierCurve,
   type ComboStageSpec,
@@ -9,10 +9,12 @@ import {
   estimateWalletUnits,
   fateKey,
   freeBonusCurrencyId,
+  getSparkPoints,
   guaranteeKey,
   pityKey,
   selectionKey,
 } from '../engine/engine';
+import { inspectPoolPlugins } from '../engine/plugins';
 import type { BannerConfig } from '../engine/types';
 import { useMonteCarlo } from '../hooks/useMonteCarlo';
 import { useGachaStore } from '../state/GachaStore';
@@ -28,13 +30,31 @@ function getTopFeaturedItemId(pool: BannerConfig): string | undefined {
   return topRule?.upItemIds[0];
 }
 
-function safeMaxPullsForPool(pool: BannerConfig, copies: number): number {
+function hasStrongUpCap(pool: BannerConfig): boolean {
+  const topRule = [...pool.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
+  if (!topRule) return true;
+  if (topRule.selectable || topRule.guaranteeEnabled || topRule.chance >= 1) return true;
+  if (pool.fate || pool.spark) return true;
+  return false;
+}
+
+function safeMaxPullsForPool(pool: BannerConfig, copies: number, hasConsumedOneTimeCap = false): number {
   const isBundle = (pool.itemsPerUnit || 1) > 1;
-  if (isBundle) return Math.min(200, Math.max(24, copies * 16));
+  if (isBundle) return Math.min(200, Math.max(36, copies * 24));
   if (pool.lifecycle?.maxPulls) return Math.ceil(pool.lifecycle.maxPulls / (pool.itemsPerUnit || 1));
+
   const topPity = [...pool.pityRules].sort((a, b) => b.rarity - a.rarity)[0]?.hardLimit ?? 100;
   const sparkMax = pool.spark?.cost ?? 0;
-  const perCopy = Math.max(topPity * 2.4, sparkMax * 1.1, 220);
+  // 无连锁大保底的池（如方舟标准双 UP、终末地首金之后或多只目标）尾部较长，必须给足上限，杜绝截尾失真！
+  const hasOneTimePluginCap = (pool.plugins || []).some(
+    (p) => p.enabled !== false && (p.id === 'ef-headhunt-guarantees' || p.id === 'ak-selector-pity'),
+  );
+  const uncappedTail =
+    !hasStrongUpCap(pool) && (!hasOneTimePluginCap || hasConsumedOneTimeCap || copies > 1);
+  if (uncappedTail) {
+    return Math.min(4000, Math.max(600, Math.ceil(topPity * 7 * copies)));
+  }
+  const perCopy = Math.max(topPity * 2.4, sparkMax * 1.15, 220);
   return Math.min(3600, Math.max(240, Math.ceil(perCopy * copies)));
 }
 
@@ -45,27 +65,26 @@ export function AnalyticsView() {
   const [subView, setSubView] = useState<'planner' | 'curve'>('planner');
   const [showStateEditor, setShowStateEditor] = useState(false);
 
-  // 自动识别当前游戏是否支持“角色 + 专武”跨池联算（同货币且非包型池）
+  // 仅当当前选中的是限定/联动角色池或同币种专武池时，才启用「角色 + 专武」跨池联算；
+  // 选中常驻池 / 新手池 / 邦布池时严格测算当前所选卡池本身，绝不擅自切去限定池！
   const comboPools = useMemo(() => {
     if (!pack || !pool) return null;
-    const charPool =
-      (pool.poolCategory === 'limited' || (!pool.poolCategory && !pool.fate && (pool.itemsPerUnit || 1) === 1 && pool.featuredRules.length > 0))
-        ? pool
-        : pack.pools.find(
-            (p) =>
-              (p.poolCategory === 'limited' || (!p.poolCategory && !p.fate && p.featuredRules.length > 0)) &&
-              (p.itemsPerUnit || 1) === 1 &&
-              Boolean(getTopFeaturedItemId(p)),
-          );
-    const weaponPool = pack.pools.find(
-      (p) =>
-        p.id !== charPool?.id &&
-        (p.poolCategory === 'weapon' || Boolean(p.fate)) &&
-        (p.itemsPerUnit || 1) === 1 &&
-        Boolean(getTopFeaturedItemId(p)) &&
-        (!p.pricingEquivalent || p.pricingEquivalent.currencyId === pack.pricing.currencyId),
-    );
-    if (!charPool || !weaponPool) return null;
+    const isCharEvent = (p: BannerConfig) =>
+      (p.poolCategory === 'limited' ||
+        p.poolCategory === 'collab' ||
+        (!p.poolCategory && !p.fate && p.featuredRules.length > 0)) &&
+      (p.itemsPerUnit || 1) === 1 &&
+      Boolean(getTopFeaturedItemId(p));
+    const isCompatWeapon = (p: BannerConfig) =>
+      (p.poolCategory === 'weapon' || Boolean(p.fate)) &&
+      (p.itemsPerUnit || 1) === 1 &&
+      Boolean(getTopFeaturedItemId(p)) &&
+      (!p.pricingEquivalent || p.pricingEquivalent.currencyId === pack.pricing.currencyId);
+
+    if (!isCharEvent(pool) && !isCompatWeapon(pool)) return null;
+    const charPool = isCharEvent(pool) ? pool : pack.pools.find(isCharEvent);
+    const weaponPool = isCompatWeapon(pool) ? pool : pack.pools.find((p) => p.id !== charPool?.id && isCompatWeapon(p));
+    if (!charPool || !weaponPool || charPool.id === weaponPool.id) return null;
     return { charPool, weaponPool };
   }, [pack, pool]);
 
@@ -83,17 +102,16 @@ export function AnalyticsView() {
     if (!pack || !pool) return '';
     const featured = [...pool.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
     if (featured?.upItemIds[0]) return `item:${featured.upItemIds[0]}`;
-    const highestItem = pool.itemIds
-      .map((id) => pack.items.find((i) => i.id === id))
-      .filter((i): i is NonNullable<typeof i> => Boolean(i))
-      .sort((a, b) => b.rarity - a.rarity)[0];
-    return `item:${highestItem?.id || pack.items[0]?.id || ''}`;
+    // 常驻池 / 新手池没有 UP 规则，默认测算“任一最高星级”（如任一 5★ / S 级 / 6★）
+    const topRarity = Math.max(...Object.keys(pool.baseRates).map(Number));
+    return `rarity:${topRarity}`;
   }, [pool, pack]);
 
   const [customTargetValue, setCustomTargetValue] = useState(defaultCustomTarget);
   const [customCopies, setCustomCopies] = useState(1);
 
-  const [useCurrentState, setUseCurrentState] = useState(true);
+  // 默认「从零开始（标准新池）」，避免抽卡台的随手试抽（如消耗了终末地一次性 120 大保底）暗中污染概率测算！
+  const [useCurrentState, setUseCurrentState] = useState(false);
   const [trials, setTrials] = useState(10000);
   const [seed, setSeed] = useState('planner-2026');
   const [autoSpark, setAutoSpark] = useState(true);
@@ -107,7 +125,6 @@ export function AnalyticsView() {
 
   const [budgetQuery, setBudgetQuery] = useState(120);
 
-  // 切换游戏/卡池时重置预设与预算初值
   useEffect(() => {
     if (!pool) return;
     setPreset(defaultPreset);
@@ -115,7 +132,15 @@ export function AnalyticsView() {
     setCustomCopies(1);
     const isBundle = (pool.itemsPerUnit || 1) > 1;
     const fromWallet = !prefs.freeMode && walletEst && walletEst.totalUnits > 0 ? walletEst.totalUnits : null;
-    setBudgetQuery(fromWallet ?? (isBundle ? 8 : 120));
+    const topFeat = [...pool.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
+    const topHard = [...pool.pityRules].sort((a, b) => b.rarity - a.rarity)[0]?.hardLimit;
+    const isStandardOrNewbie = !topFeat;
+    const defaultSingleBudget = isStandardOrNewbie
+      ? Math.min(90, pool.lifecycle?.maxPulls ?? topHard ?? 90)
+      : topFeat && (topFeat.chance >= 1 || topFeat.selectable) && topHard
+        ? Math.min(120, topHard)
+        : 120;
+    setBudgetQuery(fromWallet ?? (isBundle ? 8 : defaultSingleBudget));
   }, [pack?.id, pool?.id, defaultPreset, defaultCustomTarget]);
 
   const pityRarities = useMemo(() => {
@@ -134,7 +159,18 @@ export function AnalyticsView() {
     return computeTierCurve(pool, state, curveRarity, useCurrentState);
   }, [pool, state, curveRarity, useCurrentState]);
 
-  // 组装当前要跑的目标配置（单池 or 跨池联算）
+  const itemMap = useMemo(() => new Map((pack?.items || []).map((i) => [i.id, i])), [pack]);
+
+  const activePoolInspection = useMemo(() => {
+    if (!pack || !pool || !state) return { metrics: [], controls: [], editableFields: [], pityChipOverrides: {} };
+    return inspectPoolPlugins(pack, pool, state, itemMap);
+  }, [pack, pool, state, itemMap]);
+
+  const hasConsumedOneTimeCap = useMemo(
+    () => useCurrentState && activePoolInspection.metrics.some((m) => Boolean(m.consumedWarning)),
+    [useCurrentState, activePoolInspection.metrics],
+  );
+
   const activePlan = useMemo<
     | { kind: 'single'; poolId: string; target: MonteCarloTarget; maxPulls: number }
     | { kind: 'combo'; stages: ComboStageSpec[]; maxPulls: number }
@@ -171,7 +207,7 @@ export function AnalyticsView() {
         kind: 'single',
         poolId: comboPools.charPool.id,
         target: { kind: 'item', itemId: charItemId, copies: 1 },
-        maxPulls: safeMaxPullsForPool(comboPools.charPool, 1),
+        maxPulls: safeMaxPullsForPool(comboPools.charPool, 1, hasConsumedOneTimeCap),
       };
     }
 
@@ -181,19 +217,21 @@ export function AnalyticsView() {
         kind: 'single',
         poolId: comboPools.weaponPool.id,
         target: { kind: 'item', itemId: weaponItemId, copies: 1 },
-        maxPulls: safeMaxPullsForPool(comboPools.weaponPool, 1),
+        maxPulls: safeMaxPullsForPool(comboPools.weaponPool, 1, hasConsumedOneTimeCap),
       };
     }
 
     if (preset === 'up1' || preset === 'up2' || preset === 'up6') {
-      const copies = preset === 'up1' ? 1 : preset === 'up2' ? 2 : 6;
+      const topItem = getTopFeaturedItemId(pool) ? itemMap.get(getTopFeaturedItemId(pool)!) : undefined;
+      const isWeaponItem = topItem && ['weapon', 'lightcone', 'wengine'].includes(topItem.category);
+      const copies = preset === 'up1' ? 1 : preset === 'up2' ? 2 : isWeaponItem ? 5 : 6;
       const itemId = getTopFeaturedItemId(pool);
       if (itemId) {
         return {
           kind: 'single',
           poolId: pool.id,
           target: { kind: 'item', itemId, copies },
-          maxPulls: safeMaxPullsForPool(pool, copies),
+          maxPulls: safeMaxPullsForPool(pool, copies, hasConsumedOneTimeCap),
         };
       }
     }
@@ -208,13 +246,12 @@ export function AnalyticsView() {
       kind: 'single',
       poolId: pool.id,
       target,
-      maxPulls: safeMaxPullsForPool(pool, copies),
+      maxPulls: safeMaxPullsForPool(pool, copies, hasConsumedOneTimeCap),
     };
-  }, [pack, pool, state, comboPools, preset, customTargetValue, customCopies, pityRarities]);
+  }, [pack, pool, state, comboPools, preset, customTargetValue, customCopies, pityRarities, hasConsumedOneTimeCap, itemMap]);
 
   const { running, progress, result, error, run, runCombo } = useMonteCarlo();
 
-  // 状态指纹，确保改垫刀 / 大保底 / 武器定轨后自动重算
   const stateFingerprint = useMemo(() => {
     if (!state || !useCurrentState) return 'fresh';
     return JSON.stringify({
@@ -229,7 +266,6 @@ export function AnalyticsView() {
     });
   }, [state, useCurrentState]);
 
-  // 进入页面或修改任何条件后 220ms 自动静默计算（includeLongRun=false → ~100ms 极速出结果！）
   useEffect(() => {
     if (!pack || !activePlan) return;
     const timer = window.setTimeout(() => {
@@ -266,7 +302,7 @@ export function AnalyticsView() {
           true,
         );
       }
-    }, 220);
+    }, 180);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -313,12 +349,6 @@ export function AnalyticsView() {
     return rate;
   }, [result, budgetQuery]);
 
-  const p25 = useMemo(() => {
-    if (!result?.cdf.length) return undefined;
-    const hit = result.cdf.find((pt) => pt.rate >= 0.25);
-    return hit?.units;
-  }, [result]);
-
   const targetOptions = useMemo(() => {
     if (!pack || !pool) return [];
     const options: Array<{ value: string; label: string }> = [];
@@ -357,63 +387,99 @@ export function AnalyticsView() {
 
   const unitLabel = result?.unitLabel || pool.unitLabel || '抽';
   const isBundle = (pool.itemsPerUnit || 1) > 1;
+  const maxObserved = result?.histogram.at(-1)?.end;
   const sliderMax = Math.max(
-    result?.quantiles.p99 ? Math.ceil(result.quantiles.p99 * 1.12) : result?.maxPulls ?? 360,
+    maxObserved ?? (isBundle ? 16 : 180),
     budgetQuery,
-    isBundle ? 20 : 180,
+    isBundle ? 12 : 80,
   );
   const effectivePricingCid =
     result?.currency.currencyId || pool.pricingEquivalent?.currencyId || pack.pricing.currencyId;
   const pricingCurrency = pack.currencies.find((c) => c.id === effectivePricingCid);
   const perUnitCost = result?.currency.perPull ?? pool.pricingEquivalent?.perUnit ?? pack.pricing.perPull;
 
+  const p25 = result?.quantiles.p25;
   const p50 = result?.quantiles.p50;
   const p90 = result?.quantiles.p90;
   const verdictTone =
     budgetSuccessRate >= 0.8 ? 'tone-safe' : budgetSuccessRate >= 0.5 ? 'tone-mid' : 'tone-risk';
 
-  // 人类可读的当前起点摘要
-  const startStateSummary = (() => {
-    if (!useCurrentState) return '从零垫刀 · 小保底开始计算';
-    const summarizePool = (pl: BannerConfig, prefix = '') => {
-      const topRule = [...pl.pityRules].sort((a, b) => b.rarity - a.rarity)[0];
-      const pityVal = topRule ? state.pity[pityKey(pl, topRule)] || 0 : 0;
-      const topFeat = [...pl.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
-      const guar = topFeat?.guaranteeEnabled && Boolean(state.guarantee[guaranteeKey(pl, topFeat)]);
-      const parts = [`${prefix}垫 ${pityVal}`];
-      if (topFeat?.guaranteeEnabled) parts.push(guar ? '大保底' : '小保底');
-      if (pl.fate) parts.push(`命定 ${state.fatePoints[fateKey(pl, pl.fate.rarity)] || 0}/${pl.fate.maxPoints}`);
-      return parts.join(' · ');
-    };
-    if (activePlan?.kind === 'combo' && comboPools) {
-      return `${summarizePool(comboPools.charPool, '角色')} ｜ ${summarizePool(comboPools.weaponPool, '武器')}`;
+  // 透明展示当前起点（包含所有插件状态：终末地 120 大保底、方舟 150 选调、原神捕获明光、武库 4/8 保底、井票等！）
+  const summarizePoolState = (pl: BannerConfig, prefix = '') => {
+    const parts: string[] = [];
+    const topRule = [...pl.pityRules].sort((a, b) => b.rarity - a.rarity)[0];
+    if (topRule) {
+      parts.push(`${prefix}垫 ${state.pity[pityKey(pl, topRule)] || 0}`);
     }
-    return summarizePool(pool);
-  })();
+    const topFeat = [...pl.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
+    if (topFeat?.guaranteeEnabled) {
+      const guar = Boolean(state.guarantee[guaranteeKey(pl, topFeat)]);
+      parts.push(guar ? '大保底' : '小保底');
+    }
+    if (pl.fate) {
+      parts.push(`命定 ${state.fatePoints[fateKey(pl, pl.fate.rarity)] || 0}/${pl.fate.maxPoints}`);
+    }
+    if (pl.spark) {
+      const pts = getSparkPoints(state, pl);
+      if (pts > 0) parts.push(`井票 ${pts}/${pl.spark.cost}`);
+    }
+    const plug = inspectPoolPlugins(pack, pl, state, itemMap);
+    for (const m of plug.metrics) {
+      const label = m.shortLabel || m.title;
+      parts.push(`${label} ${m.value}${m.unit || ''}`);
+    }
+    return parts.join(' · ') || '初始进度';
+  };
 
   const isComboActive = activePlan?.kind === 'combo';
+  const startStateSummary = !useCurrentState
+    ? '标准新池（0 垫刀 · 全部保底与首次大保底均完整生效）'
+    : isComboActive && comboPools
+      ? `${summarizePoolState(comboPools.charPool, '角色')} ｜ ${summarizePoolState(comboPools.weaponPool, '武器')}`
+      : summarizePoolState(pool);
+
+  const consumedWarnings = useCurrentState
+    ? (isComboActive && comboPools
+        ? [
+            ...inspectPoolPlugins(pack, comboPools.charPool, state, itemMap).metrics,
+            ...inspectPoolPlugins(pack, comboPools.weaponPool, state, itemMap).metrics,
+          ]
+        : activePoolInspection.metrics
+      )
+        .map((m) => m.consumedWarning)
+        .filter((w): w is string => Boolean(w))
+    : [];
+
   const showWeaponFatePicker = Boolean(
     comboPools?.weaponPool.fate && (isComboActive || preset === 'weapon1' || pool.id === comboPools.weaponPool.id),
   );
   const weaponFatePool = showWeaponFatePicker ? comboPools!.weaponPool : null;
   const weaponFateRule = weaponFatePool?.featuredRules.find((r) => r.rarity === weaponFatePool.fate?.rarity);
 
-  const quickBudgetChips = isBundle
-    ? [4, 8, 12, 18]
-    : isComboActive
-      ? [160, 240, 320, 420]
-      : [80, 120, 180, 240];
+  // 智能匹配当前卡池的快捷预算档位（如终末地 120 封顶时给出 40 / 80 / 100 / 120）
+  const quickBudgetChips = (() => {
+    if (isBundle) {
+      return maxObserved && maxObserved <= 10 ? [4, 6, 8, 10] : [4, 8, 12, 18];
+    }
+    if (maxObserved && maxObserved <= 85) return [30, 50, 70, maxObserved];
+    if (maxObserved && maxObserved <= 125) return [40, 80, 100, maxObserved];
+    if (isComboActive || (maxObserved && maxObserved > 260)) return [160, 240, 320, 420];
+    return [80, 120, 160, 180];
+  })();
+
+  const topUpItem = getTopFeaturedItemId(pool) ? itemMap.get(getTopFeaturedItemId(pool)!) : undefined;
+  const isWeaponSinglePool = Boolean(topUpItem && ['weapon', 'lightcone', 'wengine'].includes(topUpItem.category));
+  const itemUnitNoun = isWeaponSinglePool ? '把' : '只';
 
   const nextRate = curve.points[0]?.targetRate ?? 0;
 
   return (
     <div className="analytics-view">
-      {/* 顶部紧凑卡池栏 */}
       <div className="planner-top-bar">
         <div>
           <h1>我有多少抽，能稳出想要的角色吗？</h1>
           <p className="muted small-text">
-            选好目标与手头抽数，立刻算出把握；修改起点或目标后自动刷新。
+            默认按「标准新池（0 垫刀、完整首金保底）」自动测算；也可一键同步你抽卡台的当前进度。
           </p>
         </div>
         <div className="planner-pool-select">
@@ -497,21 +563,21 @@ export function AnalyticsView() {
                       className={`preset-chip ${preset === 'up1' ? 'active' : ''}`}
                       onClick={() => setPreset('up1')}
                     >
-                      1 只 UP
+                      1 {itemUnitNoun} UP
                     </button>
                     <button
                       type="button"
                       className={`preset-chip ${preset === 'up2' ? 'active' : ''}`}
                       onClick={() => setPreset('up2')}
                     >
-                      2 只 UP
+                      2 {itemUnitNoun} UP
                     </button>
                     <button
                       type="button"
                       className={`preset-chip ${preset === 'up6' ? 'active' : ''}`}
                       onClick={() => setPreset('up6')}
                     >
-                      满潜/满命（6 只）
+                      {isWeaponSinglePool ? '满精（5 把）' : '满潜（6 只）'}
                     </button>
                   </>
                 )}
@@ -555,10 +621,10 @@ export function AnalyticsView() {
           </div>
         )}
 
-        {/* 2. 当前起点条 */}
+        {/* 2. 当前起点条（透明展示全部保底与插件状态） */}
         <div className="planner-start-strip">
           <div className="planner-start-left">
-            <span className="planner-start-badge">当前起点</span>
+            <span className="planner-start-badge">测算起点</span>
             <strong>{startStateSummary}</strong>
           </div>
           <div className="planner-start-right">
@@ -585,17 +651,17 @@ export function AnalyticsView() {
             <div className="segmented compact">
               <button
                 type="button"
-                className={useCurrentState ? 'active' : ''}
-                onClick={() => setUseCurrentState(true)}
-              >
-                继承当前
-              </button>
-              <button
-                type="button"
                 className={!useCurrentState ? 'active' : ''}
                 onClick={() => setUseCurrentState(false)}
               >
                 从零开始
+              </button>
+              <button
+                type="button"
+                className={useCurrentState ? 'active' : ''}
+                onClick={() => setUseCurrentState(true)}
+              >
+                同步抽卡台进度
               </button>
             </div>
             <button
@@ -603,10 +669,28 @@ export function AnalyticsView() {
               className="button ghost tiny"
               onClick={() => setShowStateEditor(true)}
             >
-              <Pencil size={12} /> 修改起点
+              <Pencil size={12} /> 自定义起点
             </button>
           </div>
         </div>
+
+        {/* 当用户同步了“一次性大保底已消耗”的抽卡台进度时，给出极其清晰的提醒，杜绝误解 */}
+        {consumedWarnings.length > 0 && (
+          <div className="planner-state-warning" role="alert">
+            <AlertTriangle size={15} />
+            <div className="planner-warning-text">
+              <strong>注意：正在按你抽卡台的「已出金后」状态测算</strong>
+              <span>{consumedWarnings.join(' ')}</span>
+            </div>
+            <button
+              type="button"
+              className="button secondary tiny"
+              onClick={() => setUseCurrentState(false)}
+            >
+              切回从零开始
+            </button>
+          </div>
+        )}
 
         {/* 3. 核心结论 + 预算滑块 */}
         <div className={`planner-verdict-box ${verdictTone}`}>
@@ -623,16 +707,23 @@ export function AnalyticsView() {
               <p className="verdict-advice">
                 {!result ? (
                   '正在按真实卡池保底规则计算 10,000 次抽卡分布…'
+                ) : budgetSuccessRate >= 0.9999 ? (
+                  <>
+                    <CheckCircle2 size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+                    已触达本池保底上限，必得目标！
+                  </>
                 ) : p90 && budgetQuery < p90 ? (
                   <>
                     距离 90% 稳妥线还差约 <strong>{p90 - budgetQuery}</strong> {unitLabel}
                     （约 {integer((p90 - budgetQuery) * perUnitCost)} {pricingCurrency?.name || ''}）
                   </>
-                ) : (
+                ) : p90 ? (
                   <>
                     <CheckCircle2 size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
                     已达到或超过 90% 稳妥线，预算非常充裕！
                   </>
+                ) : (
+                  <>当前上限（{result.maxPulls} {unitLabel}）内有 {percent(result.achievedRate, 1)} 达成目标</>
                 )}
               </p>
             </div>
@@ -643,10 +734,12 @@ export function AnalyticsView() {
                 <input
                   type="number"
                   min={1}
-                  max={sliderMax}
+                  max={Math.max(sliderMax, 4000)}
                   aria-label="我的预算抽数"
                   value={budgetQuery}
-                  onChange={(e) => setBudgetQuery(Math.max(1, Math.min(sliderMax, Number(e.target.value) || 1)))}
+                  onChange={(e) =>
+                    setBudgetQuery(Math.max(1, Math.min(4000, Number(e.target.value) || 1)))
+                  }
                 />
               </label>
               <small className="muted">
@@ -689,19 +782,19 @@ export function AnalyticsView() {
           </div>
         </div>
 
-        {/* 4. 三张人类分位卡片 */}
+        {/* 4. 三张人类分位卡片（无条件分位数，与滑块达成率严格一致） */}
         <div className="human-quantile-grid">
           <div className="quantile-card">
             <span className="q-label">欧皇线（25% 玩家）</span>
             <strong>
-              {p25 ?? '—'} <small>{unitLabel}</small>
+              {p25 ?? '—'} <small>{p25 ? unitLabel : ''}</small>
             </strong>
             <small className="muted">运气较好时的参考抽数</small>
           </div>
           <div className="quantile-card">
             <span className="q-label">常见线（一半玩家）</span>
             <strong>
-              {p50 ?? '—'} <small>{unitLabel}</small>
+              {p50 ?? '—'} <small>{p50 ? unitLabel : ''}</small>
             </strong>
             <small className="muted">
               {p50 ? `约 ${integer(p50 * perUnitCost)} ${pricingCurrency?.name || ''}` : '—'}
@@ -710,10 +803,10 @@ export function AnalyticsView() {
           <div className="quantile-card highlight">
             <span className="q-label">稳妥线（90% 玩家）</span>
             <strong>
-              {p90 ?? '—'} <small>{unitLabel}</small>
+              {p90 ?? `>${result?.maxPulls ?? '—'}`} <small>{unitLabel}</small>
             </strong>
             <small className="muted">
-              {p90 ? `建议备好 ${integer(p90 * perUnitCost)} ${pricingCurrency?.name || ''}` : '—'}
+              {p90 ? `建议备好 ${integer(p90 * perUnitCost)} ${pricingCurrency?.name || ''}` : '无硬大保底，尾部较长'}
             </small>
           </div>
         </div>
@@ -721,7 +814,7 @@ export function AnalyticsView() {
         {error && <div className="error-banner">{error}</div>}
       </section>
 
-      {/* L2 图表区：默认展示目标抽数分布，按需切到下一金曲线 */}
+      {/* L2 图表区 */}
       <section className="panel-card planner-chart-card">
         <div className="panel-title-row">
           <div className="segmented">
@@ -830,7 +923,7 @@ export function AnalyticsView() {
         )}
       </section>
 
-      {/* L3 折叠抽屉：高级设置与官方概率对照 */}
+      {/* L3 折叠抽屉 */}
       <details className="panel-card planner-drawer">
         <summary>
           <SlidersHorizontal size={14} /> 高级模拟设置（样本数：{integer(trials)} · 随机种子）
@@ -956,7 +1049,10 @@ export function AnalyticsView() {
           pool={pool}
           state={state}
           pack={pack}
-          onSave={store.editStateSave}
+          onSave={(next) => {
+            store.editStateSave(next);
+            setUseCurrentState(true);
+          }}
           onClose={() => setShowStateEditor(false)}
         />
       )}

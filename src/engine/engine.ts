@@ -248,13 +248,6 @@ export function clearPoolHistory(
 
   state.totalPulls = Math.max(0, state.totalPulls - removedNormal.length);
   state.bonusPullsTotal = Math.max(0, (state.bonusPullsTotal || 0) - removedBonus);
-  state.poolPulls[pool.id] = 0;
-  state.scopePulls[bannerScopeKey(pool, 'banner')] = 0;
-  state.closedPools[pool.id] = false;
-  if (state.floorMet) delete state.floorMet[pool.id];
-  if ((pool.tenPullDiscount?.scope ?? 'banner') === 'banner') {
-    state.tenPullsCompleted[tenDiscountKey(pool)] = 0;
-  }
 
   for (const pull of removedNormal) {
     const rKey = String(pull.rarity);
@@ -266,6 +259,13 @@ export function clearPoolHistory(
   }
 
   if (options.resetCounters) {
+    state.poolPulls[pool.id] = 0;
+    state.scopePulls[bannerScopeKey(pool, 'banner')] = 0;
+    state.closedPools[pool.id] = false;
+    if (state.floorMet) delete state.floorMet[pool.id];
+    if ((pool.tenPullDiscount?.scope ?? 'banner') === 'banner') {
+      state.tenPullsCompleted[tenDiscountKey(pool)] = 0;
+    }
     resetPoolCounters(pool, state);
   }
   return removed.length;

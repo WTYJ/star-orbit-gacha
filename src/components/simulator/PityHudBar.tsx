@@ -222,7 +222,7 @@ export function PityHudBar({
               onClick={() => setOpen((v) => !v)}
               title={`${m.title}：${m.subtitle || ''} ${m.detail || ''}`.trim()}
             >
-              <span>{m.title.replace(/（.*?）/g, '').slice(0, 8)}</span>
+              <span>{m.shortLabel || m.title}</span>
               <strong>
                 {m.value}
                 {m.unit ? m.unit.replace(/\s+/g, '') : ''}

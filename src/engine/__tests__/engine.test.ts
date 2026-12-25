@@ -307,15 +307,22 @@ describe('玩家高频操作辅助函数：单池清空、抽到出金/UP、预�
     const pityABefore = state.pity[pityKey(poolA, poolA.pityRules[0])];
     expect(pityABefore).toBe(12);
 
-    // 仅清空 poolA 记录，保留垫刀
+    // 仅清空 poolA 记录，保留垫刀与池进度计数
     const removed = clearPoolHistory(poolA, state, { resetCounters: false });
     expect(removed).toBe(12);
     expect(state.history).toHaveLength(7);
     expect(state.history.every((h) => h.poolId === poolWeapon.id)).toBe(true);
-    expect(state.poolPulls[poolA.id]).toBe(0);
+    expect(state.poolPulls[poolA.id]).toBe(12);
     expect(state.poolPulls[poolWeapon.id]).toBe(7);
     expect(state.totalPulls).toBe(7);
     expect(state.pity[pityKey(poolA, poolA.pityRules[0])]).toBe(12);
+
+    // 清空记录 + 重置保底：同时归零垫刀与池抽数
+    pullMany(pack, poolA, state, 5, new SequenceRng([], 0.5), { free: true });
+    const removed2 = clearPoolHistory(poolA, state, { resetCounters: true });
+    expect(removed2).toBe(5);
+    expect(state.poolPulls[poolA.id]).toBe(0);
+    expect(state.pity[pityKey(poolA, poolA.pityRules[0])]).toBe(0);
 
     // 关闭新手池后调用 resetPoolCounters 应可重新开放新手池
     pullMany(pack, poolNewbie, state, 50, new SequenceRng([], 0.99), { mode: 'ten', free: true });
@@ -375,5 +382,26 @@ describe('玩家高频操作辅助函数：单池清空、抽到出金/UP、预�
     expect(r1.meanAchievedPulls).toBe(r2.meanAchievedPulls);
     expect(r1.quantiles.p50).toBeGreaterThan(50);
     expect(r1.targetLabel).toContain('+');
+  });
+
+  it('无条件分位数与 CDF 达成率严格自洽：达不到 90% 时绝不给出虚假 p90', () => {
+    const pack = deepClone(labPack);
+    const pool = getPool(pack, 'lab-up-frost');
+    // 故意把 maxPulls 设到 80（低于 90% 达成率），验证 p90 必须返回 undefined，且 p50 与 CDF 精确一致
+    const res = runMonteCarlo(pack, pool, {
+      target: { kind: 'item', itemId: 'lab-c5-1', copies: 1 },
+      trials: 1000,
+      maxPulls: 80,
+      seed: 'strict-quantile-check',
+      includeLongRun: false,
+    });
+    expect(res.achievedRate).toBeLessThan(0.9);
+    expect(res.quantiles.p90).toBeUndefined();
+    if (res.quantiles.p50 !== undefined) {
+      const rateAtP50 = res.cdf.find((pt) => pt.units === res.quantiles.p50)?.rate ?? 0;
+      const rateBeforeP50 = res.cdf.find((pt) => pt.units === res.quantiles.p50! - 1)?.rate ?? 0;
+      expect(rateAtP50).toBeGreaterThanOrEqual(0.5);
+      expect(rateBeforeP50).toBeLessThan(0.5);
+    }
   });
 });

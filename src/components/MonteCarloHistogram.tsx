@@ -34,14 +34,13 @@ export function MonteCarloHistogram({
 
   const markerX = (units?: number) => {
     if (!units || !n) return null;
+    if (units < buckets[0].start) return pad.left;
+    if (units >= buckets[n - 1].end) return pad.left + innerW;
     const idx = buckets.findIndex((b) => units >= b.start && units <= b.end);
-    if (idx < 0) {
-      if (units < buckets[0].start) return pad.left;
-      if (units > buckets[n - 1].end) return pad.left + innerW;
-      return null;
-    }
+    if (idx < 0) return null;
     const b = buckets[idx];
-    const frac = b.end > b.start ? (units - b.start) / (b.end - b.start) : 0.5;
+    const span = b.end - b.start + 1;
+    const frac = (units - b.start + 1) / span;
     return pad.left + (idx + frac) * slotW;
   };
 
@@ -119,7 +118,10 @@ export function MonteCarloHistogram({
             const x = pad.left + i * slotW + (slotW - barW) / 2;
             const h = Math.max(1, (bucket.ratio / maxRatio) * innerH);
             const isActive = hoverIdx === i;
-            const withinBudget = budgetUnits === undefined || bucket.start <= budgetUnits;
+            const withinBudget =
+              budgetUnits === undefined ||
+              bucket.end <= budgetUnits ||
+              (bucket.start <= budgetUnits && (bucket.start + bucket.end) / 2 <= budgetUnits);
             return (
               <g key={i}>
                 <rect
@@ -131,7 +133,7 @@ export function MonteCarloHistogram({
                   fill={withinBudget ? 'url(#mcBarInBudget)' : 'url(#mcBarOverBudget)'}
                   opacity={isActive ? 1 : withinBudget ? 0.86 : 0.62}
                 />
-                {i % Math.max(1, Math.ceil(n / 8)) === 0 && (
+                {(i === n - 1 || i % Math.max(1, Math.ceil(n / 8)) === 0) && (
                   <text
                     x={pad.left + i * slotW + slotW / 2}
                     y={H - 10}
@@ -158,7 +160,7 @@ export function MonteCarloHistogram({
                 strokeWidth="1.3"
                 opacity="0.7"
               />
-              <text x={p50X} y={pad.top - 9} textAnchor="middle" fill="#a8f5cf" fontSize="10" fontWeight="600">
+              <text x={Math.min(W - pad.right - 12, Math.max(pad.left + 12, p50X))} y={pad.top - 9} textAnchor="middle" fill="#a8f5cf" fontSize="10" fontWeight="600">
                 50%
               </text>
             </g>
@@ -175,7 +177,7 @@ export function MonteCarloHistogram({
                 strokeDasharray="4 4"
                 strokeWidth="1.4"
               />
-              <text x={p90X} y={pad.top - 9} textAnchor="middle" fill="#f6c453" fontSize="10" fontWeight="700">
+              <text x={Math.min(W - pad.right - 12, Math.max(pad.left + 12, p90X))} y={pad.top - 9} textAnchor="middle" fill="#f6c453" fontSize="10" fontWeight="700">
                 90%
               </text>
             </g>

@@ -167,8 +167,12 @@ registerMechanicPlugin({
         {
           id: 'ak-selector-pity-metric',
           title: mode === 'consecutive' ? '150 定向选调' : '150 累计选调',
-          value: used ? '已触发' : `${current}`,
-          unit: used ? '' : `/ ${atCount} 抽`,
+          shortLabel: `${atCount} 选调`,
+          consumedWarning: used
+            ? `当前卡池的一次性「${atCount} 抽定向选调」已消耗，后续每次 6★ 均为常规概率。`
+            : undefined,
+          value: used ? '已用' : `${current}`,
+          unit: used ? '' : `/${atCount}`,
           subtitle: used ? '当期一次已消耗' : ready ? '下次 6★ 必为 UP' : `还差 ${Math.max(0, atCount - current)} 抽激活`,
           detail: '仅改判下一次 6★ 归属，不强改档位率',
           footnote: '不跨池继承；当期寻访仅生效一次',
@@ -254,7 +258,8 @@ registerMechanicPlugin({
         {
           id: 'ak-unowned-first-six-metric',
           title: '首次 6★ 未拥有保护',
-          value: done ? '已完成' : '生效中',
+          shortLabel: '首金未拥有',
+          value: done ? '已用' : '生效中',
           subtitle: done ? '后续 6★ 按常规概率分配' : '首个 6★ 必从未拥有干员中出',
           progress: done ? 100 : 0,
           accent: '#67e3ad',
@@ -305,15 +310,16 @@ registerMechanicPlugin({
   beforeRarityRoll(ctx) {
     if (ctx.isFreeBonus) return;
     const rarity = num(ctx.options.rarity, 6);
+    const upLimit = Math.max(1, num(ctx.options.upLimit, 120));
     const ss = getSharedPluginBucket(
       ctx.state,
       headhuntBucketKey(ctx.pool.id, ctx.options),
     ) as unknown as HeadhuntScopeState;
     ss.normalPulls = num(ss.normalPulls, 0);
     ss.up120Done = Boolean(ss.up120Done);
-    if (!ss.up120Done && ss.normalPulls + 1 >= 120) {
+    if (!ss.up120Done && ss.normalPulls + 1 >= upLimit) {
       ss._forceUp120 = true;
-      return { forceRarity: rarity, reason: '120 大保底：必出 6★' };
+      return { forceRarity: rarity, reason: `${upLimit} 大保底：必出 6★` };
     }
     return undefined;
   },
@@ -384,6 +390,7 @@ registerMechanicPlugin({
   },
   inspectState(ctx) {
     const mode = str(ctx.options.mode, 'chartered');
+    const upLimit = Math.max(1, num(ctx.options.upLimit, 120));
     const bKey = headhuntBucketKey(ctx.pool.id, ctx.options);
     const ss = (ctx.state.plugins[bKey] || {}) as Partial<HeadhuntScopeState>;
     const normalPulls = num(ss.normalPulls, 0);
@@ -401,23 +408,28 @@ registerMechanicPlugin({
       metrics: [
         {
           id: 'ef-120-up-pity',
-          title: '120 抽当期 UP 大保底',
-          value: up120Done ? '已达成' : `${normalPulls}`,
-          unit: up120Done ? '' : '/ 120 抽',
-          subtitle: up120Done ? '首次 UP 大保底已消耗' : `至多再抽 ${Math.max(0, 120 - normalPulls)} 抽必得 UP`,
+          title: `${upLimit} 抽当期 UP 大保底`,
+          shortLabel: `${upLimit} 大保`,
+          consumedWarning: up120Done
+            ? `当前抽卡台已抽到过当期 UP，一次性「${upLimit} 抽大保底」已消耗；后续每次 6★ 均为独立 50% UP（无连锁大保底）。`
+            : undefined,
+          value: up120Done ? '已用' : `${normalPulls}`,
+          unit: up120Done ? '' : `/${upLimit}`,
+          subtitle: up120Done ? '首次 UP 大保底已消耗' : `至多再抽 ${Math.max(0, upLimit - normalPulls)} 抽必得 UP`,
           detail: scopeHint,
-          footnote: '加急招募免费十连不计入也不消耗 120 大保底',
-          progress: up120Done ? 100 : Math.min(100, (normalPulls / 120) * 100),
+          footnote: `加急招募免费十连不计入也不消耗 ${upLimit} 大保底`,
+          progress: up120Done ? 100 : Math.min(100, (normalPulls / upLimit) * 100),
           accent: '#f59e0b',
           badge: up120Done
-            ? { label: '单次大保已用', tone: 'neutral' }
+            ? { label: '单次大保已用', tone: 'warning' }
             : { label: scopeHint, tone: 'gold' },
         },
         {
           id: 'ef-gifts-progress',
           title: '累计寻访赠礼',
-          value: `${normalPulls}`,
-          unit: '正常抽',
+          shortLabel: nextFree ? '加急赠礼' : '240 信物',
+          value: nextFree ? `${normalPulls}` : `${normalPulls % 240}`,
+          unit: nextFree ? `/${nextFree}` : '/240',
           subtitle: nextFree
             ? `距下档加急免费十连还差 ${Math.max(0, nextFree - normalPulls)} 抽`
             : '本轮加急十连已领齐',
@@ -689,8 +701,9 @@ registerMechanicPlugin({
         {
           id: 'ef-arsenal-4-pity',
           title: '6★ 申领小保底',
+          shortLabel: '6★ 申领',
           value: `${miss6}`,
-          unit: '/ 4 次申领',
+          unit: '/4',
           subtitle: miss6 >= 3 ? '下次申领必出 6★（100%）' : '单次申领自然 6★ 约 33.52%',
           detail: `至多再申领 ${Math.max(1, 4 - miss6)} 次必出 6★`,
           footnote: '单件 6★ 4%（UP 占 25%）；4 次 6★ 保底仅当期池有效',
@@ -701,8 +714,12 @@ registerMechanicPlugin({
         {
           id: 'ef-arsenal-8-up',
           title: '8 次申领 UP 保底',
-          value: up8Done ? '已达成' : `${up8Miss}`,
-          unit: up8Done ? '' : '/ 8 次申领',
+          shortLabel: '8次 UP 保',
+          consumedWarning: up8Done
+            ? '当前武库的一次性「8 次申领必得 UP」已消耗；后续每次 6★ 武器均为 25% UP。'
+            : undefined,
+          value: up8Done ? '已用' : `${up8Miss}`,
+          unit: up8Done ? '' : '/8',
           subtitle: up8Done ? '首次 UP 保底已消耗' : `至多再申领 ${Math.max(1, 8 - up8Miss)} 次必得 UP`,
           detail: mode === 'reforge' ? '同名重构申领系列继承' : '普通申领仅本池独立',
           footnote: `累计已申领 ${bundlesDone} 次 · 下档第 ${nextGift.at} 次送${nextGift.kind === 'up' ? '当期 UP 武器' : '补充武库箱'}（还差 ${Math.max(0, nextGift.at - bundlesDone)} 次）`,
@@ -817,8 +834,9 @@ registerMechanicPlugin({
         {
           id: 'ef-journey-progress',
           title: '启程武器补给',
-          value: claimed ? '已发放' : `${Math.min(pulls, at)}`,
-          unit: claimed ? '' : `/ ${at} 抽`,
+          shortLabel: '武器补给',
+          value: claimed ? '已领' : `${Math.min(pulls, at)}`,
+          unit: claimed ? '' : `/${at}`,
           subtitle: claimed ? '自选 6★ 武器已入库' : `还差 ${Math.max(0, at - pulls)} 抽自动发放自选 6★ 武器`,
           progress: claimed ? 100 : Math.min(100, (pulls / at) * 100),
           accent: '#facc15',
@@ -881,6 +899,53 @@ registerMechanicPlugin({
     if (ctx.isFreeBonus) return;
     if (ctx.rarity === num(ctx.options.rarity, 5)) ctx.pluginData.firstSDone = true;
   },
+  computeTierCurve(ctx): TierCurveResult | undefined {
+    const rarity = num(ctx.options.rarity, 5);
+    if (ctx.rarity !== rarity || ctx.pluginData.firstSDone) return undefined;
+    const hardAt = num(ctx.options.hardAt, 50);
+    const pRule = ctx.pool.pityRules.find((r) => r.rarity === rarity);
+    const group = pRule?.carryGroup || ctx.pool.carryGroup || ctx.pool.id;
+    const startCounter = ctx.fromCurrent ? Math.min(hardAt - 1, Math.max(0, ctx.state.pity[`${group}::rarity:${rarity}`] || 0)) : 0;
+    const baseRate = ctx.pool.baseRates[String(rarity)] ?? 0.006;
+    const maxFuture = Math.max(1, hardAt - startCounter);
+    const points: TierCurvePoint[] = [];
+    let survival = 1;
+    let cumulative = 0;
+    let expected = 0;
+    const quantiles: TierCurveResult['quantiles'] = {};
+    for (let k = 1; k <= maxFuture; k += 1) {
+      const totalPityCount = startCounter + k;
+      const targetRate = totalPityCount >= hardAt ? 1 : baseRate;
+      expected += survival;
+      const marginalProbability = survival * targetRate;
+      cumulative += marginalProbability;
+      survival *= 1 - targetRate;
+      points.push({
+        futurePull: k,
+        totalPityCount,
+        targetRate,
+        marginalProbability,
+        cumulativeProbability: Math.min(1, cumulative),
+        survivalAfter: survival,
+      });
+      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
+      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
+      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
+      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
+      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
+    }
+    return {
+      rarity,
+      label: ctx.pool.rarityLabels[String(rarity)] || `${rarity}★`,
+      unitLabel: ctx.pool.unitLabel || '抽',
+      startCounter,
+      points,
+      expectedFuturePulls: expected,
+      quantiles,
+      guaranteedWithinCap: true,
+      note: `常驻频段新人保护生效中：至多 ${hardAt} 抽必出首个 S 级代理人（出首个 S 后自动恢复常规 90 抽规则）。`,
+    };
+  },
   inspectState(ctx) {
     const done = Boolean(ctx.pluginData.firstSDone);
     const hardAt = num(ctx.options.hardAt, 50);
@@ -894,8 +959,10 @@ registerMechanicPlugin({
         {
           id: 'zzz-std-newcomer-metric',
           title: '常驻新人首 S 代理人',
-          value: done ? '已完成' : `${Math.min(counter, hardAt)}`,
-          unit: done ? '' : `/ ${hardAt} 抽`,
+          shortLabel: '首S代理人',
+          consumedWarning: done ? '常驻频段 50 抽新人保底已消耗，当前按常规 90 抽保底计算。' : undefined,
+          value: done ? '已用' : `${Math.min(counter, hardAt)}`,
+          unit: done ? '' : `/${hardAt}`,
           subtitle: done ? '已切回常规常驻 90 抽规则' : `至多再抽 ${Math.max(1, hardAt - counter)} 抽必出常驻 S 代理人`,
           footnote: '永久生效仅限一次，首个 S 不会歪常驻 S 音擎',
           progress: done ? 100 : Math.min(100, (counter / hardAt) * 100),

@@ -3281,7 +3281,7 @@
    "featuredRules": [],
    "tenPullDiscount": {
     "currencyId": "standardPass",
-    "count": 50,
+    "count": 5,
     "costPerTen": 8,
     "scope": "banner"
    },

@@ -148,13 +148,14 @@ export function SimulatorSidebar({
       }
     }
     return {
-      pulls: state.poolPulls[pool.id] || 0,
+      pulls: poolHistory.length,
       totalGold,
       avg: totalGold > 0 ? sumInterval / totalGold : 0,
       nonGuarWinRate: nonGuar > 0 ? nonGuarUp / nonGuar : null,
+      hasGuaranteeChain: pool.featuredRules.some((r) => r.rarity === topRarityNum && r.guaranteeEnabled),
       uniqueOwned: pool.itemIds.filter((id) => (state.owned[id] || 0) > 0).length,
     };
-  }, [state.history, state.poolPulls, state.owned, pool.id, pool.itemIds, topRarityNum]);
+  }, [state.history, state.owned, pool.id, pool.itemIds, pool.featuredRules, topRarityNum]);
 
   const filteredCodex = useMemo(() => {
     const q = codexQuery.trim().toLowerCase();
@@ -218,7 +219,7 @@ export function SimulatorSidebar({
             <strong>
               {currentPoolSummary.nonGuarWinRate !== null ? percent(currentPoolSummary.nonGuarWinRate, 0) : '—'}
             </strong>
-            <span>不歪率</span>
+            <span>{currentPoolSummary.hasGuaranteeChain ? '不歪率' : 'UP 率'}</span>
           </div>
         </div>
 

@@ -68,6 +68,10 @@ export interface PluginStatusBadge {
 export interface PluginMetricCard {
   id: string;
   title: string;
+  /** 紧凑单行 HUD 徽章使用的精简标题（防止截断）。 */
+  shortLabel?: string;
+  /** 若该一次性保底/机制已消耗（例如终末地 120 大保底已用、方舟 150 选调已用），供测算页给出醒目说明。 */
+  consumedWarning?: string;
   value: string;
   unit?: string;
   subtitle?: string;
@@ -292,8 +296,9 @@ registerMechanicPlugin({
         {
           id: 'capturing-radiance-cycles',
           title: '捕获明光',
+          shortLabel: '明光连歪',
           value: `${cycles}`,
-          unit: `/ ${limit} 连歪`,
+          unit: `/${limit}`,
           subtitle: ready ? '下次小保底必触发明光' : `还差 ${Math.max(0, limit - cycles)} 轮连歪触发必中`,
           detail: randomChance > 0 ? '按官方 55% 综合不歪率模拟' : '仅启用 3 连歪必中保护',
           footnote: `连续 ${limit} 次小保底歪了后，下次小保底必触发明光`,
