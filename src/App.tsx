@@ -49,7 +49,7 @@ export function App() {
     return (
       <div className="error-boundary-shell">
         <div className="error-boundary-card panel-card">
-          <Power size={34} style={{ color: '#67e3ad', marginBottom: 10 }} />
+          <Power size={32} style={{ color: '#67e3ad', marginBottom: 10 }} />
           <h1>本地服务已安全关闭</h1>
           <p className="muted">
             你的抽卡记录、保底进度与自定义卡包均已保存在当前浏览器本地，现在可以直接关闭此标签页。
@@ -93,28 +93,28 @@ export function App() {
               setMobileSimPane('stage');
             }}
           >
-            <Sparkles size={15} /> 抽卡
+            <Sparkles size={16} /> 抽卡
           </button>
           <button
             type="button"
             className={tab === 'analytics' ? 'active' : ''}
             onClick={() => setTab('analytics')}
           >
-            <BarChart3 size={15} /> 概率测算
+            <BarChart3 size={16} /> 概率测算
           </button>
           <button
             type="button"
             className={tab === 'workshop' ? 'active' : ''}
             onClick={() => setTab('workshop')}
           >
-            <SlidersHorizontal size={15} /> 自定义规则
+            <SlidersHorizontal size={16} /> 自定义规则
           </button>
           <button
             type="button"
             className={tab === 'about' ? 'active' : ''}
             onClick={() => setTab('about')}
           >
-            <Info size={15} /> 关于
+            <Info size={16} /> 关于
           </button>
         </nav>
 
@@ -166,7 +166,7 @@ export function App() {
                 title="一键关闭本地后台服务"
                 aria-label="退出本地服务"
               >
-                <Power size={15} />
+                <Power size={16} />
               </button>
             ))}
         </div>
@@ -211,7 +211,7 @@ export function App() {
             setMobileSimPane('stage');
           }}
         >
-          <Sparkles size={18} />
+          <Sparkles size={20} />
           <span>抽卡</span>
         </button>
         <button
@@ -222,7 +222,7 @@ export function App() {
             setMobileSimPane('records');
           }}
         >
-          <History size={18} />
+          <History size={20} />
           <span>记录</span>
         </button>
         <button
@@ -230,7 +230,7 @@ export function App() {
           className={tab === 'analytics' ? 'active' : ''}
           onClick={() => setTab('analytics')}
         >
-          <BarChart3 size={18} />
+          <BarChart3 size={20} />
           <span>测算</span>
         </button>
         <button
@@ -238,7 +238,7 @@ export function App() {
           className={tab === 'workshop' ? 'active' : ''}
           onClick={() => setTab('workshop')}
         >
-          <SlidersHorizontal size={18} />
+          <SlidersHorizontal size={20} />
           <span>改规则</span>
         </button>
       </nav>

@@ -87,7 +87,7 @@ export function BannerHero({
             onClick={onOpenPoolInfo}
             title="查看当前卡池概率详情与规则说明"
           >
-            <Info size={13} />
+            <Info size={14} />
             <span>规则与概率</span>
           </button>
         </div>
@@ -129,7 +129,7 @@ export function BannerHero({
                       </span>
                       {isSelected && (
                         <span className="feature-selected-pill">
-                          <Check size={10} /> {pool.fate ? `定轨 ${fatePoints}/${pool.fate.maxPoints}` : '已选'}
+                          <Check size={12} /> {pool.fate ? `定轨 ${fatePoints}/${pool.fate.maxPoints}` : '已选'}
                         </span>
                       )}
                     </div>
@@ -217,7 +217,7 @@ export function BannerHero({
                 className="plugin-trigger-pill"
                 onClick={onOpenPluginConfig}
               >
-                <Sparkles size={13} />
+                <Sparkles size={14} />
                 <span>
                   {pluginControls.map((g) => g.title).join(' / ')} · 点击调整
                 </span>

@@ -34,8 +34,8 @@
   flex-shrink: 0;
 }
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: var(--graphic-sm);
+  height: var(--graphic-sm);
   border-radius: 9px;
   display: grid;
   place-items: center;
@@ -45,7 +45,7 @@
   flex-shrink: 0;
 }
 .brand-mark svg { width: 20px; height: 20px; }
-.brand-title { font-size: 15px; letter-spacing: 0.06em; white-space: nowrap; }
+.brand-title { font-size: var(--fs-lg); letter-spacing: 0.05em; white-space: nowrap; }
 
 .main-nav {
   display: flex;
@@ -60,10 +60,10 @@
   border: 1px solid transparent;
   background: transparent;
   color: #aebbd3;
-  padding: 7px 13px;
+  padding: 6px 13px;
   border-radius: 9px;
   font-weight: 600;
-  font-size: 13px;
+  font-size: var(--fs-base);
   transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 .main-nav button:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
@@ -80,8 +80,8 @@
   flex-shrink: 0;
 }
 .header-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: var(--graphic-sm);
+  height: var(--graphic-sm);
   border-radius: 9px;
   position: relative;
 }
@@ -96,15 +96,15 @@
 }
 .undo-badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 15px;
-  height: 15px;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
   padding: 0 3px;
   border-radius: 99px;
   background: var(--cyan);
   color: #061120;
-  font-size: 9px;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -119,13 +119,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 34px;
+  height: var(--graphic-sm);
   padding: 0 10px;
   border-radius: 9px;
   border: 1px solid var(--border-strong);
   background: rgba(18, 28, 46, 0.9);
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   transition: border-color 0.15s, background 0.15s;
   white-space: nowrap;
@@ -144,13 +144,13 @@
 }
 .switcher-avatar {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: var(--graphic-xs);
+  height: var(--graphic-xs);
   border-radius: 6px;
   overflow: hidden;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 800;
   color: #fff;
   background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--game-color) 40%, transparent), rgba(8, 13, 23, 0.9));
@@ -174,7 +174,7 @@
 .game-tile-avatar img.fit-cover-top { object-fit: cover; object-position: center top; }
 .switcher-name { max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
 .switcher-tag {
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   padding: 1px 5px;
   border-radius: 5px;
   background: rgba(162, 144, 255, 0.22);
@@ -216,7 +216,7 @@
 .settings-popover { right: 0; width: min(310px, calc(100vw - 24px)); }
 
 .popover-section-title {
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   font-weight: 700;
   color: var(--muted);
   display: flex;
@@ -231,7 +231,7 @@
   flex-direction: column;
   gap: 7px;
 }
-.popover-hint { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.popover-hint { margin: 0; font-size: var(--fs-2xs); color: var(--muted); line-height: 1.5; }
 .full-width-segmented { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 .full-width-segmented button { text-align: center; }
 
@@ -260,8 +260,8 @@
 }
 .game-tile-avatar {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: var(--graphic-md);
+  height: var(--graphic-md);
   border-radius: 9px;
   flex-shrink: 0;
   overflow: hidden;
@@ -270,12 +270,12 @@
   background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--game-color) 34%, transparent), rgba(8, 13, 23, 0.92));
   border: 1px solid color-mix(in srgb, var(--game-color) 38%, transparent);
   font-weight: 800;
-  font-size: 13px;
+  font-size: var(--fs-base);
   color: #fff;
 }
 .game-tile-text { min-width: 0; flex: 1; }
-.game-tile-text strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.game-tile-text small { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+.game-tile-text strong { display: block; font-size: var(--fs-base); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.game-tile-text small { display: block; font-size: var(--fs-2xs); color: var(--muted); margin-top: 1px; }
 
 .popover-list { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
 .popover-list-row {
@@ -301,11 +301,11 @@
   color: var(--text);
   padding: 3px 4px;
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   text-align: left;
 }
 .popover-list-row:hover { background: rgba(255, 255, 255, 0.05); }
-.popover-list-main small { color: var(--muted); font-size: 11px; }
+.popover-list-main small { color: var(--muted); font-size: var(--fs-2xs); }
 
 .popover-details {
   border-top: 1px solid var(--border);
@@ -313,7 +313,7 @@
 }
 .popover-details summary {
   cursor: pointer;
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   color: var(--muted);
   font-weight: 600;
 }
@@ -332,11 +332,11 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
-.wallet-estimate-banner strong { font-size: 18px; color: var(--gold); font-variant-numeric: tabular-nums; }
-.wallet-estimate-banner strong small { font-size: 11px; font-weight: 500; }
-.wallet-estimate-banner > small { font-size: 11px; color: #d6c8a7; }
+.wallet-estimate-banner strong { font-size: var(--fs-xl); color: var(--gold); font-variant-numeric: tabular-nums; }
+.wallet-estimate-banner strong small { font-size: var(--fs-2xs); font-weight: 500; }
+.wallet-estimate-banner > small { font-size: var(--fs-2xs); color: #d6c8a7; }
 
 .wallet-editor-list { display: flex; flex-direction: column; gap: 7px; }
 .wallet-edit-row {
@@ -344,10 +344,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 .wallet-edit-label { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.wallet-edit-row input { width: 108px; padding: 5px 8px; font-size: 12px; text-align: right; }
+.wallet-edit-row input { width: 108px; padding: 5px 8px; font-size: var(--fs-xs); text-align: right; }
 .wallet-quick-topups { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
 
 .settings-toggle-list { display: flex; flex-direction: column; gap: 8px; }
@@ -356,7 +356,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--text-soft);
   cursor: pointer;
 }
@@ -370,7 +370,7 @@
   border-radius: 9px;
   padding: 8px 10px;
   color: var(--cyan);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   font-weight: 600;
 }
 .popover-link-row:hover { background: rgba(99, 216, 255, 0.09); }
@@ -391,7 +391,7 @@
   flex-wrap: wrap;
   padding: 12px 20px 18px;
   color: #6d7d99;
-  font-size: 11px;
+  font-size: var(--fs-2xs);
   border-top: 1px solid rgba(154, 178, 222, 0.08);
 }
 
@@ -412,9 +412,9 @@
   .hide-on-mobile,
   .app-footer { display: none; }
 
-  .switcher-name { max-width: 82px; font-size: 12px; }
-  .header-pill { height: 32px; padding: 0 8px; font-size: 12px; }
-  .header-icon-btn { width: 32px; height: 32px; }
+  .switcher-name { max-width: 82px; font-size: var(--fs-xs); }
+  .header-pill { height: var(--graphic-sm); padding: 0 8px; font-size: var(--fs-xs); }
+  .header-icon-btn { width: var(--graphic-sm); height: var(--graphic-sm); }
   .game-popover { left: -40px; }
 
   .page-container {
@@ -444,7 +444,7 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 10px;
+    font-size: var(--fs-2xs);
     font-weight: 600;
   }
   .mobile-bottom-nav button.active {

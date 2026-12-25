@@ -178,7 +178,7 @@ export function PityHudBar({
               onClick={() => onToggleGuarantee(primaryFeatured.rarity)}
               title="点击一键切换小保底 / 大保底"
             >
-              <ShieldCheck size={13} />
+              <ShieldCheck size={14} />
               <span>
                 {primaryGuaranteed
                   ? '大保底 · 必中 UP'
@@ -246,7 +246,7 @@ export function PityHudBar({
             title="修改垫刀与保底状态"
             aria-label="修改垫刀与保底状态"
           >
-            <Pencil size={13} />
+            <Pencil size={14} />
             <span className="hide-on-mobile">改进度</span>
           </button>
         </div>

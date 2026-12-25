@@ -1,6 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { MonteCarloResult } from '../engine/analytics';
-import { computeChartTooltipPos } from '../utils/chart';
+import {
+  CHART_SPEC,
+  computeChartTooltipPos,
+  estimateSvgLabelWidth,
+  useChartDimensions,
+} from '../utils/chart';
 import { integer, percent } from '../utils/format';
 
 export function MonteCarloHistogram({
@@ -14,16 +19,13 @@ export function MonteCarloHistogram({
   currencyName?: string;
   onSelectBudget?: (units: number) => void;
 }) {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const { width: W, height: H, isCompact, pad, innerW, innerH } = useChartDimensions(canvasRef);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ left: number; top: number } | null>(null);
 
   const buckets = result.histogram;
   const n = buckets.length;
-  const W = 820;
-  const H = 310;
-  const pad = { left: 52, right: 50, top: 52, bottom: 38 };
-  const innerW = W - pad.left - pad.right;
-  const innerH = H - pad.top - pad.bottom;
 
   const maxRatio = useMemo(() => Math.max(0.01, ...buckets.map((b) => b.ratio)), [buckets]);
 
@@ -36,8 +38,10 @@ export function MonteCarloHistogram({
   }, [buckets]);
 
   const slotW = innerW / Math.max(1, n);
-  const barW = Math.max(3, slotW * 0.72);
+  const barW = Math.min(CHART_SPEC.maxBarWidth, Math.max(4, slotW * 0.68));
   const hovered = hoverIdx !== null ? buckets[hoverIdx] : null;
+  const maxXTicks = Math.max(4, Math.floor(innerW / (isCompact ? 56 : 76)));
+  const xTickStep = Math.max(1, Math.ceil(n / maxXTicks));
 
   const markerX = (units?: number) => {
     if (!units || !n) return null;
@@ -80,15 +84,15 @@ export function MonteCarloHistogram({
     return pts.join(' ');
   }, [n, pad.left, pad.top, innerH, slotW, cumulativeByBucket]);
 
-  // 顶部双层标注槽（y=31 / y=45），严格避让 y=14 的坐标轴标题，绝不重叠
+  // 顶部双层标注槽（y=30 / y=44），严格避让 y=14 的坐标轴标题，1:1 物理像素防重叠
   const markerAnchor = (x: number): { tx: number; anchor: 'start' | 'middle' | 'end'; center: number } => {
-    if (x > W - pad.right - 36) {
+    if (x > W - pad.right - 44) {
       const tx = Math.min(W - pad.right, x);
-      return { tx, anchor: 'end', center: tx - 28 };
+      return { tx, anchor: 'end', center: tx - 32 };
     }
-    if (x < pad.left + 36) {
+    if (x < pad.left + 44) {
       const tx = Math.max(pad.left, x);
-      return { tx, anchor: 'start', center: tx + 28 };
+      return { tx, anchor: 'start', center: tx + 32 };
     }
     return { tx: x, anchor: 'middle', center: x };
   };
@@ -100,12 +104,12 @@ export function MonteCarloHistogram({
   const p50Pos = p50X !== null ? markerAnchor(p50X) : null;
   const p90Pos = p90X !== null ? markerAnchor(p90X) : null;
   const p90TooCloseToP50 =
-    !sameP50P90 && p50Pos !== null && p90Pos !== null && Math.abs(p90Pos.center - p50Pos.center) < 76;
-  const p50LabelY = pad.top - 7;
-  const p90LabelY = p90TooCloseToP50 ? pad.top - 21 : pad.top - 7;
+    !sameP50P90 && p50Pos !== null && p90Pos !== null && Math.abs(p90Pos.center - p50Pos.center) < 88;
+  const p50LabelY = pad.top - 8;
+  const p90LabelY = p90TooCloseToP50 ? pad.top - 22 : pad.top - 8;
 
   const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) =>
-    computeChartTooltipPos(((pad.left + (idx + 0.5) * slotW) / W) * rect.width, clientY, rect, 188);
+    computeChartTooltipPos(((pad.left + (idx + 0.5) * slotW) / W) * rect.width, clientY, rect, 194);
 
   const quantileRibbon = [
     { label: '欧皇 25%', value: result.quantiles.p25, color: '#8ef5c8' },
@@ -117,7 +121,7 @@ export function MonteCarloHistogram({
   ].filter((q) => q.value !== undefined);
 
   return (
-    <div className="histogram-box">
+    <div className="chart-frame">
       <div className="chart-header-bar">
         <div className="chart-legend">
           <span>
@@ -145,8 +149,10 @@ export function MonteCarloHistogram({
         )}
       </div>
 
-      <div className="chart-canvas-relative">
+      <div className="chart-canvas-relative" ref={canvasRef}>
         <svg
+          width={W}
+          height={H}
           viewBox={`0 0 ${W} ${H}`}
           className="hist-svg"
           onMouseLeave={() => {
@@ -188,10 +194,17 @@ export function MonteCarloHistogram({
           </defs>
 
           {/* 坐标轴单位标题 */}
-          <text x={pad.left} y={14} fill="#8a9bb8" fontSize="10" fontWeight="600">
+          <text x={pad.left} y={14} fill="#8a9bb8" fontSize={CHART_SPEC.fontSizeLabel} fontWeight="600">
             单区间出货占比
           </text>
-          <text x={W - pad.right} y={14} textAnchor="end" fill="#63d8ff" fontSize="10" fontWeight="600">
+          <text
+            x={W - pad.right}
+            y={14}
+            textAnchor="end"
+            fill="#63d8ff"
+            fontSize={CHART_SPEC.fontSizeLabel}
+            fontWeight="600"
+          >
             累计达成率
           </text>
 
@@ -217,14 +230,21 @@ export function MonteCarloHistogram({
                   y1={y}
                   y2={y}
                   stroke={t === 0 ? 'rgba(160,180,220,0.28)' : 'rgba(160,180,220,0.1)'}
-                  strokeDasharray={t === 0.5 || t === 0.9 ? '3 5' : undefined}
+                  strokeDasharray={t === 0.5 ? '3 5' : undefined}
                 />
                 {(t === 0 || t === 0.5 || t === 1) && (
-                  <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="#8a9bb8" fontSize="10">
+                  <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="#8a9bb8" fontSize={CHART_SPEC.fontSizeAxis}>
                     {percent(maxRatio * t, maxRatio < 0.08 ? 1 : 0)}
                   </text>
                 )}
-                <text x={W - pad.right + 8} y={y + 4} textAnchor="start" fill="#63d8ff" fontSize="10" opacity="0.85">
+                <text
+                  x={W - pad.right + 8}
+                  y={y + 4}
+                  textAnchor="start"
+                  fill="#63d8ff"
+                  fontSize={CHART_SPEC.fontSizeAxis}
+                  opacity="0.85"
+                >
                   {Math.round(t * 100)}%
                 </text>
               </g>
@@ -258,19 +278,19 @@ export function MonteCarloHistogram({
                   y={pad.top + innerH - h}
                   width={barW}
                   height={h}
-                  rx={3}
+                  rx={CHART_SPEC.barRadius}
                   fill={withinBudget ? 'url(#mcBarInBudget)' : 'url(#mcBarOverBudget)'}
                   stroke={isActive ? '#ffffff' : 'none'}
-                  strokeWidth={isActive ? 1.2 : 0}
+                  strokeWidth={isActive ? 1.25 : 0}
                   opacity={isActive ? 1 : withinBudget ? 0.85 : 0.58}
                 />
-                {(i === 0 || i === n - 1 || i % Math.max(1, Math.ceil(n / 9)) === 0) && (
+                {(i === 0 || i === n - 1 || i % xTickStep === 0) && (
                   <text
                     x={pad.left + (i + 0.5) * slotW}
-                    y={H - 15}
+                    y={H - 20}
                     textAnchor="middle"
                     fill={isActive ? '#ffffff' : '#8a9bb8'}
-                    fontSize="10"
+                    fontSize={CHART_SPEC.fontSizeAxis}
                     fontWeight={isActive ? '700' : '400'}
                   >
                     {bucket.end}
@@ -281,7 +301,13 @@ export function MonteCarloHistogram({
           })}
 
           {/* X 轴单位说明 */}
-          <text x={pad.left + innerW / 2} y={H - 2} textAnchor="middle" fill="#6f809f" fontSize="10">
+          <text
+            x={pad.left + innerW / 2}
+            y={H - 4}
+            textAnchor="middle"
+            fill="#6f809f"
+            fontSize={CHART_SPEC.fontSizeAxis}
+          >
             消耗{result.unitLabel}数（{result.unitLabel}）
           </text>
 
@@ -291,7 +317,7 @@ export function MonteCarloHistogram({
               d={cdfLinePath}
               fill="none"
               stroke="#63d8ff"
-              strokeWidth="2.4"
+              strokeWidth={CHART_SPEC.strokeWidthMain}
               strokeLinejoin="round"
               style={{ filter: 'drop-shadow(0 0 6px rgba(99, 216, 255, 0.35))' }}
             />
@@ -307,7 +333,7 @@ export function MonteCarloHistogram({
                 y2={pad.top + innerH}
                 stroke="#a8f5cf"
                 strokeDasharray="4 4"
-                strokeWidth="1.2"
+                strokeWidth={CHART_SPEC.strokeWidthRef}
                 opacity="0.72"
               />
               <text
@@ -315,7 +341,7 @@ export function MonteCarloHistogram({
                 y={p50LabelY}
                 textAnchor={p50Pos.anchor}
                 fill="#a8f5cf"
-                fontSize="10"
+                fontSize={CHART_SPEC.fontSizeAxis}
                 fontWeight="700"
               >
                 50%: {result.quantiles.p50}
@@ -332,14 +358,14 @@ export function MonteCarloHistogram({
                 y2={pad.top + innerH}
                 stroke="#f6c453"
                 strokeDasharray="4 4"
-                strokeWidth="1.35"
+                strokeWidth={CHART_SPEC.strokeWidthRef}
               />
               <text
                 x={p90Pos.tx}
                 y={p90LabelY}
                 textAnchor={p90Pos.anchor}
                 fill="#f6c453"
-                fontSize="10"
+                fontSize={CHART_SPEC.fontSizeAxis}
                 fontWeight="700"
               >
                 {sameP50P90 ? `50%/90%: ${result.quantiles.p90}` : `90%: ${result.quantiles.p90}`}
@@ -362,16 +388,19 @@ export function MonteCarloHistogram({
               <circle
                 cx={budgetX}
                 cy={budgetDotY}
-                r="5"
+                r={CHART_SPEC.dotRadiusActive}
                 fill="#63d8ff"
                 stroke="#07101f"
                 strokeWidth="2"
               />
               {(() => {
                 const labelText = `${budgetUnits}${result.unitLabel} · ${percent(budgetRate, 1)}`;
-                const pillW = Math.max(82, labelText.length * 6.8 + 14);
+                const pillW = Math.max(88, estimateSvgLabelWidth(labelText) + 18);
                 const placeLeft = budgetX + pillW + 10 > W - pad.right;
-                const rx = placeLeft ? budgetX - pillW - 8 : budgetX + 8;
+                const rx = Math.max(
+                  pad.left + 4,
+                  Math.min(W - pad.right - pillW - 4, placeLeft ? budgetX - pillW - 10 : budgetX + 10),
+                );
                 const ry = Math.min(pad.top + innerH - 26, Math.max(pad.top + 4, budgetDotY - 12));
                 return (
                   <g>
@@ -381,16 +410,16 @@ export function MonteCarloHistogram({
                       width={pillW}
                       height={22}
                       rx={6}
-                      fill="rgba(7, 15, 29, 0.92)"
+                      fill="rgba(7, 15, 29, 0.94)"
                       stroke="#63d8ff"
                       strokeWidth="1"
                     />
                     <text
                       x={rx + pillW / 2}
-                      y={ry + 14.5}
+                      y={ry + 15}
                       textAnchor="middle"
                       fill="#e8fbff"
-                      fontSize="10.5"
+                      fontSize={CHART_SPEC.fontSizeAxis}
                       fontWeight="700"
                     >
                       {labelText}
@@ -406,7 +435,7 @@ export function MonteCarloHistogram({
             <circle
               cx={pad.left + (hoverIdx + 1) * slotW}
               cy={pad.top + innerH * (1 - cumulativeByBucket[hoverIdx])}
-              r="4.5"
+              r={CHART_SPEC.dotRadiusActive}
               fill="#ffffff"
               stroke="#63d8ff"
               strokeWidth="2"

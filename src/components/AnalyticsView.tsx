@@ -714,7 +714,7 @@ export function AnalyticsView() {
         {/* 当用户同步了“一次性大保底已消耗”的抽卡台进度时，给出极其清晰的提醒，杜绝误解 */}
         {consumedWarnings.length > 0 && (
           <div className="planner-state-warning" role="alert">
-            <AlertTriangle size={15} />
+            <AlertTriangle size={16} />
             <div className="planner-warning-text">
               <strong>注意：正在按你抽卡台的「已出金后」状态测算</strong>
               <span>{consumedWarnings.join(' ')}</span>
@@ -1040,7 +1040,7 @@ export function AnalyticsView() {
               title={isComboActive ? '请先切到单池目标后再运行单池 20 万抽校验' : ''}
               onClick={runDeepLongRunCheck}
             >
-              <Play size={13} /> 运行 20 万抽校验
+              <Play size={14} /> 运行 20 万抽校验
             </button>
           </div>
 

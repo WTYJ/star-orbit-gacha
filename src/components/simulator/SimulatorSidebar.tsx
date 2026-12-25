@@ -266,7 +266,7 @@ export function SimulatorSidebar({
                     setConfirmFullReset(false);
                   }}
                 >
-                  <Trash2 size={12} /> 清空 <ChevronDown size={11} />
+                  <Trash2 size={12} /> 清空 <ChevronDown size={12} />
                 </button>
 
                 {clearMenuOpen && (

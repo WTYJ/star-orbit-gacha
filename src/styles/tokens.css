@@ -26,6 +26,31 @@
   --green: #67e3ad;
   --red: #ff7789;
 
+  /* 统一字号阶梯（7 级语义化规范，彻底消除 1px 抖动与 <11px 极小字） */
+  --fs-2xs: 11px;   /* 紧凑徽章、角标、极简提示、图表刻度 */
+  --fs-xs:  12px;   /* 辅助文案、表头/表格、胶囊按钮、紧凑控件、图表图例与标题 */
+  --fs-base: 14px;  /* 全局正文、主导航、常规按钮、卡片标题 (h3)、表单输入 */
+  --fs-lg:  16px;   /* 区块标题 (h2)、品牌标题、核心数值输入 */
+  --fs-xl:  18px;   /* 弹窗标题、抽卡主按钮、保底主计数、浮窗核心数值 */
+  --fs-2xl: 24px;   /* 页面主标题 (h1)、分位与 KPI 核心数字、余额大字 */
+  --fs-3xl: clamp(28px, 3vw, 34px); /* 测算达成率超大核心结论数字 */
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* 统一图形与容器尺寸（4px 栅格规范） */
+  --graphic-2xs: 20px;  /* 四星小头像芯片 */
+  --graphic-xs:  24px;  /* 顶栏游戏头像、图鉴缩略图 */
+  --graphic-sm:  32px;  /* 品牌角标、顶栏图标按钮与胶囊高度 */
+  --graphic-md:  36px;  /* 游戏切换瓷砖头像、关于页游戏头像 */
+  --graphic-lg:  52px;  /* UP 角色/武器立绘框、关于页品牌徽章 */
+
+  /* 统计图统一规格 */
+  --chart-height: 320px;
+  --chart-height-mobile: 250px;
+  --chart-max-width: 1180px;
+
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;

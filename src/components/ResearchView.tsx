@@ -124,17 +124,17 @@ export function ResearchView() {
 
       <div className="research-callout-grid">
         <div className="research-callout panel-card">
-          <ShieldAlert size={24} />
+          <ShieldAlert size={20} />
           <h3>官方值 ≠ 攻略经验值</h3>
           <p>“74 抽起软保底、每抽 +6%”“80 抽武器池 63 抽起软保底”这类数值常见于玩家拟合，官方概率公示一般只写基础概率、含保底综合概率和硬保底上限。因此本项目把它们标成<strong>可关闭、可编辑的模拟假设</strong>。</p>
         </div>
         <div className="research-callout panel-card">
-          <Layers size={24} />
+          <Layers size={20} />
           <h3>“继承”要拆成四个维度</h3>
           <p>调研显示至少有四种独立状态：① 抽数计数是否跨池共享；② “下次出该档必为 UP”是否跨池共享；③ 定轨/命定值是否只限当期池；④ 井票/契约能否跨期并如何过期转化。框架分别建模，不混为一谈。</p>
         </div>
         <div className="research-callout panel-card">
-          <Puzzle size={24} />
+          <Puzzle size={20} />
           <h3>配置优先，代码插件兜底</h3>
           <p>常见规则全部走纯 JSON；类似“捕获明光连歪周期保护”这种跨周期状态机通过注册插件挂载。以后确定游戏，通常只需写一份新卡包 JSON，少数特殊机制再加几十行插件。</p>
         </div>
@@ -157,7 +157,7 @@ export function ResearchView() {
                   <td>{row.pity}</td>
                   <td>{row.up}</td>
                   <td>{row.special}</td>
-                  <td><a className="external-link" href={row.url} target="_blank" rel="noreferrer">官方出处 <ExternalLink size={13} /></a></td>
+                  <td><a className="external-link" href={row.url} target="_blank" rel="noreferrer">官方出处 <ExternalLink size={14} /></a></td>
                 </tr>
               ))}
             </tbody>

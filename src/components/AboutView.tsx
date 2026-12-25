@@ -40,14 +40,14 @@ export function AboutView() {
               <BookOpen size={14} /> 官方概率出处与机制说明
             </button>
             <a className="button ghost" href={REPO_URL} target="_blank" rel="noreferrer">
-              GitHub 仓库 <ExternalLink size={13} />
+              GitHub 仓库 <ExternalLink size={14} />
             </a>
           </div>
         </div>
 
         <div className="about-meta-grid">
           <div className="about-meta-card">
-            <Tag size={18} />
+            <Tag size={20} />
             <span>当前版本</span>
             <strong>v{APP_VERSION}</strong>
             <small>
@@ -58,19 +58,19 @@ export function AboutView() {
             </small>
           </div>
           <div className="about-meta-card">
-            <Layers size={18} />
+            <Layers size={20} />
             <span>内置正式游戏</span>
             <strong>{GAME_MANIFEST.length} 款游戏</strong>
             <small>合计 {totalPools} 个独立卡池</small>
           </div>
           <div className="about-meta-card">
-            <Cpu size={18} />
+            <Cpu size={20} />
             <span>核心架构</span>
             <strong>纯前端 + Worker</strong>
             <small>React 19 · TypeScript · Vite · Zod</small>
           </div>
           <div className="about-meta-card">
-            <HardDrive size={18} />
+            <HardDrive size={20} />
             <span>数据存储与隐私</span>
             <strong>100% 本地运行</strong>
             <small>零云端上报 · 支持 JSON/CSV 导出</small>

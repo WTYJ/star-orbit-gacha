@@ -131,7 +131,7 @@ export function PullDock({
           onClick={() => onPullUntil('topRarity')}
           title={`连抽直到出现 ${pool.rarityLabels[String(topRarity)] || `${topRarity}★`}`}
         >
-          <Zap size={13} /> 抽到出金
+          <Zap size={14} /> 抽到出金
         </button>
 
         {hasTopUp && (
@@ -142,7 +142,7 @@ export function PullDock({
             onClick={() => onPullUntil('up')}
             title={`连抽直到抽中当期 ${pool.rarityLabels[String(topRarity)] || `${topRarity}★`} UP`}
           >
-            <Target size={13} /> 抽到 UP
+            <Target size={14} /> 抽到 UP
           </button>
         )}
 

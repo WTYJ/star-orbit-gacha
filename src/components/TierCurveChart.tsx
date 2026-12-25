@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { TierCurveResult } from '../engine/analytics';
-import { computeChartTooltipPos } from '../utils/chart';
+import { CHART_SPEC, computeChartTooltipPos, useChartDimensions } from '../utils/chart';
 import { percent } from '../utils/format';
 
 export function TierCurveChart({
@@ -10,14 +10,11 @@ export function TierCurveChart({
   curve: TierCurveResult;
   softStartAt?: number;
 }) {
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const { width: W, height: H, isCompact, pad, innerW, innerH } = useChartDimensions(canvasRef);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [tooltipPos, setTooltipPos] = useState<{ left: number; top: number } | null>(null);
 
-  const W = 820;
-  const H = 302;
-  const pad = { left: 50, right: 50, top: 46, bottom: 38 };
-  const innerW = W - pad.left - pad.right;
-  const innerH = H - pad.top - pad.bottom;
   const points = curve.points;
   const n = points.length;
   const unit = curve.unitLabel || '抽';
@@ -58,9 +55,9 @@ export function TierCurveChart({
     return `${cumPath} L${xAt(lastIdx).toFixed(1)},${(pad.top + innerH).toFixed(1)} L${xAt(firstIdx).toFixed(1)},${(pad.top + innerH).toFixed(1)} Z`;
   }, [cumPath, sampled, n, pad.left, innerW, pad.top, innerH]);
 
-  const barWidth = Math.min(44, Math.max(2, (innerW / Math.max(1, sampled.length)) * 0.62));
+  const barWidth = Math.min(CHART_SPEC.maxBarWidth, Math.max(2, (innerW / Math.max(1, sampled.length)) * 0.62));
   const hovered = hoverIndex !== null ? points[Math.min(n - 1, Math.max(0, hoverIndex))] : null;
-  const tickCount = Math.min(n, 7);
+  const tickCount = Math.min(n, Math.max(4, Math.floor(innerW / (isCompact ? 68 : 96))));
 
   // 软保底起点在未来第几抽
   const softStartIndex = useMemo(() => {
@@ -73,7 +70,7 @@ export function TierCurveChart({
   const p90Index = curve.quantiles.p90 ? Math.min(n - 1, curve.quantiles.p90 - 1) : null;
 
   const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) =>
-    computeChartTooltipPos((xAt(idx) / W) * rect.width, clientY, rect, 176);
+    computeChartTooltipPos((xAt(idx) / W) * rect.width, clientY, rect, 184);
 
   const hoveredStageLabel = hovered
     ? hovered.targetRate >= 0.9999
@@ -84,8 +81,8 @@ export function TierCurveChart({
     : '';
 
   return (
-    <div className="curve-chart-wrap">
-      {curve.note && <p className="field-hint" style={{ marginBottom: 8 }}>{curve.note}</p>}
+    <div className="chart-frame">
+      {curve.note && <p className="field-hint" style={{ marginTop: 0, marginBottom: 8 }}>{curve.note}</p>}
       <div className="chart-header-bar">
         <div className="chart-legend">
           <span>
@@ -107,8 +104,10 @@ export function TierCurveChart({
         </span>
       </div>
 
-      <div className="chart-canvas-relative">
+      <div className="chart-canvas-relative" ref={canvasRef}>
         <svg
+          width={W}
+          height={H}
           viewBox={`0 0 ${W} ${H}`}
           className="curve-svg"
           onMouseLeave={() => {
@@ -132,10 +131,17 @@ export function TierCurveChart({
             </linearGradient>
           </defs>
 
-          <text x={pad.left} y={14} fill="#63d8ff" fontSize="10" fontWeight="600">
+          <text x={pad.left} y={14} fill="#63d8ff" fontSize={CHART_SPEC.fontSizeLabel} fontWeight="600">
             累计出金概率
           </text>
-          <text x={W - pad.right} y={14} textAnchor="end" fill="#f6c453" fontSize="10" fontWeight="600">
+          <text
+            x={W - pad.right}
+            y={14}
+            textAnchor="end"
+            fill="#f6c453"
+            fontSize={CHART_SPEC.fontSizeLabel}
+            fontWeight="600"
+          >
             单{unit}首金占比
           </text>
 
@@ -149,12 +155,27 @@ export function TierCurveChart({
                   y1={y}
                   y2={y}
                   stroke={t === 0 ? 'rgba(160,180,220,0.28)' : 'rgba(160,180,220,0.1)'}
+                  strokeDasharray={t === 0.5 ? '3 5' : undefined}
                 />
-                <text x={pad.left - 8} y={y + 4} textAnchor="end" fill="#63d8ff" fontSize="10" opacity="0.88">
+                <text
+                  x={pad.left - 8}
+                  y={y + 4}
+                  textAnchor="end"
+                  fill="#63d8ff"
+                  fontSize={CHART_SPEC.fontSizeAxis}
+                  opacity="0.88"
+                >
                   {Math.round(t * 100)}%
                 </text>
                 {(t === 0 || t === 0.5 || t === 1) && (
-                  <text x={W - pad.right + 8} y={y + 4} textAnchor="start" fill="#f6c453" fontSize="10" opacity="0.85">
+                  <text
+                    x={W - pad.right + 8}
+                    y={y + 4}
+                    textAnchor="start"
+                    fill="#f6c453"
+                    fontSize={CHART_SPEC.fontSizeAxis}
+                    opacity="0.85"
+                  >
                     {percent(maxMarginal * t, maxMarginal < 0.08 ? 1 : 0)}
                   </text>
                 )}
@@ -176,7 +197,7 @@ export function TierCurveChart({
                 y={pad.top + innerH - barH}
                 width={barWidth}
                 height={barH}
-                rx={2}
+                rx={Math.min(CHART_SPEC.barRadius, barWidth / 2)}
                 fill="#f6c453"
                 opacity={hoverIndex === index ? 0.95 : 0.48}
               />
@@ -186,7 +207,7 @@ export function TierCurveChart({
           {/* 软保底起点标记 */}
           {softStartIndex !== null && (() => {
             const sx = xAt(softStartIndex);
-            const anchor = sx > W - pad.right - 40 ? 'end' : sx < pad.left + 40 ? 'start' : 'middle';
+            const anchor = sx > W - pad.right - 48 ? 'end' : sx < pad.left + 48 ? 'start' : 'middle';
             const tx = anchor === 'end' ? Math.min(W - pad.right, sx) : anchor === 'start' ? Math.max(pad.left, sx) : sx;
             return (
               <g>
@@ -197,14 +218,14 @@ export function TierCurveChart({
                   y2={pad.top + innerH}
                   stroke="#c4b5fd"
                   strokeDasharray="4 4"
-                  strokeWidth="1.2"
+                  strokeWidth={CHART_SPEC.strokeWidthRef}
                 />
                 <text
                   x={tx}
-                  y={pad.top - 9}
+                  y={pad.top - 8}
                   textAnchor={anchor}
                   fill="#c4b5fd"
-                  fontSize="10"
+                  fontSize={CHART_SPEC.fontSizeAxis}
                   fontWeight="600"
                 >
                   软保底 +{points[softStartIndex].futurePull}
@@ -214,44 +235,53 @@ export function TierCurveChart({
           })()}
 
           {/* 累计出金曲线 */}
-          {n > 1 && <path d={cumPath} fill="none" stroke="#63d8ff" strokeWidth="2.5" />}
+          {n > 1 && <path d={cumPath} fill="none" stroke="#63d8ff" strokeWidth={CHART_SPEC.strokeWidthMain} />}
 
           {/* 50% / 90% 曲线关键点标注 */}
           {p50Index !== null && (
-            <g>
-              <circle
-                cx={xAt(p50Index)}
-                cy={pad.top + innerH * (1 - points[p50Index].cumulativeProbability)}
-                r="4"
-                fill="#67e3ad"
-                stroke="#070c15"
-                strokeWidth="1.5"
-              />
-            </g>
+            <circle
+              cx={xAt(p50Index)}
+              cy={pad.top + innerH * (1 - points[p50Index].cumulativeProbability)}
+              r={CHART_SPEC.dotRadiusKey}
+              fill="#67e3ad"
+              stroke="#070c15"
+              strokeWidth="1.5"
+            />
           )}
           {p90Index !== null && (
-            <g>
-              <circle
-                cx={xAt(p90Index)}
-                cy={pad.top + innerH * (1 - points[p90Index].cumulativeProbability)}
-                r="4"
-                fill="#f6c453"
-                stroke="#070c15"
-                strokeWidth="1.5"
-              />
-            </g>
+            <circle
+              cx={xAt(p90Index)}
+              cy={pad.top + innerH * (1 - points[p90Index].cumulativeProbability)}
+              r={CHART_SPEC.dotRadiusKey}
+              fill="#f6c453"
+              stroke="#070c15"
+              strokeWidth="1.5"
+            />
           )}
 
           {Array.from({ length: tickCount }, (_, i) => {
             const index = tickCount <= 1 ? 0 : Math.round((i / (tickCount - 1)) * (n - 1));
             const p = points[index];
             return (
-              <text key={i} x={xAt(index)} y={H - 15} textAnchor="middle" fill="#8a9bb8" fontSize="10">
+              <text
+                key={i}
+                x={xAt(index)}
+                y={H - 20}
+                textAnchor="middle"
+                fill="#8a9bb8"
+                fontSize={CHART_SPEC.fontSizeAxis}
+              >
                 {p ? `+${p.futurePull}` : ''}
               </text>
             );
           })}
-          <text x={pad.left + innerW / 2} y={H - 2} textAnchor="middle" fill="#6f809f" fontSize="10">
+          <text
+            x={pad.left + innerW / 2}
+            y={H - 4}
+            textAnchor="middle"
+            fill="#6f809f"
+            fontSize={CHART_SPEC.fontSizeAxis}
+          >
             从当前起再抽次数（{unit}）
           </text>
 
@@ -270,7 +300,7 @@ export function TierCurveChart({
               <circle
                 cx={xAt(hoverIndex)}
                 cy={pad.top + innerH * (1 - hovered.cumulativeProbability)}
-                r="5"
+                r={CHART_SPEC.dotRadiusActive}
                 fill="#ffffff"
                 stroke="#63d8ff"
                 strokeWidth="2"

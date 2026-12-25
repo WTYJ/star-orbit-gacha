@@ -118,14 +118,14 @@ export function SettingsPopover() {
                   className="button ghost small"
                   onClick={() => downloadJson(`${pack.id}-session.json`, { packId: pack.id, state })}
                 >
-                  <Download size={13} /> 导出存档
+                  <Download size={14} /> 导出存档
                 </button>
                 <button
                   type="button"
                   className="button ghost small"
                   onClick={() => fileRef.current?.click()}
                 >
-                  <Upload size={13} /> 导入存档
+                  <Upload size={14} /> 导入存档
                 </button>
               </div>
               <button
@@ -134,7 +134,7 @@ export function SettingsPopover() {
                 style={{ marginTop: 6 }}
                 onClick={() => downloadJson(`${pack.shortTitle}-pack.json`, pack)}
               >
-                <Download size={13} /> 导出当前规则 JSON
+                <Download size={14} /> 导出当前规则 JSON
               </button>
               <input
                 ref={fileRef}

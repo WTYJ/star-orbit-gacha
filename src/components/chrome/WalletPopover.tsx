@@ -70,7 +70,7 @@ export function WalletPopover() {
             </span>
           </>
         )}
-        <ChevronDown size={13} className={`chevron-icon ${open ? 'rotated' : ''}`} />
+        <ChevronDown size={14} className={`chevron-icon ${open ? 'rotated' : ''}`} />
       </button>
 
       {open && (

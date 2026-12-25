@@ -239,7 +239,7 @@ export function SimulatorView({ mobilePane = 'stage' }: { mobilePane?: 'stage' |
             <section className="event-strip" aria-label="活动赠送与兑换">
               {freeCid && (
                 <div className={`event-chip-card ${freeCount >= 10 ? 'ready' : ''}`}>
-                  <Gift size={15} />
+                  <Gift size={16} />
                   <div className="event-chip-text">
                     <strong>加急免费十连 · 可用 {Math.floor(freeCount / 10)} 次</strong>
                     <small>不计入也不消耗保底计数</small>
@@ -257,7 +257,7 @@ export function SimulatorView({ mobilePane = 'stage' }: { mobilePane?: 'stage' |
 
               {pool.spark && (
                 <div className={`event-chip-card ${getSparkPoints(state, pool) >= pool.spark.cost ? 'ready' : ''}`}>
-                  <Ticket size={15} />
+                  <Ticket size={16} />
                   <div className="event-chip-text">
                     <strong>
                       井票 {integer(getSparkPoints(state, pool))} / {integer(pool.spark.cost)}
@@ -272,7 +272,7 @@ export function SimulatorView({ mobilePane = 'stage' }: { mobilePane?: 'stage' |
 
               {milestones.map((m) => (
                 <div key={m.id} className={`event-chip-card ${m.ready ? 'ready' : ''}`}>
-                  <CheckCircle2 size={15} />
+                  <CheckCircle2 size={16} />
                   <div className="event-chip-text">
                     <strong>{m.label}</strong>
                     <small>

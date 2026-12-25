@@ -503,7 +503,7 @@ export function WorkshopView() {
               className={viewMode === 'visual' ? 'active' : ''}
               onClick={() => setViewMode('visual')}
             >
-              <SlidersHorizontal size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              <SlidersHorizontal size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
               可视化编辑
             </button>
             <button
@@ -511,7 +511,7 @@ export function WorkshopView() {
               className={viewMode === 'json' ? 'active' : ''}
               onClick={() => setViewMode('json')}
             >
-              <Code2 size={13} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+              <Code2 size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
               JSON 源码
             </button>
           </div>
@@ -529,7 +529,7 @@ export function WorkshopView() {
           ) : (
             <div className="validation-issues">
               <strong>
-                <FileJson size={15} /> 有 {effectiveValidation.issues.length} 处需要修正：
+                <FileJson size={16} /> 有 {effectiveValidation.issues.length} 处需要修正：
               </strong>
               <ul>
                 {effectiveValidation.issues.slice(0, 5).map((issue, i) => (
@@ -558,14 +558,14 @@ export function WorkshopView() {
             还原
           </button>
           <button type="button" className="button ghost small" onClick={() => fileRef.current?.click()}>
-            <Upload size={13} /> 导入
+            <Upload size={14} /> 导入
           </button>
           <button
             type="button"
             className="button ghost small"
             onClick={() => downloadJson(`${(draftObj || pack).shortTitle}-config.json`, draftObj || pack)}
           >
-            <Download size={13} /> 导出
+            <Download size={14} /> 导出
           </button>
           {pack.kind === 'custom' && customPacks.some((p) => p.id === pack.id) && (
             <button
@@ -573,7 +573,7 @@ export function WorkshopView() {
               className="button danger-ghost small"
               onClick={() => deleteCustomPack(pack.id)}
             >
-              <Trash2 size={13} /> 删除
+              <Trash2 size={14} /> 删除
             </button>
           )}
           <button
@@ -757,7 +757,7 @@ export function WorkshopView() {
                             step="1"
                             min={0}
                             max={100}
-                            style={{ width: 76, padding: '4px 8px', fontSize: 12 }}
+                            style={{ width: 76, padding: '4px 8px', fontSize: 'var(--fs-xs)' }}
                             value={Number((rule.chance * 100).toFixed(2))}
                             disabled={rule.selectable}
                             onChange={(e) =>
@@ -1131,7 +1131,7 @@ export function WorkshopView() {
                           })
                         }
                       >
-                        <Trash2 size={13} />
+                        <Trash2 size={14} />
                       </button>
                     </div>
                   );
@@ -1518,7 +1518,7 @@ export function WorkshopView() {
                             title="移除插件"
                             onClick={() => mutatePool((p) => { p.plugins?.splice(index, 1); })}
                           >
-                            <Trash2 size={13} />
+                            <Trash2 size={14} />
                           </button>
                         </div>
                       </div>

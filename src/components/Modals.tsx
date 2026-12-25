@@ -53,7 +53,7 @@ function Modal({
             {subtitle && <p>{subtitle}</p>}
           </div>
           <button type="button" className="icon-button" onClick={onClose} aria-label="关闭弹窗">
-            <X size={19} />
+            <X size={16} />
           </button>
         </header>
         <div className="modal-content">{children}</div>
@@ -205,7 +205,7 @@ export function PullResultModal({
                 disabled={closed}
                 onClick={() => onPullUntil('topRarity')}
               >
-                <Zap size={13} /> 抽到出金
+                <Zap size={14} /> 抽到出金
               </button>
             )}
           </div>
@@ -221,7 +221,7 @@ export function PullResultModal({
           style={{ ['--peak-color' as string]: rarityColor(topRarity) }}
         >
           <strong>
-            <Sparkles size={15} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+            <Sparkles size={16} style={{ verticalAlign: '-2px', marginRight: 6 }} />
             出金啦：{peakItems.map((p) => `${p.name}${p.isUp ? '（UP）' : ''}`).join('、')}
           </strong>
         </div>

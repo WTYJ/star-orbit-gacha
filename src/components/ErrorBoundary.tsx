@@ -22,12 +22,12 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <div className="error-boundary-shell">
         <div className="error-boundary-card panel-card">
-          <AlertTriangle size={34} />
+          <AlertTriangle size={32} />
           <h1>界面遇到了一点意外</h1>
           <p>{this.state.message}</p>
           <div className="error-boundary-actions">
             <button className="button primary" onClick={() => window.location.reload()}>
-              <RotateCcw size={15} /> 重新加载页面
+              <RotateCcw size={14} /> 重新加载页面
             </button>
             <button
               className="button ghost"
