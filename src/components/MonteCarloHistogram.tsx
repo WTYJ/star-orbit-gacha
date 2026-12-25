@@ -19,8 +19,8 @@ export function MonteCarloHistogram({
   const buckets = result.histogram;
   const n = buckets.length;
   const W = 820;
-  const H = 296;
-  const pad = { left: 52, right: 50, top: 38, bottom: 38 };
+  const H = 310;
+  const pad = { left: 52, right: 50, top: 52, bottom: 38 };
   const innerW = W - pad.left - pad.right;
   const innerH = H - pad.top - pad.bottom;
 
@@ -79,10 +79,29 @@ export function MonteCarloHistogram({
     return pts.join(' ');
   }, [n, pad.left, pad.top, innerH, slotW, cumulativeByBucket]);
 
-  // 避免 P50 / P90 顶部标签重叠
-  const p50LabelY = pad.top - 12;
-  const p90TooCloseToP50 = p50X !== null && p90X !== null && Math.abs(p90X - p50X) < 68;
-  const p90LabelY = p90TooCloseToP50 ? pad.top - 24 : pad.top - 12;
+  // 顶部双层标注槽（y=31 / y=45），严格避让 y=14 的坐标轴标题，绝不重叠
+  const markerAnchor = (x: number): { tx: number; anchor: 'start' | 'middle' | 'end'; center: number } => {
+    if (x > W - pad.right - 36) {
+      const tx = Math.min(W - pad.right, x);
+      return { tx, anchor: 'end', center: tx - 28 };
+    }
+    if (x < pad.left + 36) {
+      const tx = Math.max(pad.left, x);
+      return { tx, anchor: 'start', center: tx + 28 };
+    }
+    return { tx: x, anchor: 'middle', center: x };
+  };
+
+  const sameP50P90 =
+    result.quantiles.p50 !== undefined &&
+    result.quantiles.p90 !== undefined &&
+    result.quantiles.p50 === result.quantiles.p90;
+  const p50Pos = p50X !== null ? markerAnchor(p50X) : null;
+  const p90Pos = p90X !== null ? markerAnchor(p90X) : null;
+  const p90TooCloseToP50 =
+    !sameP50P90 && p50Pos !== null && p90Pos !== null && Math.abs(p90Pos.center - p50Pos.center) < 76;
+  const p50LabelY = pad.top - 7;
+  const p90LabelY = p90TooCloseToP50 ? pad.top - 21 : pad.top - 7;
 
   const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) => {
     const tooltipW = Math.min(232, Math.max(180, rect.width - 12));
@@ -287,7 +306,7 @@ export function MonteCarloHistogram({
           )}
 
           {/* P50 / P90 参考虚线 */}
-          {p50X !== null && (
+          {p50X !== null && p50Pos && !sameP50P90 && (
             <g>
               <line
                 x1={p50X}
@@ -300,9 +319,9 @@ export function MonteCarloHistogram({
                 opacity="0.72"
               />
               <text
-                x={Math.min(W - pad.right - 22, Math.max(pad.left + 22, p50X))}
+                x={p50Pos.tx}
                 y={p50LabelY}
-                textAnchor="middle"
+                textAnchor={p50Pos.anchor}
                 fill="#a8f5cf"
                 fontSize="10"
                 fontWeight="700"
@@ -312,7 +331,7 @@ export function MonteCarloHistogram({
             </g>
           )}
 
-          {p90X !== null && (
+          {p90X !== null && p90Pos && (
             <g>
               <line
                 x1={p90X}
@@ -324,14 +343,14 @@ export function MonteCarloHistogram({
                 strokeWidth="1.35"
               />
               <text
-                x={Math.min(W - pad.right - 24, Math.max(pad.left + 24, p90X))}
+                x={p90Pos.tx}
                 y={p90LabelY}
-                textAnchor="middle"
+                textAnchor={p90Pos.anchor}
                 fill="#f6c453"
                 fontSize="10"
                 fontWeight="700"
               >
-                90%: {result.quantiles.p90}
+                {sameP50P90 ? `50%/90%: ${result.quantiles.p90}` : `90%: ${result.quantiles.p90}`}
               </text>
             </g>
           )}

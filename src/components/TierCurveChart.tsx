@@ -13,8 +13,8 @@ export function TierCurveChart({
   const [tooltipPos, setTooltipPos] = useState<{ left: number; top: number } | null>(null);
 
   const W = 820;
-  const H = 290;
-  const pad = { left: 50, right: 50, top: 34, bottom: 38 };
+  const H = 302;
+  const pad = { left: 50, right: 50, top: 46, bottom: 38 };
   const innerW = W - pad.left - pad.right;
   const innerH = H - pad.top - pad.bottom;
   const points = curve.points;
@@ -192,29 +192,34 @@ export function TierCurveChart({
           })}
 
           {/* 软保底起点标记 */}
-          {softStartIndex !== null && (
-            <g>
-              <line
-                x1={xAt(softStartIndex)}
-                x2={xAt(softStartIndex)}
-                y1={pad.top}
-                y2={pad.top + innerH}
-                stroke="#c4b5fd"
-                strokeDasharray="4 4"
-                strokeWidth="1.2"
-              />
-              <text
-                x={Math.min(W - pad.right - 30, Math.max(pad.left + 30, xAt(softStartIndex)))}
-                y={pad.top - 9}
-                textAnchor="middle"
-                fill="#c4b5fd"
-                fontSize="10"
-                fontWeight="600"
-              >
-                软保底 +{points[softStartIndex].futurePull}
-              </text>
-            </g>
-          )}
+          {softStartIndex !== null && (() => {
+            const sx = xAt(softStartIndex);
+            const anchor = sx > W - pad.right - 40 ? 'end' : sx < pad.left + 40 ? 'start' : 'middle';
+            const tx = anchor === 'end' ? Math.min(W - pad.right, sx) : anchor === 'start' ? Math.max(pad.left, sx) : sx;
+            return (
+              <g>
+                <line
+                  x1={sx}
+                  x2={sx}
+                  y1={pad.top}
+                  y2={pad.top + innerH}
+                  stroke="#c4b5fd"
+                  strokeDasharray="4 4"
+                  strokeWidth="1.2"
+                />
+                <text
+                  x={tx}
+                  y={pad.top - 9}
+                  textAnchor={anchor}
+                  fill="#c4b5fd"
+                  fontSize="10"
+                  fontWeight="600"
+                >
+                  软保底 +{points[softStartIndex].futurePull}
+                </text>
+              </g>
+            );
+          })()}
 
           {/* 累计出金曲线 */}
           {n > 1 && <path d={cumPath} fill="none" stroke="#63d8ff" strokeWidth="2.5" />}
