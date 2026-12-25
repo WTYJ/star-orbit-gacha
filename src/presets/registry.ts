@@ -104,6 +104,8 @@ export const GAME_MANIFEST: PackSummary[] = [
     themeColor: '#93c5fd',
     poolCount: 6,
     defaultPoolId: 'sp-limited-cinderella',
+    thumbUrl: 'https://patchwiki.biligame.com/images/byzc/1/17/budicy81mwbiz3p8vospkvx17cl3sgs.png',
+    thumbFit: 'cover-top',
   },
 ];
 

@@ -21,6 +21,8 @@ const sources = [
   { title: '终末地官网「锻砧、行囊与蜜糖」特许寻访说明（加急招募/情报书/武库配额）', url: 'https://endfield.hypergryph.com/news/8535', tag: '官方' },
   { title: '终末地卡池数据同步库（物品权重/概率/规则原文核对）', url: 'https://www.fz.wiki/wiki/%E5%8D%A1%E6%B1%A0', tag: '游戏数据同步' },
   { title: '白银之城官网（Elementa / 乐元素全球公测主站）', url: 'https://silverpalace.elementagames.com/zh-cn', tag: '官方入口' },
+  { title: '白银之城 BWIKI 图鉴·角色（官方扉页立绘与简中译名）', url: 'https://wiki.biligame.com/byzc/%E5%9B%BE%E9%89%B4%C2%B7%E8%A7%92%E8%89%B2', tag: '公开图鉴' },
+  { title: '白银之城 Motive 动机数据库（游戏内 5★/4★/3★ 动机图标）', url: 'https://www.silverpalacebuild.com/motives', tag: '游戏数据同步' },
   { title: '白银之城 TapTap 官方社区（2026-12-19《工作室信笺》概率与 100/80 保底机制详解）', url: 'https://www.taptap.cn/app/751799', tag: '官方公告' },
 ];
 
