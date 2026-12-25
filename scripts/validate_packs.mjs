@@ -8,7 +8,15 @@ import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const gamesDir = path.join(rootDir, 'src', 'presets', 'games');
-const files = ['genshin.json', 'wuwa.json', 'hsr.json', 'zzz.json', 'arknights.json', 'endfield.json'];
+const files = [
+  'genshin.json',
+  'wuwa.json',
+  'hsr.json',
+  'zzz.json',
+  'arknights.json',
+  'endfield.json',
+  'silverpalace.json',
+];
 
 let failed = false;
 

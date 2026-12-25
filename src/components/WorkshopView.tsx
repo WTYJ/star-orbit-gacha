@@ -92,6 +92,61 @@ function PluginOptionsEditor({
     );
   }
 
+  if (pluginId === 'sp-non-reset-pity') {
+    const hardLimit = typeof value.hardLimit === 'number' ? value.hardLimit : 100;
+    const softStartAt = typeof value.softStartAt === 'number' ? value.softStartAt : 66;
+    const penult = typeof value.penultimateRate === 'number' ? value.penultimateRate : 0.3;
+    const exponent = typeof value.exponent === 'number' ? value.exponent : 2.0;
+    return (
+      <div className="field-grid-2">
+        <label className="field-block">
+          <span>限定硬保底抽数</span>
+          <input
+            type="number"
+            min={2}
+            max={500}
+            value={hardLimit}
+            onChange={(e) => onChange({ ...value, hardLimit: Math.max(2, Number(e.target.value) || 100) })}
+          />
+        </label>
+        <label className="field-block">
+          <span>软保底递增起始抽</span>
+          <input
+            type="number"
+            min={1}
+            max={hardLimit - 1}
+            value={softStartAt}
+            onChange={(e) => onChange({ ...value, softStartAt: Math.max(1, Number(e.target.value) || 66) })}
+          />
+        </label>
+        <label className="field-block">
+          <span>硬保底前一抽限定概率（%）</span>
+          <input
+            type="number"
+            step="0.5"
+            min={0.4}
+            max={100}
+            value={Number((penult * 100).toFixed(2))}
+            onChange={(e) =>
+              onChange({ ...value, penultimateRate: Math.min(1, Math.max(0.004, (Number(e.target.value) || 30) / 100)) })
+            }
+          />
+        </label>
+        <label className="field-block">
+          <span>递增曲线指数（1=线性，2=二次递增）</span>
+          <input
+            type="number"
+            step="0.1"
+            min={0.2}
+            max={5}
+            value={exponent}
+            onChange={(e) => onChange({ ...value, exponent: Math.min(5, Math.max(0.2, Number(e.target.value) || 2)) })}
+          />
+        </label>
+      </div>
+    );
+  }
+
   return (
     <div className="plugin-options-editor">
       <input

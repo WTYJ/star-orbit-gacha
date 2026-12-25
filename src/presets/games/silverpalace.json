@@ -1,0 +1,461 @@
+{
+  "id": "game-silverpalace",
+  "title": "白银之城 · 公测破幕规则卡包",
+  "shortTitle": "白银之城",
+  "gameShortName": "白银之城",
+  "gameLabel": "白银之城 · 1.0 公测「破幕」体系",
+  "kind": "game",
+  "themeColor": "#93c5fd",
+  "description": "依据《白银之城》（Silver Palace）2026 年 12 月 14 日公测规则与 12 月 19 日官方《工作室信笺》概率补充说明建模，完整收录限时剧目（100 抽必得当期限定、常驻 5★ 不重置计数）、限时独白（80 抽必得当期限定动机）、固定剧目（80 保底 + 200 抽启幕自荐）、固定独白与首演剧目（50 抽新手池十连 8 折）。",
+  "assumptionNote": "12 月 19 日官方《工作室信笺》公示了基础概率（常驻 0.4% + 限定 0.4% = 0.8%）、第 66 抽起递增、第 99 抽 30% / 第 79 抽 14.4%、100/80 抽必得当期限定以及综合概率（限定 1.4%/1.5%），但未公开 66–98 抽的中间递增函数；本卡包采用与官方 1.40%/1.50% 综合限定率严密对齐的平滑递增拟合曲线（可在「自定义规则」中自由调整指数）。",
+  "updatedAt": "2026-12-25",
+  "sources": [
+    {
+      "title": "《白银之城》官方网站（国服）",
+      "url": "https://www.silverpalace.cn",
+      "kind": "official"
+    },
+    {
+      "title": "《白银之城》2026-12-19 官方《工作室信笺》（破幕概率与 66/99/100 抽机制公示）",
+      "url": "https://www.silverpalace.cn",
+      "kind": "official"
+    }
+  ],
+  "currencies": [
+    {
+      "id": "reactorCrystal",
+      "name": "反应釜晶体",
+      "symbol": "◈",
+      "color": "#93c5fd",
+      "description": "通用抽卡货币，160 晶体可兑换 1 枚任意破幕弹药"
+    },
+    {
+      "id": "judgementShot",
+      "name": "审视弹",
+      "symbol": "✦",
+      "color": "#f59e0b",
+      "description": "限时剧目（限定角色池）专用"
+    },
+    {
+      "id": "deductionShot",
+      "name": "解谜弹",
+      "symbol": "❖",
+      "color": "#38bdf8",
+      "description": "限时独白（限定动机/武器池）专用"
+    },
+    {
+      "id": "simulationShot",
+      "name": "演绎弹",
+      "symbol": "◇",
+      "color": "#cbd5e1",
+      "description": "固定剧目、固定独白与首演剧目通用"
+    },
+    {
+      "id": "thoughtGrit",
+      "name": "思维砂砾",
+      "symbol": "✧",
+      "color": "#a78bfa",
+      "description": "破幕附赠兑换代币"
+    }
+  ],
+  "initialWallet": {
+    "reactorCrystal": 25600,
+    "judgementShot": 20,
+    "deductionShot": 10,
+    "simulationShot": 40,
+    "thoughtGrit": 0
+  },
+  "exchangeRules": [
+    {
+      "id": "sp-ex-1",
+      "from": "reactorCrystal",
+      "to": "judgementShot",
+      "fromAmount": 160,
+      "toAmount": 1,
+      "label": "160 反应釜晶体 → 1 审视弹"
+    },
+    {
+      "id": "sp-ex-2",
+      "from": "reactorCrystal",
+      "to": "deductionShot",
+      "fromAmount": 160,
+      "toAmount": 1,
+      "label": "160 反应釜晶体 → 1 解谜弹"
+    },
+    {
+      "id": "sp-ex-3",
+      "from": "reactorCrystal",
+      "to": "simulationShot",
+      "fromAmount": 160,
+      "toAmount": 1,
+      "label": "160 反应釜晶体 → 1 演绎弹"
+    }
+  ],
+  "pricing": {
+    "currencyId": "reactorCrystal",
+    "perPull": 160
+  },
+  "items": [
+    { "id": "sp-c5-cinderella", "name": "灰姑娘", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": true, "accent": "#f97316", "subtitle": "燃烧 · 凶手 · 厄什栗" },
+    { "id": "sp-c5-redrose", "name": "红蔷薇", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": true, "accent": "#e11d48", "subtitle": "燃烧 · 救星 · 舞者" },
+    { "id": "sp-c5-rex", "name": "雷可司", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "电激 · 英雄 · 监察官" },
+    { "id": "sp-c5-tinsley", "name": "汀思黎", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "纯化 · 护卫 · 优等生" },
+    { "id": "sp-c5-curatie", "name": "库拉蒂", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#60a5fa", "subtitle": "凝结 · 护卫 · 潮汐骑士" },
+    { "id": "sp-c5-cynthia", "name": "馨西亚二世", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#f472b6", "subtitle": "纯化 · 证人 · 令嬢" },
+    { "id": "sp-c5-morgane", "name": "摩戈", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#94a3b8", "subtitle": "腐化 · 亡者 · 墓守" },
+
+    { "id": "sp-c4-bentham", "name": "边沁", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "凝结 · 谐振输出" },
+    { "id": "sp-c4-argos", "name": "尔阁", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#60a5fa", "subtitle": "凝结 · 证人 · 酒保" },
+    { "id": "sp-c4-firtho", "name": "法索", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#4ade80", "subtitle": "辉核 · 护卫 · 医生" },
+    { "id": "sp-c4-fu", "name": "弗乌", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#fb923c", "subtitle": "燃烧 · 英雄 · 女仆" },
+    { "id": "sp-c4-cordelia", "name": "考迪利亚", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#f87171", "subtitle": "燃烧 · 亡者" },
+    { "id": "sp-c4-lauren", "name": "劳伦", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "电激 · 护卫 · 警部长" },
+    { "id": "sp-c4-grim", "name": "格林", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "电激 · 证人 · 记者" },
+    { "id": "sp-c4-susan", "name": "梭闪", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "重力 · 护卫 · 信使" },
+    { "id": "sp-c4-faith", "name": "费伊斯", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#a855f7", "subtitle": "重力 · 护卫 · 接待员" },
+    { "id": "sp-c4-crank", "name": "克兰克队长", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#facc15", "subtitle": "辉核 · 救星 · 修理工" },
+    { "id": "sp-c4-gusia", "name": "古西亚", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#e879f9", "subtitle": "纯化 · 救星 · 见习" },
+    { "id": "sp-c4-bluetongue", "name": "布鲁汤格", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#2dd4bf", "subtitle": "辉核 · 凶手 · 参谋" },
+
+    { "id": "sp-m5-cinderella", "name": "石中流火之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": true, "accent": "#fb923c", "subtitle": "凶手 · 灰姑娘专属动机" },
+    { "id": "sp-m5-redrose", "name": "血洗礼之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": true, "accent": "#fb7185", "subtitle": "救星 · 红蔷薇专属动机" },
+    { "id": "sp-m5-rex", "name": "秩序与罚之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "英雄 · 常驻五星动机" },
+    { "id": "sp-m5-tinsley", "name": "隐秘齿轮之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "护卫 · 常驻五星动机" },
+    { "id": "sp-m5-curatie", "name": "爱与死之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#60a5fa", "subtitle": "护卫 · 常驻五星动机" },
+    { "id": "sp-m5-cynthia", "name": "午间梦之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#f472b6", "subtitle": "证人 · 常驻五星动机" },
+    { "id": "sp-m5-morgane", "name": "无声悼词之谜", "rarity": 5, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#94a3b8", "subtitle": "亡者 · 常驻五星动机" },
+
+    { "id": "sp-m4-office", "name": "办公室之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "4★ 过渡动机" },
+    { "id": "sp-m4-gaslamp", "name": "雾都煤灯之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-pocketwatch", "name": "停摆怀表之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-keyhole", "name": "双面锁孔之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-ledger", "name": "匿名账本之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-bell", "name": "午夜钟楼之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-teacup", "name": "苦杏仁茶之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-quill", "name": "银墨鹅羽之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-mirror", "name": "裂纹棱镜之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "4★ 动机" },
+    { "id": "sp-m4-ticket", "name": "末班车票之谜", "rarity": 4, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "4★ 动机" },
+
+    { "id": "sp-m3-1", "name": "黄铜放大镜", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-2", "name": "袖珍左轮", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-3", "name": "牛皮笔记", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-4", "name": "银质怀表", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-5", "name": "雾港指南针", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-6", "name": "加密信封", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-7", "name": "黑曜钢笔", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-8", "name": "蒸汽阀门", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-9", "name": "红蜡封章", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-10", "name": "老式听诊器", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-11", "name": "煤气手提灯", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false },
+    { "id": "sp-m3-12", "name": "铁路怀钟", "rarity": 3, "category": "weapon", "categoryLabel": "动机", "weight": 1, "limited": false }
+  ],
+  "defaultPoolId": "sp-limited-cinderella",
+  "pools": [
+    {
+      "id": "sp-limited-cinderella",
+      "name": "限时剧目·蝼蚁的复仇（UP 灰姑娘）",
+      "subtitle": "1.0 首发限定角色池 · 100 抽必得灰姑娘 · 常驻 5★ 不重置保底",
+      "tagline": "常驻不重置 · 66 抽递增 · 100 抽必中 UP",
+      "accent": "#f97316",
+      "poolCategory": "limited",
+      "pullActionLabel": "破幕",
+      "carryGroup": "sp-limited-char",
+      "rarityLabels": { "5": "5★", "4": "4★", "3": "3★" },
+      "itemIds": [
+        "sp-c5-cinderella",
+        "sp-c5-rex", "sp-c5-tinsley", "sp-c5-curatie", "sp-c5-cynthia", "sp-c5-morgane",
+        "sp-c4-bentham", "sp-c4-argos", "sp-c4-firtho", "sp-c4-fu", "sp-c4-cordelia", "sp-c4-lauren",
+        "sp-c4-grim", "sp-c4-susan", "sp-c4-faith", "sp-c4-crank", "sp-c4-gusia", "sp-c4-bluetongue",
+        "sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch", "sp-m4-keyhole", "sp-m4-ledger",
+        "sp-m3-1", "sp-m3-2", "sp-m3-3", "sp-m3-4", "sp-m3-5", "sp-m3-6",
+        "sp-m3-7", "sp-m3-8", "sp-m3-9", "sp-m3-10", "sp-m3-11", "sp-m3-12"
+      ],
+      "baseRates": { "5": 0.008, "4": 0.06, "3": 0.932 },
+      "officialReferenceRates": {
+        "5": { "base": 0.008, "consolidated": 0.0163 },
+        "4": { "base": 0.06, "consolidated": 0.12 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "sp-limited-char" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["sp-c5-cinderella"], "chance": 0.5, "guaranteeEnabled": false },
+        { "rarity": 4, "upItemIds": ["sp-c4-bentham", "sp-c4-argos", "sp-c4-firtho"], "chance": 0.5, "guaranteeEnabled": true, "guaranteeScope": "carryGroup" }
+      ],
+      "cost": { "single": { "judgementShot": 1 }, "ten": { "judgementShot": 10 } },
+      "rewardRules": [
+        { "id": "sp-grit-all", "minRarity": 3, "give": { "thoughtGrit": 10 }, "label": "每次破幕：思维砂砾 ×10" },
+        { "id": "sp-grit-5", "rarity": 5, "ownedBeforeMin": 1, "give": { "thoughtGrit": 100 }, "label": "重复 5★：额外思维砂砾 ×100" }
+      ],
+      "pricingEquivalent": { "currencyId": "reactorCrystal", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "sp-non-reset-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "hardLimit": 100,
+            "softStartAt": 66,
+            "limitedBaseRate": 0.004,
+            "standardBaseRate": 0.004,
+            "penultimateRate": 0.3,
+            "exponent": 2.0
+          }
+        }
+      ],
+      "notes": [
+        "【官方公示】5★ 角色基础概率 0.8%（其中当期限定 0.4%、常驻 5★ 0.4%），综合概率含保底 1.63%（当期限定综合 1.4%）。",
+        "【核心机制】与米系 50/50 大小保底不同：中途抽到常驻 5★ 角色绝不清空 100 抽保底计数；只有抽中当期限定 5★ 时，轮次计数才归零。",
+        "【66 抽递增】每轮次自第 66 次破幕起，当期限定 5★ 概率逐次提升，第 99 次达到 30%，至多第 100 次必得当期限定「灰姑娘」。",
+        "【跨期继承】所有「限时剧目」共享 100 抽限定计数与 10 抽 4★ 保底，与「限时独白」及常驻池完全独立。"
+      ]
+    },
+    {
+      "id": "sp-limited-motive-cinderella",
+      "name": "限时独白·她心、炉心（UP 石中流火之谜）",
+      "subtitle": "灰姑娘专属 5★ 动机池 · 80 抽必得当期限定 · 常驻 5★ 不重置",
+      "tagline": "常驻不重置 · 66 抽递增 · 80 抽必中专武",
+      "accent": "#fb923c",
+      "poolCategory": "weapon",
+      "pullActionLabel": "破幕",
+      "carryGroup": "sp-limited-motive",
+      "rarityLabels": { "5": "5★", "4": "4★", "3": "3★" },
+      "itemIds": [
+        "sp-m5-cinderella",
+        "sp-m5-rex", "sp-m5-tinsley", "sp-m5-curatie", "sp-m5-cynthia", "sp-m5-morgane",
+        "sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch", "sp-m4-keyhole", "sp-m4-ledger",
+        "sp-m4-bell", "sp-m4-teacup", "sp-m4-quill", "sp-m4-mirror", "sp-m4-ticket",
+        "sp-m3-1", "sp-m3-2", "sp-m3-3", "sp-m3-4", "sp-m3-5", "sp-m3-6",
+        "sp-m3-7", "sp-m3-8", "sp-m3-9", "sp-m3-10", "sp-m3-11", "sp-m3-12"
+      ],
+      "baseRates": { "5": 0.008, "4": 0.06, "3": 0.932 },
+      "officialReferenceRates": {
+        "5": { "base": 0.008, "consolidated": 0.0175 },
+        "4": { "base": 0.06, "consolidated": 0.12 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "sp-limited-motive" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["sp-m5-cinderella"], "chance": 0.5, "guaranteeEnabled": false },
+        { "rarity": 4, "upItemIds": ["sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch"], "chance": 0.5, "guaranteeEnabled": true, "guaranteeScope": "carryGroup" }
+      ],
+      "cost": { "single": { "deductionShot": 1 }, "ten": { "deductionShot": 10 } },
+      "rewardRules": [
+        { "id": "sp-m-grit-all", "minRarity": 3, "give": { "thoughtGrit": 10 }, "label": "每次破幕：思维砂砾 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "reactorCrystal", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "sp-non-reset-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "hardLimit": 80,
+            "softStartAt": 66,
+            "limitedBaseRate": 0.004,
+            "standardBaseRate": 0.004,
+            "penultimateRate": 0.144,
+            "exponent": 1.8
+          }
+        }
+      ],
+      "notes": [
+        "【官方公示】5★ 动机基础概率 0.8%（当期限定 0.4% + 常驻 0.4%），综合概率含保底 1.75%（当期限定综合 1.5%）。",
+        "【66 抽递增】每轮次自第 66 次破幕起，当期限定 5★ 动机概率逐次提升，第 79 次达到 14.4%，至多第 80 次必得「石中流火之谜」。",
+        "【常驻不重置】中途抽到常驻 5★ 动机不会重置 80 抽保底计数；保底跨期继承到后续「限时独白」。"
+      ]
+    },
+    {
+      "id": "sp-limited-redrose",
+      "name": "限时剧目·血染圣像（UP 红蔷薇 · 下半）",
+      "subtitle": "1.0 下半限定角色池 · 与「蝼蚁的复仇」共享 100 抽限定保底",
+      "tagline": "跨期继承 · 与灰姑娘池共享 100 抽计数",
+      "accent": "#e11d48",
+      "poolCategory": "limited",
+      "pullActionLabel": "破幕",
+      "carryGroup": "sp-limited-char",
+      "rarityLabels": { "5": "5★", "4": "4★", "3": "3★" },
+      "itemIds": [
+        "sp-c5-redrose",
+        "sp-c5-rex", "sp-c5-tinsley", "sp-c5-curatie", "sp-c5-cynthia", "sp-c5-morgane",
+        "sp-c4-fu", "sp-c4-cordelia", "sp-c4-lauren", "sp-c4-bentham", "sp-c4-argos", "sp-c4-firtho",
+        "sp-c4-grim", "sp-c4-susan", "sp-c4-faith", "sp-c4-crank", "sp-c4-gusia", "sp-c4-bluetongue",
+        "sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch", "sp-m4-keyhole", "sp-m4-ledger",
+        "sp-m3-1", "sp-m3-2", "sp-m3-3", "sp-m3-4", "sp-m3-5", "sp-m3-6",
+        "sp-m3-7", "sp-m3-8", "sp-m3-9", "sp-m3-10", "sp-m3-11", "sp-m3-12"
+      ],
+      "baseRates": { "5": 0.008, "4": 0.06, "3": 0.932 },
+      "officialReferenceRates": {
+        "5": { "base": 0.008, "consolidated": 0.0163 },
+        "4": { "base": 0.06, "consolidated": 0.12 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "sp-limited-char" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["sp-c5-redrose"], "chance": 0.5, "guaranteeEnabled": false },
+        { "rarity": 4, "upItemIds": ["sp-c4-fu", "sp-c4-cordelia", "sp-c4-lauren"], "chance": 0.5, "guaranteeEnabled": true, "guaranteeScope": "carryGroup" }
+      ],
+      "cost": { "single": { "judgementShot": 1 }, "ten": { "judgementShot": 10 } },
+      "rewardRules": [
+        { "id": "sp-rr-grit-all", "minRarity": 3, "give": { "thoughtGrit": 10 }, "label": "每次破幕：思维砂砾 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "reactorCrystal", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "sp-non-reset-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "hardLimit": 100,
+            "softStartAt": 66,
+            "limitedBaseRate": 0.004,
+            "standardBaseRate": 0.004,
+            "penultimateRate": 0.3,
+            "exponent": 2.0
+          }
+        }
+      ],
+      "notes": [
+        "1.0 下半限定角色池（UP 红蔷薇），与上半「蝼蚁的复仇」共享 100 抽限定保底计数，便于测试跨期继承。",
+        "规则同限时剧目：基础限定 0.4% + 常驻 0.4%，66 抽起递增至第 99 抽 30%，100 抽必得红蔷薇。"
+      ]
+    },
+    {
+      "id": "sp-standard-char",
+      "name": "固定剧目（常驻角色 · 200 抽自选）",
+      "subtitle": "常驻 5★ 角色池 · 80 抽保底 · 满 200 抽「启幕自荐」自选 5★",
+      "tagline": "80 抽保底 · 200 抽自选 5★",
+      "accent": "#60a5fa",
+      "poolCategory": "standard",
+      "pullActionLabel": "破幕",
+      "carryGroup": "sp-standard-char",
+      "rarityLabels": { "5": "5★", "4": "4★", "3": "3★" },
+      "itemIds": [
+        "sp-c5-rex", "sp-c5-tinsley", "sp-c5-curatie", "sp-c5-cynthia", "sp-c5-morgane",
+        "sp-c4-bentham", "sp-c4-argos", "sp-c4-firtho", "sp-c4-fu", "sp-c4-cordelia", "sp-c4-lauren",
+        "sp-c4-grim", "sp-c4-susan", "sp-c4-faith", "sp-c4-crank", "sp-c4-gusia", "sp-c4-bluetongue",
+        "sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch",
+        "sp-m3-1", "sp-m3-2", "sp-m3-3", "sp-m3-4", "sp-m3-5", "sp-m3-6",
+        "sp-m3-7", "sp-m3-8", "sp-m3-9", "sp-m3-10", "sp-m3-11", "sp-m3-12"
+      ],
+      "baseRates": { "5": 0.008, "4": 0.06, "3": 0.932 },
+      "officialReferenceRates": {
+        "5": { "base": 0.008, "consolidated": 0.018 },
+        "4": { "base": 0.06, "consolidated": 0.12 }
+      },
+      "pityRules": [
+        { "rarity": 5, "hardLimit": 80, "softStartAt": 66, "softStep": 0.05, "carryGroup": "sp-standard-char" },
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "sp-standard-char" }
+      ],
+      "featuredRules": [],
+      "milestones": [
+        {
+          "id": "sp-std-200-pick",
+          "at": 200,
+          "scope": "banner",
+          "label": "启幕自荐（累计 200 抽自选 1 名常驻 5★ 角色）",
+          "rewardRarity": 5,
+          "rewardCategory": "character"
+        }
+      ],
+      "cost": { "single": { "simulationShot": 1 }, "ten": { "simulationShot": 10 } },
+      "rewardRules": [
+        { "id": "sp-sc-grit", "minRarity": 3, "give": { "thoughtGrit": 10 }, "label": "每次破幕：思维砂砾 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "reactorCrystal", "perUnit": 160 },
+      "notes": [
+        "常驻角色池使用「演绎弹」，5★ 基础概率 0.8%，第 66 抽起递增，至多 80 抽必出常驻 5★ 角色。",
+        "累计破幕满 200 次可在「启幕自荐」永久自选一名常驻 5★ 角色（限一次）。"
+      ]
+    },
+    {
+      "id": "sp-standard-motive",
+      "name": "固定独白（常驻动机 · 80 保底）",
+      "subtitle": "常驻 5★ 动机池 · 66 抽起递增 · 至多 80 抽必出 5★ 动机",
+      "tagline": "常驻动机 · 80 抽保底",
+      "accent": "#94a3b8",
+      "poolCategory": "standard",
+      "pullActionLabel": "破幕",
+      "carryGroup": "sp-standard-motive",
+      "rarityLabels": { "5": "5★", "4": "4★", "3": "3★" },
+      "itemIds": [
+        "sp-m5-rex", "sp-m5-tinsley", "sp-m5-curatie", "sp-m5-cynthia", "sp-m5-morgane",
+        "sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch", "sp-m4-keyhole", "sp-m4-ledger",
+        "sp-m4-bell", "sp-m4-teacup", "sp-m4-quill", "sp-m4-mirror", "sp-m4-ticket",
+        "sp-m3-1", "sp-m3-2", "sp-m3-3", "sp-m3-4", "sp-m3-5", "sp-m3-6",
+        "sp-m3-7", "sp-m3-8", "sp-m3-9", "sp-m3-10", "sp-m3-11", "sp-m3-12"
+      ],
+      "baseRates": { "5": 0.008, "4": 0.06, "3": 0.932 },
+      "officialReferenceRates": {
+        "5": { "base": 0.008, "consolidated": 0.018 },
+        "4": { "base": 0.06, "consolidated": 0.12 }
+      },
+      "pityRules": [
+        { "rarity": 5, "hardLimit": 80, "softStartAt": 66, "softStep": 0.05, "carryGroup": "sp-standard-motive" },
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "sp-standard-motive" }
+      ],
+      "featuredRules": [],
+      "cost": { "single": { "simulationShot": 1 }, "ten": { "simulationShot": 10 } },
+      "rewardRules": [
+        { "id": "sp-sm-grit", "minRarity": 3, "give": { "thoughtGrit": 10 }, "label": "每次破幕：思维砂砾 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "reactorCrystal", "perUnit": 160 },
+      "notes": [
+        "常驻动机池使用「演绎弹」，至多 80 抽必出常驻 5★ 动机，每 10 抽必出 4★ 或以上。"
+      ]
+    },
+    {
+      "id": "sp-newbie",
+      "name": "首演剧目（新手池 · 50 抽 8 折）",
+      "subtitle": "仅限十连（8 枚演绎弹/次）· 至多 50 抽必出 5★ 角色 · 满 50 抽关闭",
+      "tagline": "十连 8 折 · 50 抽必出 5★",
+      "accent": "#34d399",
+      "poolCategory": "newbie",
+      "pullActionLabel": "破幕",
+      "carryGroup": "sp-newbie",
+      "rarityLabels": { "5": "5★", "4": "4★", "3": "3★" },
+      "itemIds": [
+        "sp-c5-rex", "sp-c5-tinsley", "sp-c5-curatie", "sp-c5-cynthia", "sp-c5-morgane",
+        "sp-c4-bentham", "sp-c4-argos", "sp-c4-firtho", "sp-c4-fu", "sp-c4-cordelia", "sp-c4-lauren",
+        "sp-c4-grim", "sp-c4-susan", "sp-c4-faith", "sp-c4-crank", "sp-c4-gusia", "sp-c4-bluetongue",
+        "sp-m4-office", "sp-m4-gaslamp", "sp-m4-pocketwatch",
+        "sp-m3-1", "sp-m3-2", "sp-m3-3", "sp-m3-4", "sp-m3-5", "sp-m3-6",
+        "sp-m3-7", "sp-m3-8", "sp-m3-9", "sp-m3-10", "sp-m3-11", "sp-m3-12"
+      ],
+      "baseRates": { "5": 0.008, "4": 0.06, "3": 0.932 },
+      "officialReferenceRates": {
+        "5": { "base": 0.008 },
+        "4": { "base": 0.06 }
+      },
+      "pityRules": [
+        { "rarity": 5, "hardLimit": 50, "carryGroup": "sp-newbie" },
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "sp-newbie" }
+      ],
+      "featuredRules": [],
+      "tenPullDiscount": {
+        "currencyId": "simulationShot",
+        "count": 5,
+        "costPerTen": 8,
+        "scope": "banner"
+      },
+      "lifecycle": {
+        "maxPulls": 50,
+        "allowedBatchSizes": [10],
+        "finishCurrentBatchOnClose": true
+      },
+      "cost": { "single": { "simulationShot": 1 }, "ten": { "simulationShot": 10 } },
+      "rewardRules": [
+        { "id": "sp-nb-grit", "minRarity": 3, "give": { "thoughtGrit": 10 }, "label": "每次破幕：思维砂砾 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "reactorCrystal", "perUnit": 160 },
+      "notes": [
+        "新手专属「首演剧目」仅支持十连破幕，每次十连享 8 折（消耗 8 枚演绎弹），至多 50 抽必出常驻 5★ 角色，满 50 抽后自动关闭。"
+      ]
+    }
+  ]
+}

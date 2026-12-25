@@ -35,6 +35,7 @@ function hasStrongUpCap(pool: BannerConfig): boolean {
   if (!topRule) return true;
   if (topRule.selectable || topRule.guaranteeEnabled || topRule.chance >= 1) return true;
   if (pool.fate || pool.spark) return true;
+  if ((pool.plugins || []).some((p) => p.enabled !== false && p.id === 'sp-non-reset-pity')) return true;
   return false;
 }
 
@@ -134,19 +135,27 @@ export function AnalyticsView() {
     const fromWallet = !prefs.freeMode && walletEst && walletEst.totalUnits > 0 ? walletEst.totalUnits : null;
     const topFeat = [...pool.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
     const topHard = [...pool.pityRules].sort((a, b) => b.rarity - a.rarity)[0]?.hardLimit;
+    const spPlugin = (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'sp-non-reset-pity');
+    const spHard = typeof spPlugin?.options?.hardLimit === 'number' ? spPlugin.options.hardLimit : undefined;
     const isStandardOrNewbie = !topFeat;
     const defaultSingleBudget = isStandardOrNewbie
       ? Math.min(90, pool.lifecycle?.maxPulls ?? topHard ?? 90)
-      : topFeat && (topFeat.chance >= 1 || topFeat.selectable) && topHard
-        ? Math.min(120, topHard)
-        : 120;
+      : spHard
+        ? spHard
+        : topFeat && (topFeat.chance >= 1 || topFeat.selectable) && topHard
+          ? Math.min(120, topHard)
+          : 120;
     setBudgetQuery(fromWallet ?? (isBundle ? 8 : defaultSingleBudget));
   }, [pack?.id, pool?.id, defaultPreset, defaultCustomTarget]);
 
   const pityRarities = useMemo(() => {
     if (!pool) return [];
+    const topR = Math.max(...Object.keys(pool.baseRates).map(Number));
+    const hasTopPlugin = (pool.plugins || []).some((p) => p.enabled !== false && (p.id === 'sp-non-reset-pity' || p.id === 'ef-arsenal'));
     const fromPity = pool.pityRules.map((r) => r.rarity);
-    if (fromPity.length) return [...new Set(fromPity)].sort((a, b) => b - a);
+    if (fromPity.length) {
+      return [...new Set([...(hasTopPlugin ? [topR] : []), ...fromPity])].sort((a, b) => b - a);
+    }
     return Object.keys(pool.baseRates).map(Number).sort((a, b) => b - a).slice(0, 2);
   }, [pool]);
   const [curveRarity, setCurveRarity] = useState(pityRarities[0] ?? 5);
@@ -456,13 +465,14 @@ export function AnalyticsView() {
   const weaponFatePool = showWeaponFatePicker ? comboPools!.weaponPool : null;
   const weaponFateRule = weaponFatePool?.featuredRules.find((r) => r.rarity === weaponFatePool.fate?.rarity);
 
-  // 智能匹配当前卡池的快捷预算档位（如终末地 120 封顶时给出 40 / 80 / 100 / 120）
+  // 智能匹配当前卡池的快捷预算档位（去重且对齐实际封顶抽数）
   const quickBudgetChips = (() => {
     if (isBundle) {
       return maxObserved && maxObserved <= 10 ? [4, 6, 8, 10] : [4, 8, 12, 18];
     }
-    if (maxObserved && maxObserved <= 85) return [30, 50, 70, maxObserved];
-    if (maxObserved && maxObserved <= 125) return [40, 80, 100, maxObserved];
+    if (maxObserved && maxObserved <= 85) return [...new Set([30, 50, 70, maxObserved])];
+    if (maxObserved && maxObserved <= 105) return [...new Set([40, 66, 80, maxObserved])];
+    if (maxObserved && maxObserved <= 125) return [...new Set([40, 80, 100, maxObserved])];
     if (isComboActive || (maxObserved && maxObserved > 260)) return [160, 240, 320, 420];
     return [80, 120, 160, 180];
   })();
@@ -832,7 +842,9 @@ export function AnalyticsView() {
               onClick={() => setSubView('curve')}
             >
               <TrendingUp size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
-              下一金出货曲线（含歪）
+              {pool.plugins?.some((p) => p.enabled !== false && p.id === 'sp-non-reset-pity')
+                ? '下个限定出货曲线'
+                : '下一金出货曲线（含歪）'}
             </button>
           </div>
 
@@ -925,7 +937,14 @@ export function AnalyticsView() {
             </div>
             <TierCurveChart
               curve={curve}
-              softStartAt={pool.pityRules.find((r) => r.rarity === curveRarity)?.softStartAt}
+              softStartAt={
+                pool.pityRules.find((r) => r.rarity === curveRarity)?.softStartAt ??
+                (typeof (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'sp-non-reset-pity')?.options
+                  ?.softStartAt === 'number'
+                  ? ((pool.plugins || []).find((p) => p.enabled !== false && p.id === 'sp-non-reset-pity')!.options!
+                      .softStartAt as number)
+                  : undefined)
+              }
             />
           </>
         )}

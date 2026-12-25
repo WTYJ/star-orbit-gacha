@@ -60,8 +60,12 @@ export function PityHudBar({
     [tierDetails, pool.pityRules],
   );
 
-  const primaryPity = pityDetails[0] || null;
-  const secondaryPity = pityDetails[1] || null;
+  const topPoolRarity = useMemo(() => Math.max(...Object.keys(pool.baseRates).map(Number)), [pool.baseRates]);
+  const topRulePity = pityDetails[0]?.rarity === topPoolRarity ? pityDetails[0] : null;
+  const primaryPity = topRulePity;
+  const secondaryPities = topRulePity ? pityDetails.slice(1) : pityDetails;
+  const primaryPluginMetric = !primaryPity && pluginMetrics.length > 0 ? pluginMetrics[0] : null;
+  const remainingPluginMetrics = primaryPluginMetric ? pluginMetrics.slice(1) : pluginMetrics;
 
   const primaryFeatured = useMemo(() => {
     if (primaryPity) return pool.featuredRules.find((f) => f.rarity === primaryPity.rarity);
@@ -131,29 +135,34 @@ export function PityHudBar({
               />
             </div>
           </button>
-        ) : pluginMetrics.length > 0 ? (
+        ) : primaryPluginMetric ? (
           <button
             type="button"
             className="hud-pity-main"
             onClick={() => setOpen((v) => !v)}
-            title="点击调整进度"
+            title="点击直接修改保底进度"
           >
             <div className="hud-pity-top">
-              <span className="hud-tier-tag" style={{ color: pluginMetrics[0].accent || '#f6c453' }}>
-                {pluginMetrics[0].title}
+              <span className="hud-tier-tag" style={{ color: primaryPluginMetric.accent || '#f6c453' }}>
+                {primaryPluginMetric.shortLabel || primaryPluginMetric.title}
               </span>
               <strong className="hud-pity-counter">
-                {pluginMetrics[0].value}
-                {pluginMetrics[0].unit ? <small> {pluginMetrics[0].unit}</small> : null}
+                {primaryPluginMetric.value}
+                {primaryPluginMetric.unit ? <small> {primaryPluginMetric.unit}</small> : null}
               </strong>
+              {primaryPluginMetric.subtitle && (
+                <span className={`hud-next-rate ${primaryPluginMetric.badge?.tone === 'gold' ? 'soft-active' : ''}`}>
+                  {primaryPluginMetric.subtitle}
+                </span>
+              )}
             </div>
-            {pluginMetrics[0].progress !== undefined && (
+            {primaryPluginMetric.progress !== undefined && (
               <div className="progress-track hud-track">
                 <div
                   className="progress-fill"
                   style={{
-                    width: `${Math.min(100, Math.max(0, pluginMetrics[0].progress))}%`,
-                    background: pluginMetrics[0].accent || '#f6c453',
+                    width: `${Math.min(100, Math.max(0, primaryPluginMetric.progress))}%`,
+                    background: primaryPluginMetric.accent || '#f6c453',
                   }}
                 />
               </div>
@@ -191,17 +200,17 @@ export function PityHudBar({
             </button>
           )}
 
-          {secondaryPity && (
+          {secondaryPities.map((sec) => (
             <button
               type="button"
+              key={`sec-${sec.rarity}`}
               className="hud-pill muted-pill"
               onClick={() => setOpen((v) => !v)}
               title="点击修改垫刀"
             >
-              {pool.rarityLabels[String(secondaryPity.rarity)] || `${secondaryPity.rarity}★`}{' '}
-              {secondaryPity.pityCounter}/{secondaryPity.hardLimit ?? '—'}
+              {pool.rarityLabels[String(sec.rarity)] || `${sec.rarity}★`} {sec.pityCounter}/{sec.hardLimit ?? '—'}
             </button>
-          )}
+          ))}
 
           {firstTenFloorStatus && !firstTenFloorStatus.met && (
             <button
@@ -214,7 +223,7 @@ export function PityHudBar({
             </button>
           )}
 
-          {(primaryPity ? pluginMetrics : pluginMetrics.slice(1)).map((m) => (
+          {remainingPluginMetrics.map((m) => (
             <button
               type="button"
               key={m.id}

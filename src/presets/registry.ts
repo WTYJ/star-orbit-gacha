@@ -94,6 +94,17 @@ export const GAME_MANIFEST: PackSummary[] = [
     thumbUrl: 'https://assets.fz.wiki/ed558e5d74bb2b1d/b7beacdc461dfe56.png',
     thumbFit: 'contain',
   },
+  {
+    id: 'game-silverpalace',
+    title: '白银之城 · 公测破幕规则卡包',
+    shortTitle: '白银之城',
+    gameShortName: '白银之城',
+    gameLabel: '白银之城 · 1.0 公测「破幕」体系',
+    kind: 'game',
+    themeColor: '#93c5fd',
+    poolCount: 6,
+    defaultPoolId: 'sp-limited-cinderella',
+  },
 ];
 
 export const BUILTIN_MANIFEST: PackSummary[] = [...GAME_MANIFEST];
@@ -127,6 +138,7 @@ const loaders: Record<string, () => Promise<BannerPack>> = {
   'game-zzz': async () => (await import('./games/zzz.json')).default as unknown as BannerPack,
   'game-arknights': async () => (await import('./games/arknights.json')).default as unknown as BannerPack,
   'game-endfield': async () => (await import('./games/endfield.json')).default as unknown as BannerPack,
+  'game-silverpalace': async () => (await import('./games/silverpalace.json')).default as unknown as BannerPack,
 };
 
 export async function loadPackById(id: string, customPacks: BannerPack[]): Promise<BannerPack> {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { carryGroupOf, guaranteeKey, isPoolClosed, pityKey } from '../../engine/engine';
+import { inspectPoolPlugins } from '../../engine/plugins';
 import type { BannerConfig, BannerPack, EngineState, PoolCategory } from '../../engine/types';
 
 const CATEGORY_LABELS: Record<PoolCategory | 'all', string> = {
@@ -73,8 +74,14 @@ export function PoolSwitcher({
       <nav className="pool-strip" aria-label="切换卡池">
         {visiblePools.map((p) => {
           const closed = isPoolClosed(state, p);
-          const topPityRule = [...p.pityRules].sort((a, b) => b.rarity - a.rarity)[0];
-          const pityCount = topPityRule ? state.pity[pityKey(p, topPityRule)] || 0 : 0;
+          const topRarity = Math.max(...Object.keys(p.baseRates).map(Number));
+          const topPityRule = p.pityRules.find((r) => r.rarity === topRarity);
+          let pityCount = topPityRule ? state.pity[pityKey(p, topPityRule)] || 0 : 0;
+          if (!topPityRule && (p.plugins?.length ?? 0) > 0) {
+            const firstMetric = inspectPoolPlugins(pack, p, state).metrics[0];
+            const parsed = firstMetric ? Number(firstMetric.value) : 0;
+            if (Number.isFinite(parsed) && parsed > 0) pityCount = parsed;
+          }
           const topFeatured = [...p.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
           const guaranteed =
             topFeatured?.guaranteeEnabled && Boolean(state.guarantee[guaranteeKey(p, topFeatured)]);

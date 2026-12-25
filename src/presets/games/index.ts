@@ -6,6 +6,7 @@ import zzzData from './zzz.json';
 import wuwaData from './wuwa.json';
 import arknightsData from './arknights.json';
 import endfieldData from './endfield.json';
+import silverPalaceData from './silverpalace.json';
 
 export const gamePacks: BannerPack[] = [
   genshinData as unknown as BannerPack,
@@ -14,6 +15,7 @@ export const gamePacks: BannerPack[] = [
   zzzData as unknown as BannerPack,
   arknightsData as unknown as BannerPack,
   endfieldData as unknown as BannerPack,
+  silverPalaceData as unknown as BannerPack,
 ];
 
 export const GAME_ORDER_IDS = [
@@ -23,6 +25,7 @@ export const GAME_ORDER_IDS = [
   'game-zzz',
   'game-arknights',
   'game-endfield',
+  'game-silverpalace',
 ] as const;
 
 export function isOfficialGamePack(pack: BannerPack): boolean {

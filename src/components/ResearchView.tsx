@@ -20,6 +20,8 @@ const sources = [
   { title: '终末地官网《公测前瞻》研发通讯（免费加急十连不影响120大保底计数）', url: 'https://endfield.hypergryph.com/news/8564', tag: '官方' },
   { title: '终末地官网「锻砧、行囊与蜜糖」特许寻访说明（加急招募/情报书/武库配额）', url: 'https://endfield.hypergryph.com/news/8535', tag: '官方' },
   { title: '终末地卡池数据同步库（物品权重/概率/规则原文核对）', url: 'https://www.fz.wiki/wiki/%E5%8D%A1%E6%B1%A0', tag: '游戏数据同步' },
+  { title: '白银之城官网（Elementa / 乐元素全球公测主站）', url: 'https://silverpalace.elementagames.com/zh-cn', tag: '官方入口' },
+  { title: '白银之城 TapTap 官方社区（2026-12-19《工作室信笺》概率与 100/80 保底机制详解）', url: 'https://www.taptap.cn/app/751799', tag: '官方公告' },
 ];
 
 const matrixRows = [
@@ -87,6 +89,14 @@ const matrixRows = [
     special: '第 10 次申领送【补充武库箱】（自选非 UP 6★），第 18 次送 UP 武器，此后每 8 次交替（26箱、34UP…），赠礼不影响保底计数。官方含赠礼综合 6★ 率：首次 UP 前 5.3546%、之后 6.2212%。',
     url: 'https://endfield.hypergryph.com/news/4776',
   },
+  {
+    game: '白银之城 · 限时剧目 / 限时独白 / 固定与首演',
+    rate: '限时剧目 5★ 基础 0.8%（限定 0.4% + 常驻 0.4%），官方综合 1.63%（限定 1.4%）；限时独白 5★ 基础 0.8%（限定 0.4% + 常驻 0.4%），综合 1.75%（限定 1.5%）；4★ 6%（综合 ~12%）',
+    pity: '限时剧目 100 抽必出当期限定角色（第 66 抽起递增至第 99 抽 30%，第 100 抽 100%），同类跨期继承；限时独白 80 抽必出当期限定动机（66 抽起递增至第 79 抽 14.4%，第 80 抽 100%），同类跨期继承；4★ 均 10 抽保底。',
+    up: '特色“双轨不重置”机制：限时池每次出常驻 5★ 均不重置限定 100/80 抽保底计数！仅抽到当期限定 5★ 时重置该计数器。无 50/50 歪后连锁。',
+    special: '固定剧目（常驻角色）与固定独白（常驻动机）各为 80 抽保底，固定剧目累计 200 抽送「启幕自荐」5★ 自选；首演剧目（新手池）仅十连且前 5 次 8 折（8 张演绎弹），50 抽必出 5★ 且抽满关池。',
+    url: 'https://silverpalace.elementagames.com/zh-cn',
+  },
 ];
 
 export function ResearchView() {
@@ -94,7 +104,7 @@ export function ResearchView() {
     <div className="research-view">
       <section className="section-intro">
         <div>
-          <span className="eyebrow">资料核对日期：2026-12-24</span>
+          <span className="eyebrow">资料核对日期：2026-12-25</span>
           <h1>二游抽卡机制调研与框架设计依据</h1>
           <p>优先读取厂商官网公告、游戏内概率公示的静态 JSON 原文，而不是只看攻略站的“体感软保底”。版本与池型规则会变，接入具体游戏时仍应以当期游戏内详情页为最终依据。</p>
         </div>
@@ -120,7 +130,7 @@ export function ResearchView() {
 
       <section className="panel-card research-table-panel">
         <div className="panel-title-row">
-          <div><h2>六款游戏官方规则矩阵（核对日期 2026-12-24）</h2><p>点击右侧「官方出处」打开公告或实时公示入口。模拟器内置的六款正式游戏卡包均已按此矩阵建模并配齐真实角色/武器与头像。</p></div>
+          <div><h2>七款游戏官方规则矩阵（核对日期 2026-12-25）</h2><p>点击右侧「官方出处」打开公告或实时公示入口。模拟器内置的七款正式游戏卡包均已按此矩阵建模并配齐真实角色/武器/动机。</p></div>
         </div>
         <div className="table-scroll">
           <table className="data-table research-matrix">
@@ -170,10 +180,10 @@ export function ResearchView() {
         </div>
         <div className="code-map-grid">
           <div><code>src/engine/types.ts &amp; engine.ts</code><span>纯 TS 逐抽状态机、互斥档位分配、前 N 抽保底、包型单位与事务扣费</span></div>
-          <div><code>src/engine/plugins.ts &amp; src/plugins/gameMechanics.ts</code><span>声明式插件契约（含状态 HUD、解析曲线与作用域重置）及六游戏机制实现</span></div>
+          <div><code>src/engine/plugins.ts &amp; src/plugins/gameMechanics.ts</code><span>声明式插件契约（含状态 HUD、解析曲线与作用域重置）及七游戏机制实现</span></div>
           <div><code>src/engine/analytics.ts &amp; src/workers/</code><span>精确解析曲线、Web Worker 蒙特卡洛、CDF 预算反查与 20 万件稳态采样</span></div>
           <div><code>src/engine/validation.ts &amp; scripts/validate_packs.mjs</code><span>Zod Schema + 跨表引用/重复 ID/权重键严格校验与 CLI 自检</span></div>
-          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>六款正式游戏按需懒加载清单与 JSON 卡包</span></div>
+          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>七款正式游戏按需懒加载清单与 JSON 卡包</span></div>
           <div><code>src/state/GachaStore.tsx &amp; src/storage.ts</code><span>统一状态 Store、URL Hash 路由同步、撤销栈与防丢档本地持久化</span></div>
           <div><code>src/components/simulator/ &amp; src/styles/</code><span>高内聚拆分组件、零游戏硬编码 HUD 与模块化 CSS 设计体系</span></div>
           <div><code>docs/RESEARCH.md &amp; ARCHITECTURE.md</code><span>调研出处索引、公式推导与新游戏接入文档</span></div>
@@ -184,7 +194,7 @@ export function ResearchView() {
         <h2>后面确定具体游戏时：接入清单</h2>
         <ol className="checklist">
           <li><strong>先确认池族（Banner Family）：</strong>限定角色、限定武器/装备、常驻、新手、联动、特别复刻、自选池分别有哪些？哪些池族之间共享垫刀和 UP 保底？在 JSON 里用相同的 <code>carryGroup</code> 串联。</li>
-          <li><strong>复制最接近的内置参考包：</strong>例如米系角色 →「米系角色池参考」；75% 单 UP →「75% 单 UP 参考」；2% 阶梯软保底/无大小保底 →「阶梯软保底+井参考」；纯井 →「200 井日系参考」。</li>
+          <li><strong>复制最接近的内置正式卡包：</strong>在「自定义规则」导出任一机制最接近的正式游戏卡包（如米系大小保底、75% 单 UP、阶梯软保底 + 井、或常驻不重置双轨保底）作为起点，再按目标游戏修改 JSON。</li>
           <li><strong>在游戏内详情页逐项抄官方值：</strong>基础概率、综合概率、硬保底、UP 规则、保底重置条件。软保底若官方没公布，默认不填或显式标注“拟合假设”。</li>
           <li><strong>录入真实物品：</strong>在工作台「物品池」直接替换占位名称、删加物品、配置往期限定 weight 权值；或者用脚本把游戏 Wiki/API 的物品表转成 <code>items[]</code>。</li>
           <li><strong>配置兑换与周期边界：</strong>检查硬保底的继承键、井票 <code>scope</code> 和 <code>currencyId</code>、是否有分档 <code>targetCosts</code>、300 抽额外赠送这类 <code>milestones</code>，以及过期转化比例。</li>
@@ -195,7 +205,7 @@ export function ResearchView() {
       </section>
 
       <div className="disclaimer-box">
-        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星等厂商无关联。六款正式游戏卡包依据 2026-12-24 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设。抽卡模拟结果不构成消费建议，请理性消费。
+        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星、乐元素等厂商无关联。七款正式游戏卡包依据 2026-12-25 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设。抽卡模拟结果不构成消费建议，请理性消费。
       </div>
     </div>
   );

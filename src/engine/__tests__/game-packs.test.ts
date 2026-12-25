@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyPull,
   createInitialState,
+  isPoolClosed,
   pityKey,
   pullFreeBonus,
   pullMany,
@@ -27,10 +28,10 @@ function findPool(pack: BannerPack, id: string): BannerConfig {
   return pool;
 }
 
-describe('六款正式游戏卡包：结构校验、真实物品与图标', () => {
-  it('六个正式游戏包全部通过严格 Schema 与跨字段校验', () => {
+describe('七款正式游戏卡包：结构校验、真实物品与图标', () => {
+  it('七个正式游戏包全部通过严格 Schema 与跨字段校验', () => {
     expect(gamePacks.map((p) => p.gameShortName)).toEqual([
-      '原神', '鸣潮', '崩铁', '绝区零', '明日方舟', '终末地',
+      '原神', '鸣潮', '崩铁', '绝区零', '明日方舟', '终末地', '白银之城',
     ]);
     for (const pack of gamePacks) {
       const res = validateBannerPack(pack);
@@ -561,5 +562,119 @@ describe('Phase 1 重构回归测试：引擎纠偏、插件契约与卡包数�
     const zzzCurve = computeTierCurve(zzzStd, createInitialState(zzz), 5, true);
     expect(zzzCurve.points.length).toBe(50);
     expect(zzzCurve.quantiles.p99).toBeLessThanOrEqual(50);
+  });
+});
+
+describe('白银之城：常驻不重置限定保底、66 抽递增与跨期继承', () => {
+  it('限时剧目：中途抽到常驻 5★ 绝不重置 100 抽限定计数，且标注「常驻 5★ 不重置限定保底」', () => {
+    const pack = findPack('game-silverpalace');
+    const pool = findPool(pack, 'sp-limited-cinderella');
+    const st = createInitialState(pack);
+    // 强制第 1 抽命中小概率 5★（roll1=0.001 < 0.008），且 UP 判定 roll2=0.95 >= 0.5 歪常驻 5★
+    const seq = [0.001, 0.95, 0.1];
+    let idx = 0;
+    const hit = applyPull(pack, pool, st, { next: () => seq[idx++] ?? 0.5 }, { recordHistory: false });
+    expect(hit.rarity).toBe(5);
+    expect(hit.isUp).toBe(false);
+    expect(hit.tags).toContain('常驻 5★ 不重置限定保底');
+    // 常驻 5★ 不重置限定保底：计数器必须推进为 1，而不是归零！
+    const bucket = st.plugins['sp-non-reset::sp-limited-char'] as { limitedPity: number };
+    expect(bucket.limitedPity).toBe(1);
+
+    // 再抽一次直接命中限定 5★（roll1=0.001, roll2=0.01 < 0.5）→ 限定保底清零！
+    const seqUp = [0.001, 0.01, 0.1];
+    let idxUp = 0;
+    const upHit = applyPull(pack, pool, st, { next: () => seqUp[idxUp++] ?? 0.5 }, { recordHistory: false });
+    expect(upHit.rarity).toBe(5);
+    expect(upHit.isUp).toBe(true);
+    expect(upHit.itemId).toBe('sp-c5-cinderella');
+    expect((st.plugins['sp-non-reset::sp-limited-char'] as { limitedPity: number }).limitedPity).toBe(0);
+  });
+
+  it('限时剧目：第 66 抽起递增，第 99 抽限定率精确为 30.0%，第 100 抽必出 UP；且与下半「血染圣像」共享继承', () => {
+    const pack = findPack('game-silverpalace');
+    const cinderella = findPool(pack, 'sp-limited-cinderella');
+    const redrose = findPool(pack, 'sp-limited-redrose');
+
+    // 解析曲线验证：100 抽封顶，第 65 抽 0.4%，第 99 抽 30.0%，第 100 抽 100%，期望接近官方综合 1.4% (~71.4 抽)
+    const curve = computeTierCurve(cinderella, createInitialState(pack), 5, false);
+    expect(curve.points.length).toBe(100);
+    expect(curve.guaranteedWithinCap).toBe(true);
+    expect(curve.points[64].targetRate).toBeCloseTo(0.004, 6);
+    expect(curve.points[65].targetRate).toBeGreaterThan(0.004);
+    expect(curve.points[98].targetRate).toBeCloseTo(0.3, 6);
+    expect(curve.points[99].targetRate).toBe(1);
+    const impliedConsolidatedUpRate = 1 / curve.expectedFuturePulls;
+    expect(impliedConsolidatedUpRate).toBeGreaterThan(0.0135);
+    expect(impliedConsolidatedUpRate).toBeLessThan(0.0145);
+
+    // 蒙特卡洛 100 抽必须 100% 达成「灰姑娘」，直方图不超出 100
+    const mc = runMonteCarlo(pack, cinderella, {
+      target: { kind: 'item', itemId: 'sp-c5-cinderella', copies: 1 },
+      trials: 2000,
+      maxPulls: 200,
+      seed: 'sp-cinderella-100',
+      includeLongRun: false,
+    });
+    expect(mc.cdf.find((pt) => pt.units === 100)?.rate).toBe(1);
+    expect(mc.histogram.at(-1)?.end).toBeLessThanOrEqual(100);
+
+    // 跨期继承验证：在「蝼蚁的复仇」垫到 99 抽（不出 UP）后切到「血染圣像」，下一抽必出「红蔷薇」
+    const st = createInitialState(pack);
+    st.plugins['sp-non-reset::sp-limited-char'] = { limitedPity: 99 };
+    const redroseMetrics = inspectPoolPlugins(pack, redrose, st).metrics;
+    expect(redroseMetrics.find((m) => m.id === 'sp-limited-pity')?.value).toBe('99');
+    const hit100 = applyPull(pack, redrose, st, { next: () => 0.999 }, { recordHistory: false });
+    expect(hit100.rarity).toBe(5);
+    expect(hit100.isUp).toBe(true);
+    expect(hit100.itemId).toBe('sp-c5-redrose');
+    expect((st.plugins['sp-non-reset::sp-limited-char'] as { limitedPity: number }).limitedPity).toBe(0);
+  });
+
+  it('限时独白（专武动机）：第 79 抽限定率精确为 14.4%，第 80 抽必出 UP，综合限定率对齐官方 1.5%', () => {
+    const pack = findPack('game-silverpalace');
+    const motive = findPool(pack, 'sp-limited-motive-cinderella');
+    const curve = computeTierCurve(motive, createInitialState(pack), 5, false);
+    expect(curve.points.length).toBe(80);
+    expect(curve.guaranteedWithinCap).toBe(true);
+    expect(curve.points[64].targetRate).toBeCloseTo(0.004, 6);
+    expect(curve.points[78].targetRate).toBeCloseTo(0.144, 6);
+    expect(curve.points[79].targetRate).toBe(1);
+    const impliedConsolidatedUpRate = 1 / curve.expectedFuturePulls;
+    expect(impliedConsolidatedUpRate).toBeGreaterThan(0.0145);
+    expect(impliedConsolidatedUpRate).toBeLessThan(0.0155);
+
+    const mc = runMonteCarlo(pack, motive, {
+      target: { kind: 'item', itemId: 'sp-m5-cinderella', copies: 1 },
+      trials: 2000,
+      maxPulls: 160,
+      seed: 'sp-motive-80',
+      includeLongRun: false,
+    });
+    expect(mc.cdf.find((pt) => pt.units === 80)?.rate).toBe(1);
+    expect(mc.histogram.at(-1)?.end).toBeLessThanOrEqual(80);
+  });
+
+  it('固定剧目 200 抽自选里程碑 & 首演剧目（新手池）5 次 8 折十连、50 抽保底并关池', () => {
+    const pack = findPack('game-silverpalace');
+    const stdChar = findPool(pack, 'sp-standard-char');
+    const stStd = createInitialState(pack);
+    pullMany(pack, stdChar, stStd, 200, new SeededRng('sp-std-200'), { free: true, recordHistory: false });
+    expect(stStd.poolPulls[stdChar.id]).toBe(200);
+    expect(stdChar.milestones?.[0]?.at).toBe(200);
+
+    const newbie = findPool(pack, 'sp-newbie');
+    const stNew = createInitialState(pack);
+    stNew.wallet.simulationShot = 40;
+    const out = pullMany(pack, newbie, stNew, 50, new SeededRng('sp-newbie-50'), {
+      mode: 'ten',
+      free: false,
+      autoConvert: false,
+      recordHistory: false,
+    });
+    expect(out.completedUnits).toBe(50);
+    expect(out.spent.simulationShot).toBe(40);
+    expect(out.results.some((r) => r.rarity === 5)).toBe(true);
+    expect(isPoolClosed(stNew, newbie)).toBe(true);
   });
 });
