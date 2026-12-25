@@ -189,7 +189,7 @@ export function App() {
 
       <footer className="app-footer">
         <span>
-          星轨工坊 v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0'} · 非官方抽卡模拟工具 · 数据仅保存在本地浏览器
+          星轨工坊 v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.1.0'} · 非官方抽卡模拟工具 · 数据仅保存在本地浏览器
         </span>
         <div className="footer-links">
           <button type="button" className="link-button" onClick={() => setTab('about')}>
