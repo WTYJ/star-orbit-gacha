@@ -1,23 +1,11 @@
-import { ArrowRight, BookOpen, Cpu, HardDrive, Layers, ShieldCheck, Sparkles, Tag } from 'lucide-react';
+import { ArrowRight, BookOpen, Cpu, ExternalLink, HardDrive, Layers, ShieldCheck, Sparkles, Tag } from 'lucide-react';
 import { GAME_MANIFEST } from '../presets/registry';
 import { useGachaStore } from '../state/GachaStore';
 
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';
 const DATA_VERSION_DATE = '2026-12-25';
-
-const CHANGELOG = [
-  {
-    version: 'v1.0.0',
-    date: '2026-12-25',
-    badge: '当前版本',
-    highlights: [
-      '收录明日方舟、原神、崩坏：星穹铁道、鸣潮、绝区零、明日方舟：终末地、异环、白银之城共 8 款正式游戏卡包（按官方公测时间排序），全量配齐角色与武器/动机/弧盘游戏内贴图。',
-      '内置 8 套游戏专属机制插件：捕获明光、星缘相邀 8 槽、150 定向选调、终末地 120 抽一次性大保底与武库申领、白银之城常驻不重置双轨保底、异环 70 抽棋盘变格与 60/80 弧盘研募等。',
-      '全新玩家导向前端：顶部紧凑导航、一键清空当前卡池记录、抽到出金 / 抽到 UP 快捷抽取、双轴累计达成率统计图（含 0+1 跨池联算）及可视化规则工坊。',
-      '支持纯本地离线持久化、JSON / CSV 存档与规则包导入导出，并提供 macOS 一键启动与安全退出脚本。',
-    ],
-  },
-];
+const REPO_URL = 'https://github.com/WTYJ/star-orbit-gacha';
+const RELEASES_URL = `${REPO_URL}/releases`;
 
 export function AboutView() {
   const { setTab, switchPack } = useGachaStore();
@@ -63,6 +51,9 @@ export function AboutView() {
             <button type="button" className="button ghost" onClick={() => setTab('research')}>
               <BookOpen size={14} /> 官方概率出处与机制说明
             </button>
+            <a className="button ghost" href={REPO_URL} target="_blank" rel="noreferrer">
+              GitHub 仓库 <ExternalLink size={13} />
+            </a>
           </div>
         </div>
 
@@ -71,7 +62,12 @@ export function AboutView() {
             <Tag size={18} />
             <span>当前版本</span>
             <strong>v{APP_VERSION}</strong>
-            <small>数据核对日期 {DATA_VERSION_DATE}</small>
+            <small>
+              数据核对 {DATA_VERSION_DATE} ·{' '}
+              <a className="about-inline-link" href={RELEASES_URL} target="_blank" rel="noreferrer">
+                更新日志
+              </a>
+            </small>
           </div>
           <div className="about-meta-card">
             <Layers size={18} />
@@ -137,26 +133,6 @@ export function AboutView() {
               </button>
             );
           })}
-        </div>
-      </section>
-
-      <section className="panel-card about-section">
-        <h2>版本更新记录</h2>
-        <div className="about-changelog">
-          {CHANGELOG.map((entry) => (
-            <article key={entry.version} className="changelog-item">
-              <div className="changelog-head">
-                <strong>{entry.version}</strong>
-                {entry.badge && <span className="about-stage-pill">{entry.badge}</span>}
-                <span className="muted small-text">{entry.date}</span>
-              </div>
-              <ul>
-                {entry.highlights.map((line, i) => (
-                  <li key={i}>{line}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
         </div>
       </section>
 

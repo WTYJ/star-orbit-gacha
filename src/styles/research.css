@@ -228,37 +228,11 @@
 .about-game-arrow { color: var(--muted); flex-shrink: 0; opacity: 0.65; }
 .about-game-card:hover .about-game-arrow { color: var(--cyan); opacity: 1; }
 
-.about-changelog {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.about-inline-link {
+  color: var(--cyan);
+  text-decoration: none;
 }
-.changelog-item {
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: rgba(7, 12, 22, 0.42);
-}
-.changelog-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.changelog-head strong { font-size: 15px; color: var(--text); }
-.changelog-item ul {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.changelog-item li {
-  font-size: 13px;
-  line-height: 1.65;
-  color: #c5d3ea;
-}
+.about-inline-link:hover { text-decoration: underline; }
 .about-disclaimer {
   display: flex;
   align-items: flex-start;
