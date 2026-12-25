@@ -123,6 +123,24 @@ export interface MonteCarloOptions {
   autoMilestones?: boolean;
   /** 自动使用加急招募等免费赠送抽（默认 true；赠送抽命中目标计入 freeFinishRate）。 */
   autoUseFreePulls?: boolean;
+  /** 是否顺带运行 20 万抽长期稳态采样（默认 true 以兼容已有单测；互动规划器传 false 提速 5 倍）。 */
+  includeLongRun?: boolean;
+}
+
+export interface ComboStageSpec {
+  poolId: string;
+  target: MonteCarloTarget;
+}
+
+export interface ComboMonteCarloOptions {
+  stages: ComboStageSpec[];
+  trials: number;
+  maxPulls: number;
+  seed?: string;
+  initialState?: EngineState;
+  autoSpark?: boolean;
+  autoMilestones?: boolean;
+  autoUseFreePulls?: boolean;
 }
 
 export interface MonteCarloResult {
@@ -373,7 +391,11 @@ export function runMonteCarlo(
   }
 
   let longRun: MonteCarloResult['longRun'] = null;
-  if (pool.lifecycle?.maxPulls === undefined && pool.lifecycle?.closeOnRarity === undefined) {
+  if (
+    options.includeLongRun !== false &&
+    pool.lifecycle?.maxPulls === undefined &&
+    pool.lifecycle?.closeOnRarity === undefined
+  ) {
     const longState = createInitialState(pack);
     const longRng = new SeededRng(`${seed}:long-run`);
     const burnInPulls = 3000;
@@ -442,6 +464,234 @@ export function runMonteCarlo(
     sparkUsageRate: sparkUsedTrials / trials,
     cdf,
     longRun,
+    histogram,
+    censoredCount: capped + closedBeforeTarget,
+    totalSimulatedPulls,
+    durationMs: performance.now() - started,
+  };
+}
+
+/**
+ * 跨池联合规划蒙特卡洛（如角色池抽 1 只 UP + 武器池抽 1 把专武，即 0+1 / 2+1 真实联合分布）。
+ */
+export function runComboMonteCarlo(
+  pack: BannerPack,
+  options: ComboMonteCarloOptions,
+  onProgress?: (ratio: number, completedTrials: number) => void,
+): MonteCarloResult {
+  const started = performance.now();
+  const validStages = options.stages
+    .map((s) => ({ ...s, pool: pack.pools.find((p) => p.id === s.poolId) }))
+    .filter((s): s is ComboStageSpec & { pool: BannerConfig } => Boolean(s.pool));
+  if (!validStages.length) {
+    throw new Error('联合规划至少需要一个有效卡池');
+  }
+
+  const trials = Math.max(1, Math.min(500_000, Math.floor(options.trials)));
+  const maxPulls = Math.max(1, Math.min(100_000, Math.floor(options.maxPulls)));
+  const seed = options.seed || 'gacha-combo-default';
+  const autoSpark = options.autoSpark ?? true;
+  const autoMilestones = options.autoMilestones ?? true;
+  const autoUseFreePulls = options.autoUseFreePulls ?? true;
+  const rng = new SeededRng(seed);
+  const template = options.initialState ? lightCloneState(options.initialState) : createInitialState(pack);
+  const itemNameMap = new Map(pack.items.map((i) => [i.id, i.name]));
+
+  const pullAt = new Uint32Array(maxPulls + 1);
+  let achieved = 0;
+  let capped = 0;
+  let closedBeforeTarget = 0;
+  let achievedSum = 0;
+  let achievedSquareSum = 0;
+  let totalSimulatedPulls = 0;
+  const progressEvery = Math.max(1, Math.floor(trials / 30));
+
+  for (let trial = 0; trial < trials; trial += 1) {
+    const state = lightCloneState(template);
+    let totalUnits = 0;
+    let allStagesMet = true;
+    let closedEarly = false;
+
+    for (const stage of validStages) {
+      const { pool, target } = stage;
+      const itemsPerUnit = Math.max(1, pool.itemsPerUnit || 1);
+      const baselineOwned = target.kind === 'item' ? state.owned[target.itemId] || 0 : 0;
+      const copiesNeeded = target.kind === 'item' ? Math.max(1, Math.floor(target.copies || 1)) : 1;
+      const freeCid = freeBonusCurrencyId(pool);
+      const freeMinR = freeBonusMinRarity(pool);
+      let stageMet = false;
+
+      const checkMet = (items: PullResult[]) => {
+        if (target.kind === 'item') return (state.owned[target.itemId] || 0) - baselineOwned >= copiesNeeded;
+        if (target.kind === 'rarity') return items.some((r) => r.rarity === target.rarity);
+        return items.some((r) => r.rarity === target.rarity && r.isUp);
+      };
+
+      while (totalUnits < maxPulls && !isPoolClosed(state, pool)) {
+        const batch: PullResult[] = [];
+        for (let k = 0; k < itemsPerUnit; k += 1) {
+          if (remainingPoolPulls(state, pool) <= 0 || isPoolClosed(state, pool)) break;
+          batch.push(applyPull(pack, pool, state, rng, { recordHistory: false }));
+        }
+        if (!batch.length) break;
+        totalUnits += 1;
+        totalSimulatedPulls += batch.length;
+
+        if (checkMet(batch)) {
+          stageMet = true;
+          break;
+        }
+        if (autoMilestones && pool.milestones?.length) {
+          for (const st of getMilestoneStatuses(pool, state)) {
+            if (!st.ready) continue;
+            claimMilestone(pack, pool, st.id, state);
+            if (target.kind === 'item' && checkMet([])) {
+              stageMet = true;
+              break;
+            }
+          }
+          if (stageMet) break;
+        }
+        if (autoSpark && pool.spark && target.kind === 'item' && pool.spark.targetItemIds.includes(target.itemId)) {
+          while (getSparkPoints(state, pool) >= sparkCostFor(pool, target.itemId)) {
+            const ex = exchangeSpark(pack, pool, state, target.itemId);
+            if (!ex.ok) break;
+            if (checkMet([])) {
+              stageMet = true;
+              break;
+            }
+          }
+          if (stageMet) break;
+        }
+        if (autoUseFreePulls && freeCid) {
+          let guard = 0;
+          while ((state.wallet[freeCid] || 0) >= 10 && guard < 40) {
+            guard += 1;
+            const bonus = pullFreeBonus(pack, pool, state, 10, freeCid, rng, {
+              recordHistory: false,
+              minRarityPerTen: freeMinR,
+            });
+            if (!bonus.length) break;
+            totalSimulatedPulls += bonus.length;
+            if (checkMet(bonus)) {
+              stageMet = true;
+              break;
+            }
+          }
+          if (stageMet) break;
+        }
+        if (isPoolClosed(state, pool)) {
+          closedEarly = true;
+          break;
+        }
+      }
+
+      if (!stageMet) {
+        allStagesMet = false;
+        break;
+      }
+    }
+
+    if (allStagesMet) {
+      achieved += 1;
+      pullAt[totalUnits] += 1;
+      achievedSum += totalUnits;
+      achievedSquareSum += totalUnits * totalUnits;
+    } else if (closedEarly) {
+      closedBeforeTarget += 1;
+    } else {
+      capped += 1;
+    }
+
+    if ((trial + 1) % progressEvery === 0 || trial + 1 === trials) {
+      onProgress?.((trial + 1) / trials, trial + 1);
+    }
+  }
+
+  const targetCum = (q: number): number | undefined => {
+    if (achieved === 0) return undefined;
+    const threshold = Math.ceil(achieved * q);
+    let acc = 0;
+    for (let p = 1; p <= maxPulls; p += 1) {
+      acc += pullAt[p];
+      if (acc >= threshold) return p;
+    }
+    return maxPulls;
+  };
+
+  const cdf: Array<{ units: number; rate: number }> = [];
+  const cdfStep = maxPulls <= 600 ? 1 : Math.ceil(maxPulls / 400);
+  let cumCount = 0;
+  for (let p = 1; p <= maxPulls; p += 1) {
+    cumCount += pullAt[p];
+    if (p === 1 || p === maxPulls || p % cdfStep === 0) cdf.push({ units: p, rate: cumCount / trials });
+  }
+
+  const widthCandidates = [5, 10, 20, 25, 50, 100];
+  const bucketWidth =
+    widthCandidates.find((w) => Math.ceil(maxPulls / w) <= 36) || Math.ceil(maxPulls / 30 / 50) * 50;
+  const bucketCount = Math.ceil(maxPulls / bucketWidth);
+  const histogram = Array.from({ length: bucketCount }, (_, i) => {
+    const start = i * bucketWidth + 1;
+    const end = Math.min(maxPulls, (i + 1) * bucketWidth);
+    let count = 0;
+    for (let p = start; p <= end; p += 1) count += pullAt[p];
+    return { start, end, count, ratio: count / trials };
+  });
+
+  const mean = achieved > 0 ? achievedSum / achieved : 0;
+  const variance = achieved > 1 ? Math.max(0, achievedSquareSum / achieved - mean * mean) : 0;
+  const q50 = targetCum(0.5) ?? maxPulls;
+  const q90 = targetCum(0.9) ?? maxPulls;
+  const q95 = targetCum(0.95) ?? maxPulls;
+  const perPull = pack.pricing.perPull;
+
+  const targetLabel = validStages
+    .map((s) => {
+      if (s.target.kind === 'item') {
+        const c = s.target.copies || 1;
+        return `${itemNameMap.get(s.target.itemId) || s.target.itemId} ×${c}`;
+      }
+      return s.pool.name;
+    })
+    .join(' + ');
+
+  return {
+    trials,
+    seed,
+    targetLabel: `联合目标：${targetLabel}`,
+    maxPulls,
+    achievedTrials: achieved,
+    achievedRate: achieved / trials,
+    directFinishRate: achieved / trials,
+    sparkFinishRate: 0,
+    milestoneFinishRate: 0,
+    freeFinishRate: 0,
+    unitLabel: validStages[0].pool.unitLabel || '抽',
+    itemsPerUnit: 1,
+    capRate: capped / trials,
+    closedRate: closedBeforeTarget / trials,
+    meanAchievedPulls: mean,
+    stdAchievedPulls: Math.sqrt(variance),
+    quantiles: {
+      p50: targetCum(0.5),
+      p75: targetCum(0.75),
+      p90: targetCum(0.9),
+      p95: targetCum(0.95),
+      p99: targetCum(0.99),
+    },
+    currency: {
+      currencyId: pack.pricing.currencyId,
+      perPull,
+      mean: mean * perPull,
+      p50: q50 * perPull,
+      p90: q90 * perPull,
+      p95: q95 * perPull,
+    },
+    meanSparkExchanges: 0,
+    sparkUsageRate: 0,
+    cdf,
+    longRun: null,
     histogram,
     censoredCount: capped + closedBeforeTarget,
     totalSimulatedPulls,

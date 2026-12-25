@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, PackageOpen, Ticket } from 'lucide-react';
+import { CheckCircle2, Gift, PackageOpen, Ticket } from 'lucide-react';
 import {
   freeBonusCurrencyId,
   getFreeBonusCount,
@@ -14,15 +14,19 @@ import type { PullBatchOutcome, PullResult } from '../engine/types';
 import { useGachaStore } from '../state/GachaStore';
 import { integer } from '../utils/format';
 import { ItemCard } from './ItemCard';
-import { PullResultModal, SparkModal, StateEditorModal } from './Modals';
+import { PluginConfigModal, PoolInfoModal, PullResultModal, SparkModal, StateEditorModal } from './Modals';
 import { BannerHero } from './simulator/BannerHero';
-import { GameLauncherBar } from './simulator/GameLauncherBar';
-import { PityAndPluginPanel } from './simulator/PityAndPluginPanel';
+import { PityHudBar } from './simulator/PityHudBar';
 import { PoolSwitcher } from './simulator/PoolSwitcher';
 import { formatCostText, PullDock } from './simulator/PullDock';
 import { SimulatorSidebar } from './simulator/SimulatorSidebar';
 
-export function SimulatorView() {
+export function SimulatorView({
+  mobilePane = 'stage',
+}: {
+  mobilePane?: 'stage' | 'records';
+  onMobilePaneChange?: (next: 'stage' | 'records') => void;
+}) {
   const store = useGachaStore();
   const { activePack: pack, currentPool: pool, state, prefs, selectedPoolId } = store;
 
@@ -30,6 +34,8 @@ export function SimulatorView() {
   const [lastOutcome, setLastOutcome] = useState<PullBatchOutcome | null>(null);
   const [showSpark, setShowSpark] = useState(false);
   const [showStateEditor, setShowStateEditor] = useState(false);
+  const [showPoolInfo, setShowPoolInfo] = useState(false);
+  const [showPluginConfig, setShowPluginConfig] = useState(false);
   const [flashKind, setFlashKind] = useState<'none' | 'gold' | 'purple'>('none');
   const flashTimer = useRef<number | null>(null);
 
@@ -38,6 +44,8 @@ export function SimulatorView() {
     setModalResults(null);
     setShowSpark(false);
     setShowStateEditor(false);
+    setShowPoolInfo(false);
+    setShowPluginConfig(false);
   }, [pack?.id, pool?.id]);
 
   useEffect(() => {
@@ -75,38 +83,70 @@ export function SimulatorView() {
   );
 
   const handlePull = useCallback(
-    (count: number, mode: 'single' | 'ten' | 'smart') => {
+    (count: number, mode: 'single' | 'ten' | 'smart', forceModal = false) => {
       if (!pool || !state) return;
       const outcome = store.pull(count, mode);
       if (!outcome) return;
       setLastOutcome(outcome);
       if (outcome.completed > 0) {
         triggerFlash(outcome.results);
-        if (prefs.autoOpenResults) setModalResults(outcome.results);
+        if (prefs.autoOpenResults || forceModal) setModalResults(outcome.results);
       } else {
         const closed = isPoolClosed(state, pool);
         store.notify(
           closed
             ? '当前卡池已关闭或达到抽取上限'
             : !prefs.freeMode
-              ? '可用资源不足：可开启无限资源、自动补票或在右侧编辑测试货币'
-              : '当前批量不符合该池限制（例如仅限十连/申领）',
+              ? '可用库存不足：点顶栏钱包可补充抽数或切回无限抽'
+              : '当前操作不符合该卡池限制',
         );
       }
       if (outcome.closedDuringBatch) {
-        store.notify('本次抽取达成关池条件：该卡池已关闭。');
+        store.notify('达成关池条件，该新手/限次卡池已关闭');
       }
     },
     [pool, state, store, prefs.autoOpenResults, prefs.freeMode, triggerFlash],
   );
 
-  // 快捷键支持：1 单抽 / 0 十连 / Z 撤销（输入框内或弹窗打开时自动忽略）
+  const handlePullUntil = useCallback(
+    (goal: 'topRarity' | 'up', forceModal = false) => {
+      if (!pool || !state) return;
+      const outcome = store.pullUntilTarget(goal);
+      if (!outcome) return;
+      setLastOutcome(outcome);
+      if (outcome.completed > 0) {
+        triggerFlash(outcome.results);
+        if (prefs.autoOpenResults || forceModal) setModalResults(outcome.results);
+        const unitLabel = pool.unitLabel || '抽';
+        if (outcome.targetHit) {
+          store.notify(
+            goal === 'up'
+              ? `共消耗 ${outcome.completedUnits} ${unitLabel}，成功抽中当期 UP！`
+              : `共消耗 ${outcome.completedUnits} ${unitLabel}，出金啦！`,
+          );
+        } else {
+          store.notify(
+            `已连抽 ${outcome.completedUnits} ${unitLabel}，因库存不足或达到上限提前停止`,
+          );
+        }
+      } else {
+        store.notify(
+          isPoolClosed(state, pool)
+            ? '当前卡池已关闭'
+            : '库存不足：点顶栏钱包可补充抽数或切回无限抽',
+        );
+      }
+    },
+    [pool, state, store, prefs.autoOpenResults, triggerFlash],
+  );
+
+  // 快捷键支持：1 单抽 / 0 十连 / Z 撤销（输入框内或非抽卡结果弹窗打开时自动忽略）
   useEffect(() => {
     if (!pool || !state) return;
     const isBundle = (pool.itemsPerUnit || 1) > 1;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (modalResults || showSpark || showStateEditor) return;
+      if (modalResults || showSpark || showStateEditor || showPoolInfo || showPluginConfig) return;
       const target = e.target as HTMLElement | null;
       if (target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) return;
       if (e.key === '1' && !isBundle) {
@@ -122,7 +162,7 @@ export function SimulatorView() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [pool, state, modalResults, showSpark, showStateEditor, handlePull, store]);
+  }, [pool, state, modalResults, showSpark, showStateEditor, showPoolInfo, showPluginConfig, handlePull, store]);
 
   if (!pack || !pool || !state) {
     return (
@@ -138,6 +178,8 @@ export function SimulatorView() {
   const isBundlePool = itemsPerUnit > 1;
   const freeCid = freeBonusCurrencyId(pool);
   const freeCount = getFreeBonusCount(state, pool);
+  const milestones = getMilestoneStatuses(pool, state);
+  const hasEventStrip = Boolean(freeCid || pool.spark || milestones.length > 0);
 
   const handleFreeBonusPull = (count: number) => {
     const out = store.pullFree(count);
@@ -147,14 +189,12 @@ export function SimulatorView() {
       triggerFlash(out.results);
       setModalResults(out.results);
     } else {
-      store.notify('当前没有可用的加急招募免费抽（满 30 抽等里程碑会自动发放）');
+      store.notify('当前暂无可用的加急免费十连（满 30 抽等里程碑会自动发放）');
     }
   };
 
   return (
-    <div className="simulator-view">
-      <GameLauncherBar />
-
+    <div className={`simulator-view mobile-pane-${mobilePane}`}>
       <div className="sim-grid">
         <main className="sim-main">
           <PoolSwitcher
@@ -164,99 +204,90 @@ export function SimulatorView() {
             onSelectPool={store.selectPool}
           />
 
-          <BannerHero
-            pack={pack}
-            pool={pool}
-            state={state}
-            itemMap={itemMap}
-            pityChipOverrides={pluginInspection.pityChipOverrides}
-          />
+          <div className="gacha-stage panel-card" style={{ ['--accent' as string]: pool.accent }}>
+            <BannerHero
+              pack={pack}
+              pool={pool}
+              state={state}
+              itemMap={itemMap}
+              pityChipOverrides={pluginInspection.pityChipOverrides}
+              pluginControls={pluginInspection.controls}
+              onSetSelection={store.setSelection}
+              onOpenPoolInfo={() => setShowPoolInfo(true)}
+              onOpenPluginConfig={() => setShowPluginConfig(true)}
+            />
 
-          <PullDock
-            pack={pack}
-            pool={pool}
-            state={state}
-            prefs={prefs}
-            flashKind={flashKind}
-            onPull={handlePull}
-            onPrefsChange={store.updatePrefs}
-          />
+            <PityHudBar
+              pool={pool}
+              state={state}
+              pluginMetrics={pluginInspection.metrics}
+              pluginEditableFields={pluginInspection.editableFields}
+              onQuickSetPity={store.quickSetPity}
+              onToggleGuarantee={store.toggleGuarantee}
+              onQuickSetFatePoints={store.quickSetFatePoints}
+              onSaveDraft={store.editStateSave}
+              onOpenFullEditor={() => setShowStateEditor(true)}
+            />
 
-          {freeCid && (
-            <section className="free-bonus-strip">
-              <div>
-                <strong>
-                  加急招募（免费赠送抽）可用：{freeCount} 次
-                  {freeCount >= 10 ? `（可执行 ${Math.floor(freeCount / 10)} 次免费十连）` : ''}
-                </strong>
-                <p>
-                  按基础概率抽取，保证每十连至少 1 件 5★+；不计入也不消耗 80 小保底、120 大保底与里程碑计数。
-                </p>
-              </div>
-              <button className="button secondary" disabled={freeCount < 10} onClick={() => handleFreeBonusPull(10)}>
-                立即十连加急招募（免费）
-              </button>
-            </section>
-          )}
+            <PullDock
+              pack={pack}
+              pool={pool}
+              state={state}
+              freeMode={prefs.freeMode}
+              flashKind={flashKind}
+              onPull={(n, m) => handlePull(n, m)}
+              onPullUntil={(goal) => handlePullUntil(goal)}
+            />
+          </div>
 
-          <PityAndPluginPanel
-            pool={pool}
-            state={state}
-            itemMap={itemMap}
-            pluginMetrics={pluginInspection.metrics}
-            pluginControls={pluginInspection.controls}
-            pityChipOverrides={pluginInspection.pityChipOverrides}
-            onSetSelection={store.setSelection}
-            onSetRawSelection={store.setRawSelection}
-          />
-
-          {pool.spark && (
-            <section className="spark-strip panel-card">
-              <div className="spark-strip-icon">
-                <Ticket size={20} />
-              </div>
-              <div className="spark-strip-body">
-                <div className="spark-strip-title">
-                  <strong>井票 / 交换所进度</strong>
-                  <span>
-                    {integer(getSparkPoints(state, pool))} 点
-                    {pool.spark.scope === 'banner' ? '（仅当期池）' : '（共享组）'}
-                  </span>
+          {hasEventStrip && (
+            <section className="event-strip" aria-label="活动赠送与兑换">
+              {freeCid && (
+                <div className={`event-chip-card ${freeCount >= 10 ? 'ready' : ''}`}>
+                  <Gift size={15} />
+                  <div className="event-chip-text">
+                    <strong>加急免费十连 · 可用 {Math.floor(freeCount / 10)} 次</strong>
+                    <small>不计入也不消耗保底计数</small>
+                  </div>
+                  <button
+                    type="button"
+                    className="button secondary tiny"
+                    disabled={freeCount < 10}
+                    onClick={() => handleFreeBonusPull(10)}
+                  >
+                    立即免费抽
+                  </button>
                 </div>
-                <div className="progress-track">
-                  <div
-                    className="progress-fill"
-                    style={{
-                      width: `${Math.min(100, (getSparkPoints(state, pool) / pool.spark.cost) * 100)}%`,
-                      background: '#f6c453',
-                    }}
-                  />
-                </div>
-                <small>
-                  基础兑换价 {pool.spark.cost} 点{pool.spark.targetCosts ? '（支持分档兑换价）' : ''} · 每抽 +
-                  {pool.spark.pointsPerPull} 点
-                </small>
-              </div>
-              <button className="button secondary" onClick={() => setShowSpark(true)}>
-                打开交换所
-              </button>
-            </section>
-          )}
+              )}
 
-          {(pool.milestones?.length ?? 0) > 0 && (
-            <section className="milestone-list">
-              {getMilestoneStatuses(pool, state).map((m) => (
-                <div key={m.id} className={`milestone-card ${m.ready ? 'ready' : ''}`}>
-                  <CheckCircle2 size={18} />
-                  <div>
+              {pool.spark && (
+                <div className={`event-chip-card ${getSparkPoints(state, pool) >= pool.spark.cost ? 'ready' : ''}`}>
+                  <Ticket size={15} />
+                  <div className="event-chip-text">
+                    <strong>
+                      井票 {integer(getSparkPoints(state, pool))} / {integer(pool.spark.cost)}
+                    </strong>
+                    <small>满额可直接兑换指定角色</small>
+                  </div>
+                  <button type="button" className="button secondary tiny" onClick={() => setShowSpark(true)}>
+                    去兑换
+                  </button>
+                </div>
+              )}
+
+              {milestones.map((m) => (
+                <div key={m.id} className={`event-chip-card ${m.ready ? 'ready' : ''}`}>
+                  <CheckCircle2 size={15} />
+                  <div className="event-chip-text">
                     <strong>{m.label}</strong>
-                    <span>
-                      作用域累计 {m.scopePulls} / {m.at} {unitLabel}
+                    <small>
+                      进度 {m.scopePulls} / {m.at} {unitLabel}
                       {m.claimed ? ' · 已领取' : ''}
-                    </span>
-                    {!m.rewardItemId && m.rewardRarity !== undefined && (
+                    </small>
+                    {!m.rewardItemId && m.rewardRarity !== undefined && !m.claimed && (
                       <select
                         className="milestone-reward-select"
+                        aria-label="选择里程碑奖励"
                         value={
                           state.selections[milestoneSelectionKey(pool.id, m.id)] ||
                           milestoneCandidates(pack, pool, m.id)[0]?.id ||
@@ -273,11 +304,12 @@ export function SimulatorView() {
                     )}
                   </div>
                   <button
-                    className="button secondary small"
+                    type="button"
+                    className="button secondary tiny"
                     disabled={!m.ready}
                     onClick={() => store.notify(store.claimPoolMilestone(m.id).message)}
                   >
-                    {m.claimed ? '已领取' : m.ready ? '领取奖励' : `还差 ${Math.max(0, m.at - m.scopePulls)} 抽`}
+                    {m.claimed ? '已领取' : m.ready ? '领取' : `差 ${Math.max(0, m.at - m.scopePulls)}`}
                   </button>
                 </div>
               ))}
@@ -288,54 +320,47 @@ export function SimulatorView() {
             <section className="recent-batch panel-card">
               <div className="section-heading-inline">
                 <div>
-                  <h3>最近一批结果</h3>
+                  <h3>最近一次结果</h3>
                   <p>
-                    本次实抽 {lastOutcome.completedUnits} {unitLabel}
-                    {isBundlePool ? `（共 ${lastOutcome.completed} 件物品）` : ''}
-                    {lastOutcome.partial ? `（请求 ${lastOutcome.requested} ${unitLabel}，部分完成）` : ''} ·{' '}
-                    {prefs.freeMode ? '理论消耗（无限模式）' : '本批实付'}：
-                    {formatCostText(lastOutcome.spent, pack)}
+                    实抽 {lastOutcome.completedUnits} {unitLabel}
+                    {isBundlePool ? `（共 ${lastOutcome.completed} 件）` : ''}
+                    {!prefs.freeMode ? ` · 消耗 ${formatCostText(lastOutcome.spent, pack)}` : ''}
                   </p>
                 </div>
-                <button className="button ghost small" onClick={() => setModalResults(lastOutcome.results)}>
-                  <PackageOpen size={14} /> 查看详情
+                <button
+                  type="button"
+                  className="button ghost small"
+                  onClick={() => setModalResults(lastOutcome.results)}
+                >
+                  <PackageOpen size={14} /> 查看大图
                 </button>
               </div>
               <div className="recent-strip">
                 {lastOutcome.results.slice(-20).map((pull, i) => {
                   const item = itemMap.get(pull.itemId);
                   return item ? (
-                    <ItemCard key={`${pull.seq}-${i}`} item={item} pull={pull} compact noAnim={prefs.skipAnimations} />
+                    <ItemCard
+                      key={`${pull.seq}-${i}`}
+                      item={item}
+                      pull={pull}
+                      compact
+                      noAnim={prefs.skipAnimations}
+                    />
                   ) : null;
                 })}
               </div>
             </section>
           )}
-
-          <details className="notes-details panel-card">
-            <summary>查看当前卡池规则说明与参数口径（{pool.notes.length} 条）</summary>
-            <ul>
-              {pool.notes.map((note, i) => (
-                <li key={i}>{note}</li>
-              ))}
-            </ul>
-          </details>
         </main>
 
         <SimulatorSidebar
           pack={pack}
           pool={pool}
           state={state}
-          freeMode={prefs.freeMode}
           itemMap={itemMap}
-          onOpenSpark={() => setShowSpark(true)}
-          onOpenStateEditor={() => setShowStateEditor(true)}
-          onExchangeCurrency={store.exchange}
-          onSetSeed={store.setSeed}
-          onReplaceState={store.replaceState}
+          onClearCurrentPoolHistory={store.clearCurrentPoolHistory}
           onResetCurrentCounters={store.resetCurrentCounters}
           onResetSession={store.resetSession}
-          notify={store.notify}
         />
       </div>
 
@@ -343,8 +368,14 @@ export function SimulatorView() {
         <PullResultModal
           results={modalResults}
           pack={pack}
-          initialRevealed
+          pool={pool}
+          state={state}
+          blindMode={prefs.blindMode}
+          showCardRates={prefs.showCardRates}
           skipAnimations={prefs.skipAnimations}
+          onToggleBlindMode={(next) => store.updatePrefs({ blindMode: next })}
+          onPullAgain={(count, mode) => handlePull(count, mode, true)}
+          onPullUntil={(goal) => handlePullUntil(goal, true)}
           onClose={() => setModalResults(null)}
         />
       )}
@@ -365,6 +396,21 @@ export function SimulatorView() {
           pack={pack}
           onSave={store.editStateSave}
           onClose={() => setShowStateEditor(false)}
+        />
+      )}
+      {showPoolInfo && (
+        <PoolInfoModal
+          pack={pack}
+          pool={pool}
+          onOpenResearch={() => store.setTab('research')}
+          onClose={() => setShowPoolInfo(false)}
+        />
+      )}
+      {showPluginConfig && pluginInspection.controls.length > 0 && (
+        <PluginConfigModal
+          controls={pluginInspection.controls}
+          onSetRawSelection={store.setRawSelection}
+          onClose={() => setShowPluginConfig(false)}
         />
       )}
     </div>

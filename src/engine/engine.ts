@@ -220,7 +220,55 @@ export function resetPoolCounters(pool: BannerConfig, state: EngineState): void 
   if (state.floorMet) delete state.floorMet[pool.id];
   if (pool.spark) setSparkPoints(state, pool, 0);
   state.closedPools[pool.id] = false;
+  // 有限次数新手池重置计数时同步清零池抽数，确保关闭的新手池可以重新抽取
+  if (pool.lifecycle?.maxPulls !== undefined) {
+    state.poolPulls[pool.id] = 0;
+    state.scopePulls[bannerScopeKey(pool, 'banner')] = 0;
+    const tKey = tenDiscountKey(pool);
+    if ((pool.tenPullDiscount?.scope ?? 'banner') === 'banner') {
+      state.tenPullsCompleted[tKey] = 0;
+    }
+  }
   resetPoolPluginStates(pool, state);
+}
+
+/**
+ * 仅清空指定卡池的抽卡记录（可选是否同时重置该池垫刀与保底），不影响同卡包的其他卡池。
+ */
+export function clearPoolHistory(
+  pool: BannerConfig,
+  state: EngineState,
+  options: { resetCounters?: boolean } = {},
+): number {
+  const removed = state.history.filter((entry) => entry.poolId === pool.id);
+  state.history = state.history.filter((entry) => entry.poolId !== pool.id);
+
+  const removedNormal = removed.filter((r) => !r.isFreeBonus);
+  const removedBonus = removed.length - removedNormal.length;
+
+  state.totalPulls = Math.max(0, state.totalPulls - removedNormal.length);
+  state.bonusPullsTotal = Math.max(0, (state.bonusPullsTotal || 0) - removedBonus);
+  state.poolPulls[pool.id] = 0;
+  state.scopePulls[bannerScopeKey(pool, 'banner')] = 0;
+  state.closedPools[pool.id] = false;
+  if (state.floorMet) delete state.floorMet[pool.id];
+  if ((pool.tenPullDiscount?.scope ?? 'banner') === 'banner') {
+    state.tenPullsCompleted[tenDiscountKey(pool)] = 0;
+  }
+
+  for (const pull of removedNormal) {
+    const rKey = String(pull.rarity);
+    state.rarityCounts[rKey] = Math.max(0, (state.rarityCounts[rKey] || 0) - 1);
+    if (pull.isUp) state.upCounts[rKey] = Math.max(0, (state.upCounts[rKey] || 0) - 1);
+    else if (pool.featuredRules.some((f) => f.rarity === pull.rarity)) {
+      state.offBannerCounts[rKey] = Math.max(0, (state.offBannerCounts[rKey] || 0) - 1);
+    }
+  }
+
+  if (options.resetCounters) {
+    resetPoolCounters(pool, state);
+  }
+  return removed.length;
 }
 
 export function isPoolClosed(state: EngineState, pool: BannerConfig): boolean {
@@ -724,7 +772,7 @@ export function applyPull(
         } else {
           const chance = Math.min(1, Math.max(0, chanceOverride ?? featured.chance));
           hitFeaturedGroup = rng.next() < chance;
-          if (!hitFeaturedGroup) tags.push('未命中 UP 分支');
+          if (!hitFeaturedGroup) tags.push('歪了');
         }
         if (hitFeaturedGroup) {
           item = pickWeighted(upCandidates);
@@ -1052,6 +1100,126 @@ export function pullMany(
     partial,
     closedDuringBatch,
     maxPullsReached,
+  };
+}
+
+/**
+ * 连续抽取直到命中目标（出最高档金卡 / 出当期 UP），到达安全上限、关池或预算耗尽时自动停手。
+ */
+export function pullUntil(
+  pack: BannerPack,
+  pool: BannerConfig,
+  state: EngineState,
+  rng: RandomSource,
+  goal: 'topRarity' | 'up',
+  options: {
+    free?: boolean;
+    autoConvert?: boolean;
+    maxUnits?: number;
+    recordHistory?: boolean;
+  } = {},
+): PullBatchOutcome & { targetHit: boolean } {
+  const free = options.free ?? true;
+  const autoConvert = options.autoConvert ?? true;
+  const maxUnits = Math.max(1, Math.min(2000, options.maxUnits ?? 360));
+  const itemsPerUnit = Math.max(1, pool.itemsPerUnit || 1);
+  const topRarity = Math.max(...Object.keys(pool.baseRates).map(Number));
+  const topFeatured = pool.featuredRules.find((f) => f.rarity === topRarity);
+  const canSingle =
+    itemsPerUnit === 1 && (!pool.lifecycle?.allowedBatchSizes || pool.lifecycle.allowedBatchSizes.includes(1));
+  const stepUnits = itemsPerUnit > 1 ? 1 : canSingle ? 1 : 10;
+  const stepMode = itemsPerUnit > 1 ? 'ten' : canSingle ? 'single' : 'ten';
+
+  const allResults: PullResult[] = [];
+  const totalSpent: CurrencyMap = {};
+  const totalConverted: CurrencyMap = {};
+  let completedUnits = 0;
+  let closedDuringBatch = false;
+  let maxPullsReached = false;
+  let targetHit = false;
+  let stoppedEarly = false;
+
+  while (completedUnits < maxUnits && !isPoolClosed(state, pool)) {
+    const out = pullMany(pack, pool, state, stepUnits, rng, {
+      mode: stepMode,
+      free,
+      autoConvert,
+      recordHistory: options.recordHistory,
+    });
+    if (out.completed === 0) {
+      stoppedEarly = true;
+      break;
+    }
+    allResults.push(...out.results);
+    completedUnits += out.completedUnits;
+    addMap(totalSpent, out.spent);
+    addMap(totalConverted, out.converted);
+    if (out.closedDuringBatch) closedDuringBatch = true;
+    if (out.maxPullsReached) maxPullsReached = true;
+
+    const hit =
+      goal === 'up' && topFeatured
+        ? out.results.some((r) => r.rarity === topRarity && r.isUp)
+        : out.results.some((r) => r.rarity >= topRarity);
+    if (hit) {
+      targetHit = true;
+      break;
+    }
+    if (out.closedDuringBatch || out.maxPullsReached) break;
+  }
+
+  return {
+    requested: completedUnits,
+    completed: allResults.length,
+    completedUnits,
+    results: allResults,
+    spent: totalSpent,
+    converted: totalConverted,
+    partial: !targetHit && (stoppedEarly || completedUnits >= maxUnits),
+    closedDuringBatch,
+    maxPullsReached,
+    targetHit,
+  };
+}
+
+/** 估算当前钱包可支持指定卡池抽取的总单位数（直接票券 + 可自动兑换的基础货币）。 */
+export function estimateWalletUnits(pack: BannerPack, pool: BannerConfig, state: EngineState): {
+  totalUnits: number;
+  directTicketUnits: number;
+  convertedUnits: number;
+  primaryCurrencyId: string;
+  ticketCurrencyId: string;
+  remainderPrimary: number;
+} {
+  const unitCostEntries = Object.entries(
+    (pool.itemsPerUnit || 1) > 1 ? pool.cost.ten || pool.cost.single : pool.cost.single,
+  ).filter(([, v]) => v > 0);
+  const [ticketCurrencyId = pack.pricing.currencyId, perUnitTickets = 1] = unitCostEntries[0] || [];
+  const directBalance = Math.max(0, state.wallet[ticketCurrencyId] || 0);
+  const directTicketUnits = Math.floor(directBalance / Math.max(1, perUnitTickets));
+
+  const exchangeRule = pack.exchangeRules.find((r) => r.to === ticketCurrencyId && r.toAmount > 0);
+  let convertedUnits = 0;
+  let primaryCurrencyId = ticketCurrencyId;
+  let remainderPrimary = 0;
+
+  if (exchangeRule) {
+    primaryCurrencyId = exchangeRule.from;
+    const primaryBalance = Math.max(0, state.wallet[primaryCurrencyId] || 0);
+    const ticketsFromPrimary = Math.floor(primaryBalance / exchangeRule.fromAmount) * exchangeRule.toAmount;
+    const leftoverTickets = directBalance - directTicketUnits * perUnitTickets;
+    convertedUnits = Math.floor((ticketsFromPrimary + leftoverTickets) / Math.max(1, perUnitTickets));
+    const usedBatches = Math.floor(primaryBalance / exchangeRule.fromAmount);
+    remainderPrimary = primaryBalance - usedBatches * exchangeRule.fromAmount;
+  }
+
+  return {
+    totalUnits: directTicketUnits + convertedUnits,
+    directTicketUnits,
+    convertedUnits,
+    primaryCurrencyId,
+    ticketCurrencyId,
+    remainderPrimary,
   };
 }
 

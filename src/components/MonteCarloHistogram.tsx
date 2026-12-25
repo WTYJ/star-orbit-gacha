@@ -2,13 +2,19 @@ import { useMemo, useState } from 'react';
 import type { MonteCarloResult } from '../engine/analytics';
 import { integer, percent } from '../utils/format';
 
-export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
+export function MonteCarloHistogram({
+  result,
+  budgetUnits,
+}: {
+  result: MonteCarloResult;
+  budgetUnits?: number;
+}) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const buckets = result.histogram;
   const n = buckets.length;
   const W = 720;
-  const H = 232;
-  const pad = { left: 46, right: 20, top: 26, bottom: 32 };
+  const H = 236;
+  const pad = { left: 46, right: 20, top: 28, bottom: 32 };
   const innerW = W - pad.left - pad.right;
   const innerH = H - pad.top - pad.bottom;
 
@@ -29,7 +35,11 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
   const markerX = (units?: number) => {
     if (!units || !n) return null;
     const idx = buckets.findIndex((b) => units >= b.start && units <= b.end);
-    if (idx < 0) return null;
+    if (idx < 0) {
+      if (units < buckets[0].start) return pad.left;
+      if (units > buckets[n - 1].end) return pad.left + innerW;
+      return null;
+    }
     const b = buckets[idx];
     const frac = b.end > b.start ? (units - b.start) / (b.end - b.start) : 0.5;
     return pad.left + (idx + frac) * slotW;
@@ -37,14 +47,39 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
 
   const p50X = markerX(result.quantiles.p50);
   const p90X = markerX(result.quantiles.p90);
+  const budgetX = budgetUnits !== undefined ? markerX(budgetUnits) : null;
+  const tooltipOnLeft = hoverIdx !== null && hoverIdx > n * 0.55;
 
   return (
     <div className="histogram-box">
-      <div className="chart-legend" style={{ marginBottom: 4 }}>
-        <span><i className="legend-bar" style={{ background: '#63d8ff' }} />各区间完成占比</span>
-        {p50X !== null && <span style={{ color: '#67e3ad' }}>┆ P50 = {result.quantiles.p50} {result.unitLabel}</span>}
-        {p90X !== null && <span style={{ color: '#f6c453' }}>┆ P90 = {result.quantiles.p90} {result.unitLabel}</span>}
+      <div className="chart-legend" style={{ marginBottom: 6 }}>
+        <span>
+          <i className="legend-bar" style={{ background: '#67e3ad' }} />
+          预算内达成
+        </span>
+        {budgetUnits !== undefined && (
+          <span>
+            <i className="legend-bar" style={{ background: '#5b6f94' }} />
+            超出预算
+          </span>
+        )}
+        {budgetX !== null && (
+          <span style={{ color: '#63d8ff', fontWeight: 700 }}>
+            │ 你的预算 {budgetUnits} {result.unitLabel}
+          </span>
+        )}
+        {p50X !== null && (
+          <span style={{ color: '#a8f5cf' }}>
+            ┆ 常见线 {result.quantiles.p50}
+          </span>
+        )}
+        {p90X !== null && (
+          <span style={{ color: '#f6c453' }}>
+            ┆ 稳妥线 {result.quantiles.p90}
+          </span>
+        )}
       </div>
+
       <div className="chart-canvas-relative">
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -58,9 +93,13 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
           }}
         >
           <defs>
-            <linearGradient id="mcBarGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8ce8ff" />
-              <stop offset="100%" stopColor="#5273ee" />
+            <linearGradient id="mcBarInBudget" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#77f0ba" />
+              <stop offset="100%" stopColor="#2ca889" />
+            </linearGradient>
+            <linearGradient id="mcBarOverBudget" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#7689ad" />
+              <stop offset="100%" stopColor="#3c4c6b" />
             </linearGradient>
           </defs>
 
@@ -80,6 +119,7 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
             const x = pad.left + i * slotW + (slotW - barW) / 2;
             const h = Math.max(1, (bucket.ratio / maxRatio) * innerH);
             const isActive = hoverIdx === i;
+            const withinBudget = budgetUnits === undefined || bucket.start <= budgetUnits;
             return (
               <g key={i}>
                 <rect
@@ -88,8 +128,8 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
                   width={barW}
                   height={h}
                   rx={3}
-                  fill="url(#mcBarGrad)"
-                  opacity={isActive ? 1 : 0.8}
+                  fill={withinBudget ? 'url(#mcBarInBudget)' : 'url(#mcBarOverBudget)'}
+                  opacity={isActive ? 1 : withinBudget ? 0.86 : 0.62}
                 />
                 {i % Math.max(1, Math.ceil(n / 8)) === 0 && (
                   <text
@@ -113,15 +153,17 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
                 x2={p50X}
                 y1={pad.top - 4}
                 y2={pad.top + innerH}
-                stroke="#67e3ad"
+                stroke="#a8f5cf"
                 strokeDasharray="4 4"
-                strokeWidth="1.5"
+                strokeWidth="1.3"
+                opacity="0.7"
               />
-              <text x={p50X} y={pad.top - 8} textAnchor="middle" fill="#67e3ad" fontSize="10" fontWeight="700">
-                P50
+              <text x={p50X} y={pad.top - 9} textAnchor="middle" fill="#a8f5cf" fontSize="10" fontWeight="600">
+                50%
               </text>
             </g>
           )}
+
           {p90X !== null && (
             <g>
               <line
@@ -131,25 +173,41 @@ export function MonteCarloHistogram({ result }: { result: MonteCarloResult }) {
                 y2={pad.top + innerH}
                 stroke="#f6c453"
                 strokeDasharray="4 4"
-                strokeWidth="1.5"
+                strokeWidth="1.4"
               />
-              <text x={p90X} y={pad.top - 8} textAnchor="middle" fill="#f6c453" fontSize="10" fontWeight="700">
-                P90
+              <text x={p90X} y={pad.top - 9} textAnchor="middle" fill="#f6c453" fontSize="10" fontWeight="700">
+                90%
               </text>
+            </g>
+          )}
+
+          {budgetX !== null && (
+            <g>
+              <line
+                x1={budgetX}
+                x2={budgetX}
+                y1={pad.top - 6}
+                y2={pad.top + innerH}
+                stroke="#63d8ff"
+                strokeWidth="2.2"
+              />
+              <circle cx={budgetX} cy={pad.top - 6} r="3.5" fill="#63d8ff" />
             </g>
           )}
         </svg>
 
         {hovered && hoverIdx !== null && (
-          <div className="chart-tooltip">
+          <div className={`chart-tooltip ${tooltipOnLeft ? 'left' : ''}`}>
             <strong>
               {hovered.start === hovered.end
                 ? `第 ${hovered.start} ${result.unitLabel}`
                 : `${hovered.start}–${hovered.end} ${result.unitLabel}`}
             </strong>
-            <span>命中轮数：{integer(hovered.count)} / {integer(result.trials)}</span>
-            <span>本区间占比：{percent(hovered.ratio, 2)}</span>
-            <span>累计至 {hovered.end} {result.unitLabel}：{percent(cumulativeByBucket[hoverIdx], 2)}</span>
+            <span>本区间人数占比：{percent(hovered.ratio, 2)}</span>
+            <span>
+              累计至 {hovered.end} {result.unitLabel} 达成：{percent(cumulativeByBucket[hoverIdx], 2)}
+            </span>
+            <span className="muted">样本：{integer(hovered.count)} / {integer(result.trials)}</span>
           </div>
         )}
       </div>

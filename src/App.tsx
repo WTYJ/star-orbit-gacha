@@ -1,16 +1,30 @@
 import { useState } from 'react';
-import { BarChart3, BookOpen, Download, Power, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { BarChart3, History, Power, SlidersHorizontal, Sparkles, Undo2 } from 'lucide-react';
 import { AnalyticsView } from './components/AnalyticsView';
+import { GameSwitcherPopover } from './components/chrome/GameSwitcherPopover';
+import { SettingsPopover } from './components/chrome/SettingsPopover';
+import { WalletPopover } from './components/chrome/WalletPopover';
 import { ResearchView } from './components/ResearchView';
 import { SimulatorView } from './components/SimulatorView';
 import { WorkshopView } from './components/WorkshopView';
 import { useGachaStore } from './state/GachaStore';
-import { downloadJson } from './storage';
 
 const LOCAL_CONTROL_ENABLED = typeof __GACHA_LOCAL_CONTROL__ !== 'undefined' && __GACHA_LOCAL_CONTROL__;
 
 export function App() {
-  const { tab, setTab, activePack, isPackLoading, loadError, toast, notify } = useGachaStore();
+  const {
+    tab,
+    setTab,
+    activePack,
+    isPackLoading,
+    loadError,
+    canUndo,
+    undoCount,
+    undo,
+    toast,
+    notify,
+  } = useGachaStore();
+  const [mobileSimPane, setMobileSimPane] = useState<'stage' | 'records'>('stage');
   const [confirmShutdown, setConfirmShutdown] = useState(false);
   const [shuttingDown, setShuttingDown] = useState(false);
   const [serverStopped, setServerStopped] = useState(false);
@@ -22,7 +36,6 @@ export function App() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setServerStopped(true);
     } catch {
-      // 若服务已迅速退出导致连接断开，同样视为退出成功
       setServerStopped(true);
     } finally {
       setShuttingDown(false);
@@ -50,58 +63,87 @@ export function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <button className="brand-block" onClick={() => setTab('simulator')}>
-          <div className="brand-mark">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-              <ellipse
-                cx="20"
-                cy="20"
-                rx="18"
-                ry="6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                transform="rotate(-28 20 20)"
-              />
-              <circle cx="33" cy="12" r="2.5" fill="#f6c453" />
-            </svg>
-          </div>
-          <div>
-            <strong>星轨工坊</strong>
-            <span>GACHA LAB · 抽卡机制框架</span>
-          </div>
-        </button>
+        <div className="header-left">
+          <button
+            type="button"
+            className="brand-compact"
+            onClick={() => {
+              setTab('simulator');
+              setMobileSimPane('stage');
+            }}
+            title="回到抽卡台"
+          >
+            <div className="brand-mark">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+                <ellipse
+                  cx="20"
+                  cy="20"
+                  rx="18"
+                  ry="6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  transform="rotate(-28 20 20)"
+                />
+                <circle cx="33" cy="12" r="2.5" fill="#f6c453" />
+              </svg>
+            </div>
+            <strong className="brand-title">星轨工坊</strong>
+          </button>
+
+          <GameSwitcherPopover />
+        </div>
 
         <nav className="main-nav" aria-label="主导航">
-          <button className={tab === 'simulator' ? 'active' : ''} onClick={() => setTab('simulator')}>
-            <Sparkles size={16} /> 模拟抽卡
+          <button
+            type="button"
+            className={tab === 'simulator' ? 'active' : ''}
+            onClick={() => {
+              setTab('simulator');
+              setMobileSimPane('stage');
+            }}
+          >
+            <Sparkles size={15} /> 抽卡
           </button>
-          <button className={tab === 'analytics' ? 'active' : ''} onClick={() => setTab('analytics')}>
-            <BarChart3 size={16} /> 概率与统计
+          <button
+            type="button"
+            className={tab === 'analytics' ? 'active' : ''}
+            onClick={() => setTab('analytics')}
+          >
+            <BarChart3 size={15} /> 概率测算
           </button>
-          <button className={tab === 'workshop' ? 'active' : ''} onClick={() => setTab('workshop')}>
-            <SlidersHorizontal size={16} /> 规则工作台
-          </button>
-          <button className={tab === 'research' ? 'active' : ''} onClick={() => setTab('research')}>
-            <BookOpen size={16} /> 调研与架构
+          <button
+            type="button"
+            className={tab === 'workshop' ? 'active' : ''}
+            onClick={() => setTab('workshop')}
+          >
+            <SlidersHorizontal size={15} /> 自定义规则
           </button>
         </nav>
 
         <div className="header-actions">
+          <WalletPopover />
+
           <button
-            className="button ghost small hide-on-mobile"
-            disabled={!activePack}
-            onClick={() => activePack && downloadJson(`${activePack.shortTitle}-pack.json`, activePack)}
-            title="导出当前生效的完整规则配置"
+            type="button"
+            className="icon-button header-icon-btn undo-btn"
+            disabled={!canUndo}
+            onClick={undo}
+            title={canUndo ? `撤销上一步（快捷键 Z，可撤销 ${undoCount} 步）` : '暂无可撤销操作'}
+            aria-label="撤销上一步"
           >
-            <Download size={14} /> 导出规则
+            <Undo2 size={16} />
+            {undoCount > 0 && <span className="undo-badge">{undoCount > 9 ? '9+' : undoCount}</span>}
           </button>
+
+          <SettingsPopover />
 
           {LOCAL_CONTROL_ENABLED &&
             (confirmShutdown ? (
               <div className="shutdown-confirm-group">
                 <button
+                  type="button"
                   className="button danger small"
                   disabled={shuttingDown}
                   onClick={handleShutdownServer}
@@ -109,6 +151,7 @@ export function App() {
                   {shuttingDown ? '退出中…' : '确认退出'}
                 </button>
                 <button
+                  type="button"
                   className="button ghost small"
                   disabled={shuttingDown}
                   onClick={() => {
@@ -121,11 +164,13 @@ export function App() {
               </div>
             ) : (
               <button
-                className="button danger-ghost small"
+                type="button"
+                className="icon-button header-icon-btn danger-icon-btn"
                 onClick={() => setConfirmShutdown(true)}
                 title="一键关闭本地后台服务"
+                aria-label="退出本地服务"
               >
-                <Power size={14} /> 退出服务
+                <Power size={15} />
               </button>
             ))}
         </div>
@@ -133,7 +178,9 @@ export function App() {
 
       <div className="page-container">
         {loadError && <div className="error-banner">卡包加载失败：{loadError}</div>}
-        {tab === 'simulator' && <SimulatorView />}
+        {tab === 'simulator' && (
+          <SimulatorView mobilePane={mobileSimPane} onMobilePaneChange={setMobileSimPane} />
+        )}
         {tab === 'analytics' && <AnalyticsView />}
         {tab === 'workshop' && <WorkshopView />}
         {tab === 'research' && <ResearchView />}
@@ -146,9 +193,52 @@ export function App() {
       </div>
 
       <footer className="app-footer">
-        <span>星轨工坊 · 与具体游戏解耦的二游抽卡模拟框架</span>
-        <span>数据仅保存在当前浏览器 localStorage · 非官方模拟工具 · 请理性消费</span>
+        <span>星轨工坊 · 非官方抽卡模拟工具 · 数据仅保存在本地浏览器</span>
+        <button type="button" className="link-button" onClick={() => setTab('research')}>
+          官方概率出处与机制说明
+        </button>
       </footer>
+
+      <nav className="mobile-bottom-nav" aria-label="移动端底部导航">
+        <button
+          type="button"
+          className={tab === 'simulator' && mobileSimPane === 'stage' ? 'active' : ''}
+          onClick={() => {
+            setTab('simulator');
+            setMobileSimPane('stage');
+          }}
+        >
+          <Sparkles size={18} />
+          <span>抽卡</span>
+        </button>
+        <button
+          type="button"
+          className={tab === 'simulator' && mobileSimPane === 'records' ? 'active' : ''}
+          onClick={() => {
+            setTab('simulator');
+            setMobileSimPane('records');
+          }}
+        >
+          <History size={18} />
+          <span>记录</span>
+        </button>
+        <button
+          type="button"
+          className={tab === 'analytics' ? 'active' : ''}
+          onClick={() => setTab('analytics')}
+        >
+          <BarChart3 size={18} />
+          <span>测算</span>
+        </button>
+        <button
+          type="button"
+          className={tab === 'workshop' ? 'active' : ''}
+          onClick={() => setTab('workshop')}
+        >
+          <SlidersHorizontal size={18} />
+          <span>改规则</span>
+        </button>
+      </nav>
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">

@@ -11,6 +11,7 @@ interface ItemCardProps {
   revealed?: boolean;
   animDelayMs?: number;
   noAnim?: boolean;
+  showRates?: boolean;
 }
 
 export function ItemCard({
@@ -22,10 +23,10 @@ export function ItemCard({
   revealed = true,
   animDelayMs = 0,
   noAnim = false,
+  showRates = false,
 }: ItemCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
-  // 修复：复用组件实例切换不同 imageUrl 时必须重置加载失败标记。
   useEffect(() => {
     setImgFailed(false);
   }, [item.imageUrl]);
@@ -104,10 +105,10 @@ export function ItemCard({
       </div>
       <div className="item-card-body">
         <strong title={item.name}>{item.name}</strong>
-        {!compact && pull && (
+        {!compact && pull && showRates && (
           <div className="item-card-meta">
-            <span>{pull.isFreeBonus ? '免费赠送抽' : `序号 #${pull.seq}`}</span>
-            <span>当抽率 {percent(pull.tierRate, pull.tierRate < 0.01 ? 2 : 1)}</span>
+            <span>{pull.isFreeBonus ? '免费赠送抽' : `#${pull.seq}`}</span>
+            <span>当抽 {percent(pull.tierRate, pull.tierRate < 0.01 ? 2 : 1)}</span>
           </div>
         )}
         {!compact && pull?.tags.length ? (

@@ -293,25 +293,22 @@ registerMechanicPlugin({
           id: 'capturing-radiance-cycles',
           title: '捕获明光',
           value: `${cycles}`,
-          unit: `/ ${limit} 连歪周期`,
-          subtitle: ready ? '下次非必得 5★ 必触发' : randomChance > 0 ? '已开启 55% 拟合' : '仅确定性保护',
-          detail: ready ? '已蓄满周期保护' : `还差 ${Math.max(0, limit - cycles)} 轮连歪触发必中`,
-          footnote:
-            randomChance > 0
-              ? `连续 ${limit} 次“先歪后大保底”下次必触发；当前随机明光简化拟合 ${(randomChance * 100).toFixed(2)}%`
-              : `连续 ${limit} 次“先歪后大保底”后下次非必得 5★ 必触发（已关闭随机拟合）`,
+          unit: `/ ${limit} 连歪`,
+          subtitle: ready ? '下次小保底必触发明光' : `还差 ${Math.max(0, limit - cycles)} 轮连歪触发必中`,
+          detail: randomChance > 0 ? '按官方 55% 综合不歪率模拟' : '仅启用 3 连歪必中保护',
+          footnote: `连续 ${limit} 次小保底歪了后，下次小保底必触发明光`,
           progress: limit > 0 ? Math.min(100, (cycles / limit) * 100) : 0,
           accent: '#c084fc',
           badge: ready
             ? { label: '明光必触发', tone: 'gold' }
-            : { label: `随机拟合 ${randomChance > 0 ? '开' : '关'}`, tone: 'info' },
+            : { label: `连歪 ${cycles}/${limit}`, tone: 'info' },
         },
       ],
       editableFields: [
         {
           id: 'cr-delayed-cycles',
-          label: '捕获明光：已连续延迟周期数',
-          hint: `达到 ${limit} 后，下次非必得 5★ 必触发捕获明光`,
+          label: '捕获明光：此前小保底已连歪次数',
+          hint: `达到 ${limit} 次后，下次小保底必触发明光`,
           type: 'number',
           min: 0,
           max: Math.max(limit, 10),

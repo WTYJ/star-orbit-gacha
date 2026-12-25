@@ -2,18 +2,22 @@ import { describe, expect, it } from 'vitest';
 import {
   applyPull,
   claimMilestone,
+  clearPoolHistory,
   createInitialState,
+  estimateWalletUnits,
   exchangeSpark,
   getMilestoneStatuses,
   pityKey,
   pullMany,
+  pullUntil,
+  resetPoolCounters,
   resolveTierDetails,
   selectionKey,
   setPoolSelection,
   setSparkPoints,
   guaranteeKey,
 } from '../engine';
-import { computeTierCurve, runMonteCarlo } from '../analytics';
+import { computeTierCurve, runComboMonteCarlo, runMonteCarlo } from '../analytics';
 import type { RandomSource } from '../rng';
 import type { BannerPack } from '../types';
 import { validateBannerPack } from '../validation';
@@ -282,5 +286,94 @@ describe('井票、交换所分档价格、里程碑与统计', () => {
     expect(a.meanAchievedPulls).toBe(b.meanAchievedPulls);
     expect(a.histogram).toEqual(b.histogram);
     expect(a.achievedRate).toBeGreaterThan(0.99);
+
+    const fast = runMonteCarlo(pack, pool, { ...options, includeLongRun: false });
+    expect(fast.longRun).toBeNull();
+    expect(fast.achievedRate).toBeGreaterThan(0.99);
+  });
+});
+
+describe('玩家高频操作辅助函数：单池清空、抽到出金/UP、预算折算与 0+1 联算', () => {
+  it('clearPoolHistory 仅移除指定卡池记录，并可按选项保留或重置保底与重开新手池', () => {
+    const pack = deepClone(labPack);
+    const poolA = getPool(pack, 'lab-up-frost');
+    const poolWeapon = getPool(pack, 'lab-weapon');
+    const poolNewbie = getPool(pack, 'lab-newbie');
+    const state = createInitialState(pack);
+
+    pullMany(pack, poolA, state, 12, new SequenceRng([], 0.5), { free: true });
+    pullMany(pack, poolWeapon, state, 7, new SequenceRng([], 0.5), { free: true });
+    expect(state.history).toHaveLength(19);
+    const pityABefore = state.pity[pityKey(poolA, poolA.pityRules[0])];
+    expect(pityABefore).toBe(12);
+
+    // 仅清空 poolA 记录，保留垫刀
+    const removed = clearPoolHistory(poolA, state, { resetCounters: false });
+    expect(removed).toBe(12);
+    expect(state.history).toHaveLength(7);
+    expect(state.history.every((h) => h.poolId === poolWeapon.id)).toBe(true);
+    expect(state.poolPulls[poolA.id]).toBe(0);
+    expect(state.poolPulls[poolWeapon.id]).toBe(7);
+    expect(state.totalPulls).toBe(7);
+    expect(state.pity[pityKey(poolA, poolA.pityRules[0])]).toBe(12);
+
+    // 关闭新手池后调用 resetPoolCounters 应可重新开放新手池
+    pullMany(pack, poolNewbie, state, 50, new SequenceRng([], 0.99), { mode: 'ten', free: true });
+    expect(state.closedPools[poolNewbie.id]).toBe(true);
+    resetPoolCounters(poolNewbie, state);
+    expect(state.closedPools[poolNewbie.id]).toBe(false);
+    expect(state.poolPulls[poolNewbie.id]).toBe(0);
+    expect(pullMany(pack, poolNewbie, state, 10, new SequenceRng([], 0.5), { mode: 'ten', free: true }).completed).toBe(10);
+  });
+
+  it('pullUntil 支持一键抽到出金与一键抽到 UP，并在达成瞬间停止', () => {
+    const pack = deepClone(labPack);
+    const pool = getPool(pack, 'lab-up-frost');
+    const state = createInitialState(pack);
+    const goldOut = pullUntil(pack, pool, state, new SequenceRng([], 0.99), 'topRarity', { free: true });
+    expect(goldOut.targetHit).toBe(true);
+    expect(goldOut.results.at(-1)?.rarity).toBe(5);
+    expect(goldOut.completedUnits).toBeLessThanOrEqual(90);
+
+    const state2 = createInitialState(pack);
+    const upOut = pullUntil(pack, pool, state2, new SequenceRng([], 0.99), 'up', { free: true });
+    expect(upOut.targetHit).toBe(true);
+    expect(upOut.results.at(-1)?.rarity).toBe(5);
+    expect(upOut.results.at(-1)?.isUp).toBe(true);
+    expect(upOut.completedUnits).toBeLessThanOrEqual(180);
+  });
+
+  it('estimateWalletUnits 能正确合并直接抽票与主货币折算并给出余数', () => {
+    const pack = deepClone(labPack);
+    const pool = getPool(pack, 'lab-up-frost');
+    const state = createInitialState(pack);
+    const ticketCid = Object.keys(pool.cost.single)[0];
+    const exRule = pack.exchangeRules.find((r) => r.to === ticketCid)!;
+    state.wallet[exRule.from] = exRule.fromAmount * 10 + 80; // 10 抽余 80
+    state.wallet[ticketCid] = 15;
+    const est = estimateWalletUnits(pack, pool, state);
+    expect(est.directTicketUnits).toBe(15);
+    expect(est.convertedUnits).toBe(10);
+    expect(est.totalUnits).toBe(25);
+    expect(est.remainderPrimary).toBe(80);
+  });
+
+  it('runComboMonteCarlo 支持跨角色池 + 武器池 0+1 联合模拟且种子可复现', () => {
+    const pack = deepClone(labPack);
+    const opts = {
+      stages: [
+        { poolId: 'lab-up-frost', target: { kind: 'item' as const, itemId: 'lab-c5-1', copies: 1 } },
+        { poolId: 'lab-weapon', target: { kind: 'item' as const, itemId: 'lab-w-1', copies: 1 } },
+      ],
+      trials: 400,
+      maxPulls: 400,
+      seed: 'combo-01',
+    };
+    const r1 = runComboMonteCarlo(pack, opts);
+    const r2 = runComboMonteCarlo(pack, opts);
+    expect(r1.achievedRate).toBeGreaterThan(0.95);
+    expect(r1.meanAchievedPulls).toBe(r2.meanAchievedPulls);
+    expect(r1.quantiles.p50).toBeGreaterThan(50);
+    expect(r1.targetLabel).toContain('+');
   });
 });

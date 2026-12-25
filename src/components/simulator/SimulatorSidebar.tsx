@@ -1,48 +1,27 @@
-import { useMemo, useRef, useState } from 'react';
-import {
-  ArrowLeftRight,
-  Coins,
-  Download,
-  History,
-  RotateCcw,
-  Sparkles,
-  Upload,
-} from 'lucide-react';
-import { carryGroupOf } from '../../engine/engine';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Download, History, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import type { BannerConfig, BannerPack, EngineState, ItemDef } from '../../engine/types';
-import { downloadJson, downloadText, normalizeEngineState } from '../../storage';
+import { downloadText } from '../../storage';
 import { escapeCsv, integer, monogram, percent, rarityColor } from '../../utils/format';
 
 export function SimulatorSidebar({
   pack,
   pool,
   state,
-  freeMode,
   itemMap,
-  onOpenSpark,
-  onOpenStateEditor,
-  onExchangeCurrency,
-  onSetSeed,
-  onReplaceState,
+  onClearCurrentPoolHistory,
   onResetCurrentCounters,
   onResetSession,
-  notify,
 }: {
   pack: BannerPack;
   pool: BannerConfig;
   state: EngineState;
-  freeMode: boolean;
   itemMap: Map<string, ItemDef>;
-  onOpenSpark: () => void;
-  onOpenStateEditor: () => void;
-  onExchangeCurrency: (ruleId: string, times: number) => { ok: boolean; message: string };
-  onSetSeed: (seed: string) => void;
-  onReplaceState: (next: EngineState) => void;
+  onClearCurrentPoolHistory: (alsoResetCounters: boolean) => void;
   onResetCurrentCounters: () => void;
   onResetSession: () => void;
-  notify: (message: string) => void;
 }) {
-  const [sideTab, setSideTab] = useState<'history' | 'owned' | 'tools'>('history');
+  const [sideTab, setSideTab] = useState<'history' | 'owned'>('history');
   const [historyView, setHistoryView] = useState<'list' | 'timeline'>('list');
   const [poolOnlyHistory, setPoolOnlyHistory] = useState(true);
   const [historyRarity, setHistoryRarity] = useState<string>('all');
@@ -51,17 +30,50 @@ export function SimulatorSidebar({
   const [codexRarity, setCodexRarity] = useState<string>('all');
   const [codexOwnFilter, setCodexOwnFilter] = useState<'all' | 'owned' | 'unowned'>('all');
 
-  const [seedInput, setSeedInput] = useState(() => `seed-${Math.random().toString(36).slice(2, 8)}`);
-  const [confirmReset, setConfirmReset] = useState<'counters' | 'session' | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [clearMenuOpen, setClearMenuOpen] = useState(false);
+  const [confirmFullReset, setConfirmFullReset] = useState(false);
+  const clearMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setClearMenuOpen(false);
+    setConfirmFullReset(false);
+  }, [pack.id, pool.id]);
+
+  useEffect(() => {
+    if (!clearMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (clearMenuRef.current && !clearMenuRef.current.contains(e.target as Node)) {
+        setClearMenuOpen(false);
+        setConfirmFullReset(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setClearMenuOpen(false);
+        setConfirmFullReset(false);
+      }
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [clearMenuOpen]);
 
   const topRarityNum = useMemo(
     () => Math.max(...Object.keys(pool.baseRates).map(Number)),
     [pool.baseRates],
   );
+  const topLabel = pool.rarityLabels[String(topRarityNum)] || `${topRarityNum}★`;
   const topHardLimit = useMemo(
     () => pool.pityRules.find((r) => r.rarity === topRarityNum)?.hardLimit ?? 90,
     [pool.pityRules, topRarityNum],
+  );
+
+  const currentPoolHistoryCount = useMemo(
+    () => state.history.filter((p) => p.poolId === pool.id).length,
+    [state.history, pool.id],
   );
 
   const history = useMemo(() => {
@@ -71,11 +83,10 @@ export function SimulatorSidebar({
           (!poolOnlyHistory || pull.poolId === pool.id) &&
           (historyRarity === 'all' || String(pull.rarity) === historyRarity),
       )
-      .slice(-100)
+      .slice(-150)
       .reverse();
   }, [state.history, pool.id, poolOnlyHistory, historyRarity]);
 
-  // 出金时间线：按出现顺序计算每次最高档出货间隔与 UP 胜率。
   const timelineData = useMemo(() => {
     const scopeHistory = state.history.filter(
       (p) => !p.isFreeBonus && (!poolOnlyHistory || p.poolId === pool.id),
@@ -106,29 +117,44 @@ export function SimulatorSidebar({
       }
     }
     const avg = drops.length ? drops.reduce((s, d) => s + d.interval, 0) / drops.length : 0;
-    const upCount = drops.filter((d) => d.isUp).length;
     const nonGuar = drops.filter((d) => !d.usedGuarantee);
     const nonGuarWinRate = nonGuar.length ? nonGuar.filter((d) => d.isUp).length / nonGuar.length : 0;
     return {
-      drops: drops.reverse().slice(0, 60),
+      drops: drops.reverse().slice(0, 80),
       total: drops.length,
       avg,
-      upCount,
+      nonGuarCount: nonGuar.length,
       nonGuarWinRate,
     };
   }, [state.history, poolOnlyHistory, pool.id, topRarityNum, pack.pools]);
 
-  const poolStats = useMemo(() => {
-    const topKey = String(topRarityNum);
-    const dKey = `${carryGroupOf(pool)}::rarity:${topKey}`;
-    const dist = state.distanceStats[dKey];
+  const currentPoolSummary = useMemo(() => {
+    const poolHistory = state.history.filter((p) => !p.isFreeBonus && p.poolId === pool.id);
+    let since = 0;
+    let totalGold = 0;
+    let sumInterval = 0;
+    let nonGuar = 0;
+    let nonGuarUp = 0;
+    for (const p of poolHistory) {
+      since += 1;
+      if (p.rarity === topRarityNum) {
+        totalGold += 1;
+        sumInterval += since;
+        since = 0;
+        if (!p.usedGuarantee) {
+          nonGuar += 1;
+          if (p.isUp) nonGuarUp += 1;
+        }
+      }
+    }
     return {
-      topLabel: pool.rarityLabels[topKey] || `${topKey} 档`,
-      avgDistance: dist && dist.count ? dist.total / dist.count : undefined,
-      topRateInSession: (state.rarityCounts[topKey] || 0) / Math.max(1, state.totalPulls),
+      pulls: state.poolPulls[pool.id] || 0,
+      totalGold,
+      avg: totalGold > 0 ? sumInterval / totalGold : 0,
+      nonGuarWinRate: nonGuar > 0 ? nonGuarUp / nonGuar : null,
       uniqueOwned: pool.itemIds.filter((id) => (state.owned[id] || 0) > 0).length,
     };
-  }, [pool, state, topRarityNum]);
+  }, [state.history, state.poolPulls, state.owned, pool.id, pool.itemIds, topRarityNum]);
 
   const filteredCodex = useMemo(() => {
     const q = codexQuery.trim().toLowerCase();
@@ -149,17 +175,16 @@ export function SimulatorSidebar({
   }, [pool.itemIds, itemMap, codexQuery, codexRarity, codexOwnFilter, state.owned]);
 
   const exportCsv = () => {
-    const header = ['全局序号', '卡池', '物品ID', '物品名称', '稀有度', '是否UP', '是否新获得', '获得前持有', '当抽该档概率', '标签'];
-    const lines = state.history.map((pull) =>
+    const targetRows = poolOnlyHistory ? state.history.filter((p) => p.poolId === pool.id) : state.history;
+    const header = ['序号', '卡池', '名称', '星级', '是否UP', '是否新获得', '当抽概率', '标签'];
+    const lines = targetRows.map((pull) =>
       [
         pull.seq,
         pack.pools.find((p) => p.id === pull.poolId)?.name || pull.poolId,
-        pull.itemId,
         pull.name,
         pull.rarity,
         pull.isUp ? '是' : '否',
         pull.isNew ? '是' : '否',
-        pull.copyNumber - 1,
         percent(pull.tierRate, 4),
         pull.tags.join(' / '),
       ]
@@ -167,7 +192,7 @@ export function SimulatorSidebar({
         .join(','),
     );
     downloadText(
-      `${pack.shortTitle}-抽卡记录.csv`,
+      `${pack.shortTitle}-${poolOnlyHistory ? pool.name : '全部'}-抽卡记录.csv`,
       `\uFEFF${[header.join(','), ...lines].join('\n')}`,
       'text/csv;charset=utf-8',
     );
@@ -175,70 +200,191 @@ export function SimulatorSidebar({
 
   return (
     <aside className="sim-sidebar">
-      <section className="wallet-card panel-card">
-        <div className="section-heading-inline">
-          <h3>
-            <Coins size={16} /> 测试钱包
-          </h3>
-          <span className="muted small-text">{freeMode ? '无限模式不扣款' : '按规则扣款'}</span>
-        </div>
-        <div className="wallet-grid">
-          {pack.currencies.map((currency) => (
-            <div className="wallet-item" key={currency.id} title={currency.description || currency.name}>
-              <span className="wallet-symbol" style={{ color: currency.color }}>
-                {currency.symbol}
-              </span>
-              <div>
-                <strong>{integer(state.wallet[currency.id] || 0)}</strong>
-                <small>{currency.name}</small>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="sidebar-panel panel-card">
-        <div className="sidebar-tabs" role="tablist">
-          <button className={sideTab === 'history' ? 'active' : ''} onClick={() => setSideTab('history')}>
-            <History size={14} /> 记录
+        <div className="luck-summary-strip" aria-label="当前卡池战绩">
+          <div>
+            <strong>{integer(currentPoolSummary.pulls)}</strong>
+            <span>本池抽数</span>
+          </div>
+          <div>
+            <strong style={{ color: rarityColor(topRarityNum) }}>{currentPoolSummary.totalGold}</strong>
+            <span>出金 ({topLabel})</span>
+          </div>
+          <div>
+            <strong>{currentPoolSummary.avg ? currentPoolSummary.avg.toFixed(1) : '—'}</strong>
+            <span>平均出金</span>
+          </div>
+          <div>
+            <strong>
+              {currentPoolSummary.nonGuarWinRate !== null ? percent(currentPoolSummary.nonGuarWinRate, 0) : '—'}
+            </strong>
+            <span>不歪率</span>
+          </div>
+        </div>
+
+        <div className="sidebar-tabs sidebar-tabs-2" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sideTab === 'history'}
+            className={sideTab === 'history' ? 'active' : ''}
+            onClick={() => setSideTab('history')}
+          >
+            <History size={14} /> 抽卡记录
           </button>
-          <button className={sideTab === 'owned' ? 'active' : ''} onClick={() => setSideTab('owned')}>
-            <Sparkles size={14} /> 图鉴
-          </button>
-          <button className={sideTab === 'tools' ? 'active' : ''} onClick={() => setSideTab('tools')}>
-            <ArrowLeftRight size={14} /> 工具
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sideTab === 'owned'}
+            className={sideTab === 'owned' ? 'active' : ''}
+            onClick={() => setSideTab('owned')}
+          >
+            <Sparkles size={14} /> 卡池图鉴 ({currentPoolSummary.uniqueOwned}/{pool.itemIds.length})
           </button>
         </div>
 
         {sideTab === 'history' && (
           <div className="sidebar-body">
-            <div className="history-controls">
+            <div className="history-toolbar">
               <div className="segmented compact">
-                <button className={historyView === 'list' ? 'active' : ''} onClick={() => setHistoryView('list')}>
-                  流水
-                </button>
                 <button
+                  type="button"
                   className={historyView === 'timeline' ? 'active' : ''}
                   onClick={() => setHistoryView('timeline')}
                 >
                   出金线 ({timelineData.total})
                 </button>
+                <button
+                  type="button"
+                  className={historyView === 'list' ? 'active' : ''}
+                  onClick={() => setHistoryView('list')}
+                >
+                  流水
+                </button>
               </div>
-              <label className="checkbox-inline compact-label">
-                <input
-                  type="checkbox"
-                  checked={poolOnlyHistory}
-                  onChange={(e) => setPoolOnlyHistory(e.target.checked)}
-                />
-                当前池
-              </label>
+
+              <div className="popover-anchor" ref={clearMenuRef}>
+                <button
+                  type="button"
+                  className="button danger-ghost tiny clear-trigger-btn"
+                  aria-expanded={clearMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => {
+                    setClearMenuOpen((v) => !v);
+                    setConfirmFullReset(false);
+                  }}
+                >
+                  <Trash2 size={12} /> 清空 <ChevronDown size={11} />
+                </button>
+
+                {clearMenuOpen && (
+                  <div className="clear-menu-popover" role="menu" aria-label="清空与重置选项">
+                    <button
+                      type="button"
+                      className="clear-menu-item primary-clear"
+                      disabled={currentPoolHistoryCount === 0 && (state.poolPulls[pool.id] || 0) === 0}
+                      onClick={() => {
+                        onClearCurrentPoolHistory(true);
+                        setClearMenuOpen(false);
+                      }}
+                    >
+                      <strong>清空当前池记录 + 重置保底</strong>
+                      <small>移除「{pool.name}」的 {currentPoolHistoryCount} 条记录并归零垫刀（可撤销）</small>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="clear-menu-item"
+                      disabled={currentPoolHistoryCount === 0}
+                      onClick={() => {
+                        onClearCurrentPoolHistory(false);
+                        setClearMenuOpen(false);
+                      }}
+                    >
+                      <strong>仅清空当前池记录（保留垫刀）</strong>
+                      <small>保留当前垫刀、大保底与定轨状态</small>
+                    </button>
+
+                    <button
+                      type="button"
+                      className="clear-menu-item"
+                      onClick={() => {
+                        onResetCurrentCounters();
+                        setClearMenuOpen(false);
+                      }}
+                    >
+                      <strong>仅归零当前池保底（保留记录）</strong>
+                      <small>保留历史流水，垫刀和大保底重置为 0</small>
+                    </button>
+
+                    <div className="clear-menu-divider" />
+
+                    {confirmFullReset ? (
+                      <div className="clear-menu-confirm">
+                        <p>清空「{pack.gameShortName || pack.shortTitle}」所有卡池记录、图鉴与库存？（不可撤销）</p>
+                        <div className="button-pair">
+                          <button
+                            type="button"
+                            className="button danger tiny"
+                            onClick={() => {
+                              onResetSession();
+                              setClearMenuOpen(false);
+                              setConfirmFullReset(false);
+                            }}
+                          >
+                            确认清空全部
+                          </button>
+                          <button
+                            type="button"
+                            className="button ghost tiny"
+                            onClick={() => setConfirmFullReset(false)}
+                          >
+                            取消
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="clear-menu-item danger"
+                        onClick={() => setConfirmFullReset(true)}
+                      >
+                        <strong>
+                          <RotateCcw size={12} style={{ verticalAlign: '-1px', marginRight: 4 }} />
+                          重置整个游戏存档
+                        </strong>
+                        <small>清空本游戏全部卡池进度与钱包</small>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="history-subfilter">
+              <div className="segmented compact">
+                <button
+                  type="button"
+                  className={poolOnlyHistory ? 'active' : ''}
+                  onClick={() => setPoolOnlyHistory(true)}
+                >
+                  当前池
+                </button>
+                <button
+                  type="button"
+                  className={!poolOnlyHistory ? 'active' : ''}
+                  onClick={() => setPoolOnlyHistory(false)}
+                >
+                  全部池
+                </button>
+              </div>
               {historyView === 'list' && (
                 <select
-                  aria-label="按稀有度筛选记录"
+                  aria-label="按星级筛选记录"
                   value={historyRarity}
                   onChange={(e) => setHistoryRarity(e.target.value)}
                 >
-                  <option value="all">全部档位</option>
+                  <option value="all">全部星级</option>
                   {Object.keys(pool.rarityLabels)
                     .sort((a, b) => Number(b) - Number(a))
                     .map((r) => (
@@ -264,71 +410,63 @@ export function SimulatorSidebar({
                     <div className="history-main">
                       <strong>{pull.name}</strong>
                       <small>
-                        #{pull.seq} · {pack.pools.find((p) => p.id === pull.poolId)?.name || pull.poolId}
+                        #{pull.seq}
+                        {!poolOnlyHistory ? ` · ${pack.pools.find((p) => p.id === pull.poolId)?.name || pull.poolId}` : ''}
                       </small>
                     </div>
                     <div className="history-badges">
                       {pull.isUp && <em className="tag-up">UP</em>}
-                      {pull.isHardPity && <em>硬保</em>}
+                      {pull.isHardPity && <em>保底</em>}
                       {pull.usedGuarantee && <em>大保</em>}
                       {pull.isNew && <em className="tag-new">新</em>}
                     </div>
                   </div>
                 ))}
-                {!history.length && <div className="empty-state">还没有符合条件的抽卡记录</div>}
+                {!history.length && <div className="empty-state">还没有抽卡记录，快去抽几发试试手气吧</div>}
               </div>
             ) : (
-              <>
-                <div className="timeline-summary">
-                  <div>
-                    <strong>{timelineData.total}</strong>
-                    <span>{poolStats.topLabel} 总数</span>
-                  </div>
-                  <div>
-                    <strong>{timelineData.avg ? timelineData.avg.toFixed(1) : '—'}</strong>
-                    <span>平均间隔</span>
-                  </div>
-                  <div>
-                    <strong>{timelineData.total ? percent(timelineData.nonGuarWinRate, 0) : '—'}</strong>
-                    <span>小保底不歪率</span>
-                  </div>
-                </div>
-                <div className="timeline-list">
-                  {timelineData.drops.map((d) => {
-                    const ratio = Math.min(100, (d.interval / Math.max(10, topHardLimit)) * 100);
-                    const barColor =
-                      ratio <= 45 ? '#67e3ad' : ratio <= 78 ? '#f6c453' : '#ff7789';
-                    return (
-                      <div className="timeline-row" key={d.seq}>
-                        <div className="timeline-row-head">
-                          <strong>{d.name}</strong>
-                          <div className="history-badges">
-                            {d.isUp ? <em className="tag-up">UP</em> : <em className="tag-off">歪</em>}
-                            {d.usedGuarantee && <em>大保</em>}
-                            <em style={{ color: barColor }}>{d.interval} 抽</em>
-                          </div>
-                        </div>
-                        <div className="timeline-bar-track">
-                          <div className="timeline-bar-fill" style={{ width: `${ratio}%`, background: barColor }} />
-                        </div>
-                        <div className="timeline-row-meta">
-                          <span>#{d.seq}</span>
-                          <span>{d.poolName}</span>
+              <div className="timeline-list">
+                {timelineData.drops.map((d) => {
+                  const ratio = Math.min(100, (d.interval / Math.max(10, topHardLimit)) * 100);
+                  const barColor = ratio <= 45 ? '#67e3ad' : ratio <= 78 ? '#f6c453' : '#ff7789';
+                  return (
+                    <div className="timeline-row" key={d.seq}>
+                      <div className="timeline-row-head">
+                        <strong>{d.name}</strong>
+                        <div className="history-badges">
+                          {d.isUp ? <em className="tag-up">UP</em> : <em className="tag-off">歪</em>}
+                          {d.usedGuarantee && <em>大保</em>}
+                          <em style={{ color: barColor }}>{d.interval} 抽</em>
                         </div>
                       </div>
-                    );
-                  })}
-                  {!timelineData.drops.length && (
-                    <div className="empty-state">还没有 {poolStats.topLabel} 出货记录</div>
-                  )}
-                </div>
-              </>
+                      <div className="timeline-bar-track">
+                        <div className="timeline-bar-fill" style={{ width: `${ratio}%`, background: barColor }} />
+                      </div>
+                      {!poolOnlyHistory && (
+                        <div className="timeline-row-meta">
+                          <span>{d.poolName}</span>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                {!timelineData.drops.length && (
+                  <div className="empty-state">还没有 {topLabel} 出货记录，试试点击「抽到出金」</div>
+                )}
+              </div>
             )}
 
             <div className="sidebar-footer-actions">
-              <span className="muted small-text">会话最多保留 3,000 条</span>
-              <button className="button ghost small" disabled={!state.history.length} onClick={exportCsv}>
-                <Download size={13} /> CSV
+              <span className="muted small-text">
+                {poolOnlyHistory ? `本池 ${currentPoolHistoryCount} 条` : `共 ${state.history.length} 条`}
+              </span>
+              <button
+                type="button"
+                className="button ghost tiny"
+                disabled={!state.history.length}
+                onClick={exportCsv}
+              >
+                <Download size={12} /> 导出 CSV
               </button>
             </div>
           </div>
@@ -336,24 +474,22 @@ export function SimulatorSidebar({
 
         {sideTab === 'owned' && (
           <div className="sidebar-body">
-            <div className="owned-summary">
-              <div>
-                <strong>{integer(state.totalPulls)}</strong>
-                <span>本卡包总抽数</span>
-              </div>
-              <div>
+            <div className="codex-progress-box">
+              <div className="codex-progress-head">
+                <span>本池收集进度</span>
                 <strong>
-                  {poolStats.uniqueOwned}/{pool.itemIds.length}
+                  {currentPoolSummary.uniqueOwned} / {pool.itemIds.length}（
+                  {percent(currentPoolSummary.uniqueOwned / Math.max(1, pool.itemIds.length), 0)}）
                 </strong>
-                <span>本池图鉴点亮</span>
               </div>
-              <div>
-                <strong>{percent(poolStats.topRateInSession, 1)}</strong>
-                <span>{poolStats.topLabel} 实测占比</span>
-              </div>
-              <div>
-                <strong>{poolStats.avgDistance ? poolStats.avgDistance.toFixed(1) : '—'}</strong>
-                <span>同组平均出金间隔</span>
+              <div className="progress-track">
+                <div
+                  className="progress-fill"
+                  style={{
+                    width: `${(currentPoolSummary.uniqueOwned / Math.max(1, pool.itemIds.length)) * 100}%`,
+                    background: '#63d8ff',
+                  }}
+                />
               </div>
             </div>
 
@@ -376,16 +512,22 @@ export function SimulatorSidebar({
                     ))}
                 </select>
                 <div className="segmented compact">
-                  <button className={codexOwnFilter === 'all' ? 'active' : ''} onClick={() => setCodexOwnFilter('all')}>
+                  <button
+                    type="button"
+                    className={codexOwnFilter === 'all' ? 'active' : ''}
+                    onClick={() => setCodexOwnFilter('all')}
+                  >
                     全部
                   </button>
                   <button
+                    type="button"
                     className={codexOwnFilter === 'owned' ? 'active' : ''}
                     onClick={() => setCodexOwnFilter('owned')}
                   >
                     已有
                   </button>
                   <button
+                    type="button"
                     className={codexOwnFilter === 'unowned' ? 'active' : ''}
                     onClick={() => setCodexOwnFilter('unowned')}
                   >
@@ -428,143 +570,6 @@ export function SimulatorSidebar({
                 );
               })}
               {!filteredCodex.length && <div className="empty-state">没有匹配的图鉴条目</div>}
-            </div>
-          </div>
-        )}
-
-        {sideTab === 'tools' && (
-          <div className="sidebar-body tools-stack">
-            <div className="tool-section">
-              <h4>资源兑换</h4>
-              {pack.exchangeRules.length ? (
-                pack.exchangeRules.map((rule) => (
-                  <div className="exchange-row" key={rule.id}>
-                    <span>{rule.label}</span>
-                    <div>
-                      <button
-                        className="button ghost tiny"
-                        onClick={() => {
-                          const r = onExchangeCurrency(rule.id, 1);
-                          notify(r.message);
-                        }}
-                      >
-                        ×1
-                      </button>
-                      <button
-                        className="button ghost tiny"
-                        onClick={() => {
-                          const r = onExchangeCurrency(rule.id, 10);
-                          notify(r.message);
-                        }}
-                      >
-                        ×10
-                      </button>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p className="muted small-text">该卡包直接消耗基础货币，无需换票。</p>
-              )}
-              {pool.spark && (
-                <button className="button secondary small full-width" onClick={onOpenSpark}>
-                  打开井票交换所
-                </button>
-              )}
-              <button className="button ghost small full-width" onClick={onOpenStateEditor}>
-                编辑垫刀 / 大保底 / 插件进度 / 货币
-              </button>
-            </div>
-
-            <div className="tool-section">
-              <h4>可复现随机种子</h4>
-              <div className="seed-row">
-                <input
-                  value={seedInput}
-                  onChange={(e) => setSeedInput(e.target.value)}
-                  placeholder="输入任意种子文本"
-                />
-                <button
-                  className="button ghost small"
-                  onClick={() => {
-                    onSetSeed(seedInput);
-                    notify(`已应用随机种子：${seedInput}`);
-                  }}
-                >
-                  应用
-                </button>
-              </div>
-            </div>
-
-            <div className="tool-section">
-              <h4>存档管理</h4>
-              <div className="button-pair">
-                <button
-                  className="button ghost small"
-                  onClick={() => downloadJson(`${pack.id}-session.json`, { packId: pack.id, state })}
-                >
-                  <Download size={13} /> 导出存档
-                </button>
-                <button className="button ghost small" onClick={() => fileRef.current?.click()}>
-                  <Upload size={13} /> 导入存档
-                </button>
-              </div>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="application/json,.json"
-                hidden
-                onChange={async (e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  try {
-                    const parsed = JSON.parse(await file.text());
-                    onReplaceState(normalizeEngineState(parsed.state ?? parsed, pack));
-                    notify('存档已导入当前卡包');
-                  } catch {
-                    notify('存档文件不是有效的 JSON');
-                  }
-                  e.target.value = '';
-                }}
-              />
-            </div>
-
-            <div className="tool-section">
-              <h4>重置</h4>
-              {confirmReset ? (
-                <div className="reset-confirm">
-                  <p>
-                    确认
-                    {confirmReset === 'session'
-                      ? '清空本卡包全部抽数、图鉴和钱包进度（不可撤销）'
-                      : '仅清空当前池相关的垫刀、UP 保底、命定值与专属插件计数'}
-                    ？
-                  </p>
-                  <div className="button-pair">
-                    <button
-                      className="button danger small"
-                      onClick={() => {
-                        if (confirmReset === 'session') onResetSession();
-                        else onResetCurrentCounters();
-                        setConfirmReset(null);
-                      }}
-                    >
-                      确认执行
-                    </button>
-                    <button className="button ghost small" onClick={() => setConfirmReset(null)}>
-                      取消
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="stack-buttons">
-                  <button className="button ghost small" onClick={() => setConfirmReset('counters')}>
-                    重置当前池计数状态
-                  </button>
-                  <button className="button danger-ghost small" onClick={() => setConfirmReset('session')}>
-                    <RotateCcw size={13} /> 重置整个卡包存档
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         )}

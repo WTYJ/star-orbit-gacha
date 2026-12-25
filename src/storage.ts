@@ -172,6 +172,8 @@ export interface UserPrefs {
   autoConvert: boolean;
   autoOpenResults: boolean;
   skipAnimations: boolean;
+  blindMode: boolean;
+  showCardRates: boolean;
   simplifiedRadianceFit: boolean;
   lastPackId: string;
   lastPoolByPack: Record<string, string>;
@@ -182,6 +184,8 @@ export const DEFAULT_PREFS: UserPrefs = {
   autoConvert: true,
   autoOpenResults: true,
   skipAnimations: false,
+  blindMode: false,
+  showCardRates: false,
   simplifiedRadianceFit: true,
   lastPackId: 'game-genshin',
   lastPoolByPack: {},

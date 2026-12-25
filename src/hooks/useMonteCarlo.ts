@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { MonteCarloOptions, MonteCarloResult } from '../engine/analytics';
+import type { ComboMonteCarloOptions, MonteCarloOptions, MonteCarloResult } from '../engine/analytics';
 import type { BannerPack } from '../engine/types';
 import type { MonteCarloWorkerMessage, MonteCarloWorkerRequest } from '../workers/monteCarlo.worker';
 
@@ -19,10 +19,10 @@ export function useMonteCarlo() {
 
   useEffect(() => () => workerRef.current?.terminate(), []);
 
-  const run = useCallback((pack: BannerPack, poolId: string, options: MonteCarloOptions) => {
+  const dispatch = useCallback((payload: MonteCarloWorkerRequest, keepPreviousResult = false) => {
     workerRef.current?.terminate();
     setError(null);
-    setResult(null);
+    if (!keepPreviousResult) setResult(null);
     setProgress(0);
     setCompleted(0);
     setRunning(true);
@@ -55,9 +55,22 @@ export function useMonteCarlo() {
       worker.terminate();
       if (workerRef.current === worker) workerRef.current = null;
     };
-    const payload: MonteCarloWorkerRequest = { pack, poolId, options };
     worker.postMessage(payload);
   }, []);
 
-  return { running, progress, completed, result, error, run, cancel };
+  const run = useCallback(
+    (pack: BannerPack, poolId: string, options: MonteCarloOptions, keepPreviousResult = false) => {
+      dispatch({ kind: 'single', pack, poolId, options }, keepPreviousResult);
+    },
+    [dispatch],
+  );
+
+  const runCombo = useCallback(
+    (pack: BannerPack, options: ComboMonteCarloOptions, keepPreviousResult = false) => {
+      dispatch({ kind: 'combo', pack, options }, keepPreviousResult);
+    },
+    [dispatch],
+  );
+
+  return { running, progress, completed, result, error, run, runCombo, cancel };
 }

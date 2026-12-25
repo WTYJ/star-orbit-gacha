@@ -10,14 +10,19 @@ import {
 } from 'react';
 import {
   claimMilestone,
+  clearPoolHistory,
   cloneState,
   createInitialState,
   exchangeCurrency,
   exchangeSpark,
+  fateKey,
   freeBonusCurrencyId,
   freeBonusMinRarity,
+  guaranteeKey,
+  pityKey,
   pullFreeBonus,
   pullMany,
+  pullUntil,
   resetPoolCounters,
   setPoolSelection,
   settleSparkExpiry,
@@ -91,15 +96,23 @@ export interface GachaStoreValue {
   state: EngineState | null;
   prefs: UserPrefs;
   canUndo: boolean;
+  undoCount: number;
   toast: string | null;
   notify: (message: string) => void;
   switchPack: (packId: string, preferredPoolId?: string) => void;
   selectPool: (poolId: string) => void;
   updatePrefs: (patch: Partial<UserPrefs>) => void;
   pull: (count: number, mode: 'single' | 'ten' | 'smart') => PullBatchOutcome | null;
+  pullUntilTarget: (goal: 'topRarity' | 'up') => (PullBatchOutcome & { targetHit: boolean }) | null;
   pullFree: (count: number) => PullBatchOutcome | null;
   undo: () => void;
   editStateSave: (next: EngineState) => void;
+  quickSetPity: (rarity: number, value: number) => void;
+  toggleGuarantee: (rarity: number) => void;
+  quickSetFatePoints: (rarity: number, points: number) => void;
+  topUpWallet: (currencyId: string, delta: number) => void;
+  setWalletAmount: (currencyId: string, amount: number) => void;
+  clearCurrentPoolHistory: (alsoResetCounters: boolean) => void;
   resetSession: () => void;
   resetCurrentCounters: () => void;
   exchange: (ruleId: string, times: number) => { ok: boolean; message: string };
@@ -107,10 +120,14 @@ export interface GachaStoreValue {
   claimPoolMilestone: (milestoneId: string) => { ok: boolean; message: string };
   settleSpark: () => { ok: boolean; message: string };
   setSelection: (rarity: number, itemId: string) => void;
+  setPoolSelectionFor: (poolId: string, rarity: number, itemId: string) => void;
   setRawSelection: (key: string, value: string) => void;
   setSeed: (seed: string) => void;
   replaceState: (next: EngineState) => void;
-  saveCustomPack: (draft: BannerPack) => { ok: boolean; message: string; packId?: string };
+  saveCustomPack: (
+    draft: BannerPack,
+    targetTab?: AppTab,
+  ) => { ok: boolean; message: string; packId?: string };
   deleteCustomPack: (packId: string) => void;
 }
 
@@ -169,7 +186,7 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     toastTimerRef.current = window.setTimeout(() => {
       setToast(null);
       toastTimerRef.current = null;
-    }, 3200);
+    }, 3000);
   }, []);
 
   useEffect(() => {
@@ -178,7 +195,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // 按需懒加载当前卡包 JSON，并用请求版本号防止快速切换时乱序覆盖。
   useEffect(() => {
     let cancelled = false;
     setIsPackLoading(true);
@@ -200,7 +216,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     };
   }, [activePackId, customPacks]);
 
-  // 对声明支持「捕获明光 55% 拟合开关」的卡包统一应用开关（原神正式包 + 米系参考包均生效）。
   const activePack = useMemo<BannerPack | null>(() => {
     if (!rawPack) return null;
     if (!rawPack.supportsRadianceFitToggle || rawPack.kind === 'custom') return rawPack;
@@ -234,7 +249,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     return sessionMap[activePack.id] || createInitialState(activePack);
   }, [activePack, sessionMap]);
 
-  // 维护最新会话引用并支持防抖保存 + 关页/切后台立即刷盘，防止丢档。
   useEffect(() => {
     if (!activePack || !sessionMap[activePack.id]) return;
     latestSessionRef.current = { packId: activePack.id, state: sessionMap[activePack.id] };
@@ -259,7 +273,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // 持久化用户偏好与上次选中的卡池。
   useEffect(() => {
     savePrefs({
       ...prefs,
@@ -268,7 +281,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     });
   }, [prefs, activePackId, poolMap]);
 
-  // 同步 URL Hash（支持刷新保留位置与分享链接）。
   useEffect(() => {
     if (!activePackId) return;
     const nextHash = formatLocationHash(tab, activePackId, selectedPoolId || undefined);
@@ -368,6 +380,27 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     [activePack, currentPool, sessionMap, getRng, prefs.freeMode, prefs.autoConvert, pushUndoEntry],
   );
 
+  const pullUntilTarget = useCallback(
+    (goal: 'topRarity' | 'up'): (PullBatchOutcome & { targetHit: boolean }) | null => {
+      if (!activePack || !currentPool) return null;
+      const current = sessionMap[activePack.id] || createInitialState(activePack);
+      const next = cloneState(current);
+      const rng = getRng(activePack.id);
+      const rngBefore = rng.getState();
+      const outcome = pullUntil(activePack, currentPool, next, rng, goal, {
+        free: prefs.freeMode,
+        autoConvert: prefs.autoConvert,
+        maxUnits: (currentPool.itemsPerUnit || 1) > 1 ? 40 : 360,
+      });
+      if (outcome.completed > 0) {
+        pushUndoEntry(activePack.id, { state: cloneState(current), rngState: rngBefore });
+        setSessionMap((prev) => ({ ...prev, [activePack.id]: next }));
+      }
+      return outcome;
+    },
+    [activePack, currentPool, sessionMap, getRng, prefs.freeMode, prefs.autoConvert, pushUndoEntry],
+  );
+
   const pullFree = useCallback(
     (count: number): PullBatchOutcome | null => {
       if (!activePack || !currentPool) return null;
@@ -415,18 +448,90 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     [runStateAction],
   );
 
+  const quickSetPity = useCallback(
+    (rarity: number, value: number) => {
+      if (!currentPool) return;
+      const rule = currentPool.pityRules.find((r) => r.rarity === rarity);
+      if (!rule) return;
+      const max = rule.hardLimit ? rule.hardLimit - 1 : 9999;
+      const safe = Math.max(0, Math.min(max, Math.floor(value) || 0));
+      runStateAction((draft) => {
+        draft.pity[pityKey(currentPool, rule)] = safe;
+      });
+    },
+    [currentPool, runStateAction],
+  );
+
+  const toggleGuarantee = useCallback(
+    (rarity: number) => {
+      if (!currentPool) return;
+      const rule = currentPool.featuredRules.find((r) => r.rarity === rarity && r.guaranteeEnabled);
+      if (!rule) return;
+      const key = guaranteeKey(currentPool, rule);
+      runStateAction((draft) => {
+        draft.guarantee[key] = !draft.guarantee[key];
+      });
+    },
+    [currentPool, runStateAction],
+  );
+
+  const quickSetFatePoints = useCallback(
+    (rarity: number, points: number) => {
+      if (!currentPool || currentPool.fate?.rarity !== rarity) return;
+      const safe = Math.max(0, Math.min(currentPool.fate.maxPoints, Math.floor(points) || 0));
+      runStateAction((draft) => {
+        draft.fatePoints[fateKey(currentPool, rarity)] = safe;
+      });
+    },
+    [currentPool, runStateAction],
+  );
+
+  const topUpWallet = useCallback(
+    (currencyId: string, delta: number) => {
+      runStateAction((draft) => {
+        draft.wallet[currencyId] = Math.max(0, (draft.wallet[currencyId] || 0) + delta);
+      });
+    },
+    [runStateAction],
+  );
+
+  const setWalletAmount = useCallback(
+    (currencyId: string, amount: number) => {
+      runStateAction((draft) => {
+        draft.wallet[currencyId] = Math.max(0, Math.floor(amount) || 0);
+      });
+    },
+    [runStateAction],
+  );
+
+  const clearCurrentPoolHistory = useCallback(
+    (alsoResetCounters: boolean) => {
+      if (!currentPool) return;
+      let removedCount = 0;
+      runStateAction((draft) => {
+        removedCount = clearPoolHistory(currentPool, draft, { resetCounters: alsoResetCounters });
+      });
+      notify(
+        alsoResetCounters
+          ? `已清空「${currentPool.name}」的 ${removedCount} 条记录并重置保底`
+          : `已清空「${currentPool.name}」的 ${removedCount} 条记录（保底已保留）`,
+      );
+    },
+    [currentPool, runStateAction, notify],
+  );
+
   const resetSession = useCallback(() => {
     if (!activePack) return;
     runStateAction((draft) => Object.assign(draft, createInitialState(activePack)), false);
     undoStacks.current[activePack.id] = [];
     setUndoDepthMap((prev) => ({ ...prev, [activePack.id]: 0 }));
-    notify('已重置当前卡包存档');
+    notify(`已重置「${activePack.gameShortName || activePack.shortTitle}」全部记录与进度`);
   }, [activePack, runStateAction, notify]);
 
   const resetCurrentCounters = useCallback(() => {
     if (!currentPool) return;
     runStateAction((draft) => resetPoolCounters(currentPool, draft));
-    notify(`已重置「${currentPool.name}」的保底与计数状态`);
+    notify(`已归零「${currentPool.name}」的垫刀与保底状态`);
   }, [currentPool, runStateAction, notify]);
 
   const exchange = useCallback(
@@ -500,6 +605,20 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     [currentPool, runStateAction, notify],
   );
 
+  const setPoolSelectionFor = useCallback(
+    (poolId: string, rarity: number, itemId: string) => {
+      if (!activePack) return;
+      const targetPool = activePack.pools.find((p) => p.id === poolId);
+      if (!targetPool) return;
+      try {
+        runStateAction((draft) => setPoolSelection(targetPool, draft, rarity, itemId));
+      } catch (error) {
+        notify(error instanceof Error ? error.message : String(error));
+      }
+    },
+    [activePack, runStateAction, notify],
+  );
+
   const setRawSelection = useCallback(
     (key: string, value: string) => {
       runStateAction((draft) => {
@@ -522,7 +641,7 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const saveCustomPack = useCallback(
-    (draft: BannerPack): { ok: boolean; message: string; packId?: string } => {
+    (draft: BannerPack, targetTab: AppTab = 'simulator'): { ok: boolean; message: string; packId?: string } => {
       const validation = validateBannerPack({ ...draft, kind: 'custom' });
       if (!validation.success || !validation.data) {
         return { ok: false, message: `配置未通过校验（${validation.issues.length} 处问题），未保存` };
@@ -539,24 +658,28 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
           ? customPacks.map((p) => (p.id === id ? saved : p))
           : [...customPacks.filter((p) => p.id !== id), saved];
       if (!saveCustomPacks(nextCustom)) {
-        return { ok: false, message: '本地存储空间不足或不可用，未能保存自定义卡包（可先导出 JSON）' };
+        return { ok: false, message: '本地存储空间不足，未能保存自定义规则（可先导出 JSON）' };
       }
       setCustomPacks(nextCustom);
-      setSessionMap((prev) => ({
-        ...prev,
-        [id]: prev[id] ? normalizeEngineState(prev[id], saved) : createInitialState(saved),
-      }));
+      // 保留用户当前的垫刀、大保底与库存进度，不因另存自定义规则而清零！
+      setSessionMap((prev) => {
+        const inherited = prev[id] || (activePack ? prev[activePack.id] : undefined);
+        return {
+          ...prev,
+          [id]: inherited ? normalizeEngineState(inherited, saved) : createInitialState(saved),
+        };
+      });
       setActivePackId(id);
-      setPoolMap((prev) => ({ ...prev, [id]: saved.defaultPoolId }));
-      setTabState('simulator');
-      return { ok: true, message: `已保存并切换到自定义卡包「${saved.shortTitle}」`, packId: id };
+      setPoolMap((prev) => ({ ...prev, [id]: selectedPoolId && saved.pools.some((p) => p.id === selectedPoolId) ? selectedPoolId : saved.defaultPoolId }));
+      setTabState(targetTab);
+      return { ok: true, message: `已保存「${saved.shortTitle}」（当前垫刀与库存已保留）`, packId: id };
     },
-    [customPacks],
+    [customPacks, activePack, selectedPoolId],
   );
 
   const deleteCustomPack = useCallback(
     (packId: string) => {
-      if (!window.confirm('确认删除这个自定义卡包？内置模板不会受影响。')) return;
+      if (!window.confirm('确认删除这个自定义卡包？内置游戏不会受影响。')) return;
       const next = customPacks.filter((p) => p.id !== packId);
       saveCustomPacks(next);
       clearAllSessions([packId]);
@@ -566,6 +689,8 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     },
     [customPacks, activePackId, notify],
   );
+
+  const undoCount = undoDepthMap[activePackId] || 0;
 
   const value = useMemo<GachaStoreValue>(
     () => ({
@@ -581,16 +706,24 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       loadError,
       state: activeState,
       prefs,
-      canUndo: (undoDepthMap[activePackId] || 0) > 0,
+      canUndo: undoCount > 0,
+      undoCount,
       toast,
       notify,
       switchPack,
       selectPool,
       updatePrefs,
       pull,
+      pullUntilTarget,
       pullFree,
       undo,
       editStateSave,
+      quickSetPity,
+      toggleGuarantee,
+      quickSetFatePoints,
+      topUpWallet,
+      setWalletAmount,
+      clearCurrentPoolHistory,
       resetSession,
       resetCurrentCounters,
       exchange,
@@ -598,6 +731,7 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       claimPoolMilestone,
       settleSpark,
       setSelection,
+      setPoolSelectionFor,
       setRawSelection,
       setSeed,
       replaceState,
@@ -616,16 +750,23 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       loadError,
       activeState,
       prefs,
-      undoDepthMap,
+      undoCount,
       toast,
       notify,
       switchPack,
       selectPool,
       updatePrefs,
       pull,
+      pullUntilTarget,
       pullFree,
       undo,
       editStateSave,
+      quickSetPity,
+      toggleGuarantee,
+      quickSetFatePoints,
+      topUpWallet,
+      setWalletAmount,
+      clearCurrentPoolHistory,
       resetSession,
       resetCurrentCounters,
       exchange,
@@ -633,6 +774,7 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       claimPoolMilestone,
       settleSpark,
       setSelection,
+      setPoolSelectionFor,
       setRawSelection,
       setSeed,
       replaceState,
