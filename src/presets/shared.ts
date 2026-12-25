@@ -13,17 +13,6 @@ export function item(
   return { id, name, rarity, category, categoryLabel, weight: 1, ...extra };
 }
 
-export function makeSimpleItems(prefix: string, rarities: Record<number, number>, label = '角色'): ItemDef[] {
-  const list: ItemDef[] = [];
-  for (const [rarityText, count] of Object.entries(rarities)) {
-    const rarity = Number(rarityText);
-    for (let i = 1; i <= count; i += 1) {
-      list.push(item(`${prefix}-${rarity}-${i}`, `${label} ${rarity}★-${String(i).padStart(2, '0')}`, rarity));
-    }
-  }
-  return list;
-}
-
 export function starRewardRules(): RewardRule[] {
   return [
     { id: 'r3-dust', label: '低星副产物', rarity: 3, give: { stardust: 15 } },

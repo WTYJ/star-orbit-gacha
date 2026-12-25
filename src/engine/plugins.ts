@@ -5,6 +5,7 @@ import type {
   ItemDef,
   PluginConfig,
   ScopeMode,
+  TierCurvePoint,
   TierCurveResult,
 } from './types';
 import type { RandomSource } from './rng';
@@ -178,8 +179,63 @@ export function isRegisteredPlugin(id: string): boolean {
   return registry.has(id);
 }
 
-export function scopeKeyFor(scope: ScopeMode | undefined, pool: BannerConfig): string {
+function scopeKeyFor(scope: ScopeMode | undefined, pool: BannerConfig): string {
   return scope === 'banner' ? pool.id : pool.carryGroup || pool.id;
+}
+
+/** 统一构造“距离下一次命中该档位”的精确解析分布曲线（被引擎默认曲线与所有保底插件共用）。 */
+export function buildTierCurveFromRates(params: {
+  rarity: number;
+  label: string;
+  unitLabel: string;
+  startCounter: number;
+  maxSteps: number;
+  rateAt: (futurePull: number, totalPityCount: number) => number;
+  hasBoundedPity?: boolean;
+  stopWhenTiny?: boolean;
+  note?: string;
+}): TierCurveResult {
+  const { rarity, label, unitLabel, startCounter, maxSteps, rateAt, hasBoundedPity = true, stopWhenTiny = false, note } = params;
+  const points: TierCurvePoint[] = [];
+  let survival = 1;
+  let cumulative = 0;
+  let expected = 0;
+  const quantiles: TierCurveResult['quantiles'] = {};
+
+  for (let k = 1; k <= maxSteps; k += 1) {
+    const totalPityCount = startCounter + k;
+    const targetRate = Math.min(1, Math.max(0, rateAt(k, totalPityCount)));
+    expected += survival;
+    const marginalProbability = survival * targetRate;
+    cumulative += marginalProbability;
+    survival *= 1 - targetRate;
+    points.push({
+      futurePull: k,
+      totalPityCount,
+      targetRate,
+      marginalProbability,
+      cumulativeProbability: Math.min(1, cumulative),
+      survivalAfter: survival,
+    });
+    if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
+    if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
+    if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
+    if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
+    if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
+    if (stopWhenTiny && survival < 1e-10 && k >= 100) break;
+  }
+
+  return {
+    rarity,
+    label,
+    unitLabel,
+    startCounter,
+    points,
+    expectedFuturePulls: expected,
+    quantiles,
+    guaranteedWithinCap: hasBoundedPity && survival < 1e-10,
+    ...(note ? { note } : {}),
+  };
 }
 
 export function pluginStateKey(pool: BannerConfig, entry: PluginConfig): string {

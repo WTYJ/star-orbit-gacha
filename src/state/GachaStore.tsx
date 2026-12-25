@@ -123,7 +123,6 @@ export interface GachaStoreValue {
   setPoolSelectionFor: (poolId: string, rarity: number, itemId: string) => void;
   setRawSelection: (key: string, value: string) => void;
   setSeed: (seed: string) => void;
-  replaceState: (next: EngineState) => void;
   saveCustomPack: (
     draft: BannerPack,
     targetTab?: AppTab,
@@ -444,7 +443,7 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
   }, [activePack, getRng, notify]);
 
   const editStateSave = useCallback(
-    (next: EngineState) => runStateAction((draft) => Object.assign(draft, structuredClone(next))),
+    (next: EngineState) => runStateAction((draft) => Object.assign(draft, cloneState(next))),
     [runStateAction],
   );
 
@@ -534,75 +533,48 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     notify(`已归零「${currentPool.name}」的垫刀与保底状态`);
   }, [currentPool, runStateAction, notify]);
 
-  const exchange = useCallback(
-    (ruleId: string, times: number) => {
+  const runTransactionalAction = useCallback(
+    (
+      action: (pack: BannerPack, pool: BannerConfig | null, draft: EngineState) => { ok: boolean; message: string },
+      requirePool = true,
+    ): { ok: boolean; message: string } => {
       if (!activePack) return { ok: false, message: '卡包加载中' };
-      const rule = activePack.exchangeRules.find((r) => r.id === ruleId);
-      if (!rule) return { ok: false, message: '兑换规则不存在' };
+      if (requirePool && !currentPool) return { ok: false, message: '卡池未就绪' };
       const current = sessionMap[activePack.id] || createInitialState(activePack);
       const next = cloneState(current);
-      const result = exchangeCurrency(next, rule, times);
+      const result = action(activePack, currentPool, next);
       if (result.ok) {
         pushUndoEntry(activePack.id, { state: current, rngState: getRng(activePack.id).getState() });
         setSessionMap((prev) => ({ ...prev, [activePack.id]: next }));
       }
       return result;
     },
-    [activePack, sessionMap, pushUndoEntry, getRng],
+    [activePack, currentPool, sessionMap, pushUndoEntry, getRng],
+  );
+
+  const exchange = useCallback(
+    (ruleId: string, times: number) =>
+      runTransactionalAction((pack, _pool, next) => {
+        const rule = pack.exchangeRules.find((r) => r.id === ruleId);
+        return rule ? exchangeCurrency(next, rule, times) : { ok: false, message: '兑换规则不存在' };
+      }, false),
+    [runTransactionalAction],
   );
 
   const sparkExchange = useCallback(
-    (itemId: string) => {
-      if (!activePack || !currentPool) return { ok: false, message: '卡池未就绪' };
-      const current = sessionMap[activePack.id] || createInitialState(activePack);
-      const next = cloneState(current);
-      const result = exchangeSpark(activePack, currentPool, next, itemId);
-      if (result.ok) {
-        pushUndoEntry(activePack.id, { state: current, rngState: getRng(activePack.id).getState() });
-        setSessionMap((prev) => ({ ...prev, [activePack.id]: next }));
-      }
-      return result;
-    },
-    [activePack, currentPool, sessionMap, pushUndoEntry, getRng],
+    (itemId: string) => runTransactionalAction((pack, pool, next) => exchangeSpark(pack, pool!, next, itemId)),
+    [runTransactionalAction],
   );
 
   const claimPoolMilestone = useCallback(
-    (milestoneId: string) => {
-      if (!activePack || !currentPool) return { ok: false, message: '卡池未就绪' };
-      const current = sessionMap[activePack.id] || createInitialState(activePack);
-      const next = cloneState(current);
-      const result = claimMilestone(activePack, currentPool, milestoneId, next);
-      if (result.ok) {
-        pushUndoEntry(activePack.id, { state: current, rngState: getRng(activePack.id).getState() });
-        setSessionMap((prev) => ({ ...prev, [activePack.id]: next }));
-      }
-      return result;
-    },
-    [activePack, currentPool, sessionMap, pushUndoEntry, getRng],
+    (milestoneId: string) =>
+      runTransactionalAction((pack, pool, next) => claimMilestone(pack, pool!, milestoneId, next)),
+    [runTransactionalAction],
   );
 
-  const settleSpark = useCallback(() => {
-    if (!activePack || !currentPool) return { ok: false, message: '卡池未就绪' };
-    const current = sessionMap[activePack.id] || createInitialState(activePack);
-    const next = cloneState(current);
-    const result = settleSparkExpiry(activePack, currentPool, next);
-    if (result.ok) {
-      pushUndoEntry(activePack.id, { state: current, rngState: getRng(activePack.id).getState() });
-      setSessionMap((prev) => ({ ...prev, [activePack.id]: next }));
-    }
-    return result;
-  }, [activePack, currentPool, sessionMap, pushUndoEntry, getRng]);
-
-  const setSelection = useCallback(
-    (rarity: number, itemId: string) => {
-      if (!currentPool) return;
-      try {
-        runStateAction((draft) => setPoolSelection(currentPool, draft, rarity, itemId));
-      } catch (error) {
-        notify(error instanceof Error ? error.message : String(error));
-      }
-    },
-    [currentPool, runStateAction, notify],
+  const settleSpark = useCallback(
+    () => runTransactionalAction((pack, pool, next) => settleSparkExpiry(pack, pool!, next)),
+    [runTransactionalAction],
   );
 
   const setPoolSelectionFor = useCallback(
@@ -619,6 +591,14 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
     [activePack, runStateAction, notify],
   );
 
+  const setSelection = useCallback(
+    (rarity: number, itemId: string) => {
+      if (!currentPool) return;
+      setPoolSelectionFor(currentPool.id, rarity, itemId);
+    },
+    [currentPool, setPoolSelectionFor],
+  );
+
   const setRawSelection = useCallback(
     (key: string, value: string) => {
       runStateAction((draft) => {
@@ -633,11 +613,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       rngMap.current[activePackId] = new SeededRng(seed);
     },
     [activePackId],
-  );
-
-  const replaceState = useCallback(
-    (next: EngineState) => runStateAction((draft) => Object.assign(draft, cloneState(next))),
-    [runStateAction],
   );
 
   const saveCustomPack = useCallback(
@@ -734,7 +709,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       setPoolSelectionFor,
       setRawSelection,
       setSeed,
-      replaceState,
       saveCustomPack,
       deleteCustomPack,
     }),
@@ -777,7 +751,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
       setPoolSelectionFor,
       setRawSelection,
       setSeed,
-      replaceState,
       saveCustomPack,
       deleteCustomPack,
     ],

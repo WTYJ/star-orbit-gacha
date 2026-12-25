@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Download, History, RotateCcw, Sparkles, Trash2 } from 'lucide-react';
 import type { BannerConfig, BannerPack, EngineState, ItemDef } from '../../engine/types';
+import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { downloadText } from '../../storage';
 import { escapeCsv, integer, monogram, percent, rarityColor } from '../../utils/format';
 
@@ -39,37 +40,27 @@ export function SimulatorSidebar({
     setConfirmFullReset(false);
   }, [pack.id, pool.id]);
 
-  useEffect(() => {
-    if (!clearMenuOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (clearMenuRef.current && !clearMenuRef.current.contains(e.target as Node)) {
-        setClearMenuOpen(false);
-        setConfirmFullReset(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setClearMenuOpen(false);
-        setConfirmFullReset(false);
-      }
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [clearMenuOpen]);
+  const closeClearMenu = useCallback(() => {
+    setClearMenuOpen(false);
+    setConfirmFullReset(false);
+  }, []);
+  useDismissableLayer(clearMenuRef, clearMenuOpen, closeClearMenu);
 
   const topRarityNum = useMemo(
     () => Math.max(...Object.keys(pool.baseRates).map(Number)),
     [pool.baseRates],
   );
   const topLabel = pool.rarityLabels[String(topRarityNum)] || `${topRarityNum}★`;
-  const topHardLimit = useMemo(
-    () => pool.pityRules.find((r) => r.rarity === topRarityNum)?.hardLimit ?? 90,
-    [pool.pityRules, topRarityNum],
-  );
+  const topHardLimit = useMemo(() => {
+    const ruleHard = pool.pityRules.find((r) => r.rarity === topRarityNum)?.hardLimit;
+    if (ruleHard !== undefined) return ruleHard;
+    for (const p of pool.plugins || []) {
+      if (p.enabled === false) continue;
+      if (typeof p.options?.upHardLimit === 'number') return p.options.upHardLimit;
+      if (typeof p.options?.hardLimit === 'number') return p.options.hardLimit;
+    }
+    return 90;
+  }, [pool.pityRules, pool.plugins, topRarityNum]);
 
   const currentPoolHistoryCount = useMemo(
     () => state.history.filter((p) => p.poolId === pool.id).length,

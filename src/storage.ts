@@ -1,4 +1,4 @@
-import { createInitialState } from './engine';
+import { createInitialState } from './engine/engine';
 import type { BannerPack, DistanceStat, EngineState } from './engine/types';
 import { validateBannerPack } from './engine/validation';
 
@@ -179,7 +179,7 @@ export interface UserPrefs {
   lastPoolByPack: Record<string, string>;
 }
 
-export const DEFAULT_PREFS: UserPrefs = {
+const DEFAULT_PREFS: UserPrefs = {
   freeMode: true,
   autoConvert: true,
   autoOpenResults: true,

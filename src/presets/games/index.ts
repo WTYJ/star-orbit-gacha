@@ -19,18 +19,3 @@ export const gamePacks: BannerPack[] = [
   nteData as unknown as BannerPack,
   silverPalaceData as unknown as BannerPack,
 ];
-
-export const GAME_ORDER_IDS = [
-  'game-arknights',
-  'game-genshin',
-  'game-hsr',
-  'game-wuwa',
-  'game-zzz',
-  'game-endfield',
-  'game-nte',
-  'game-silverpalace',
-] as const;
-
-export function isOfficialGamePack(pack: BannerPack): boolean {
-  return pack.kind === 'game' || (pack.id.startsWith('game-') && pack.kind !== 'custom');
-}

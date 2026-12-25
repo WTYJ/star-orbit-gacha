@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Coins, Infinity as InfinityIcon } from 'lucide-react';
 import { estimateWalletUnits } from '../../engine/engine';
+import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { useGachaStore } from '../../state/GachaStore';
 import { integer } from '../../utils/format';
 
@@ -19,24 +20,8 @@ export function WalletPopover() {
 
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismissableLayer(wrapRef, open, close);
 
   const estimate = useMemo(() => {
     if (!pack || !pool || !state) return null;

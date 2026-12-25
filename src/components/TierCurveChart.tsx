@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { TierCurveResult } from '../engine/analytics';
+import { computeChartTooltipPos } from '../utils/chart';
 import { percent } from '../utils/format';
 
 export function TierCurveChart({
@@ -71,17 +72,8 @@ export function TierCurveChart({
   const p50Index = curve.quantiles.p50 ? Math.min(n - 1, curve.quantiles.p50 - 1) : null;
   const p90Index = curve.quantiles.p90 ? Math.min(n - 1, curve.quantiles.p90 - 1) : null;
 
-  const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) => {
-    const tooltipW = Math.min(232, Math.max(180, rect.width - 12));
-    const tooltipH = 176;
-    const anchorPx = (xAt(idx) / W) * rect.width;
-    const cursorYPx = clientY - rect.top;
-    const preferRight = anchorPx + 14 + tooltipW <= rect.width - 6;
-    const rawLeft = preferRight ? anchorPx + 14 : anchorPx - 14 - tooltipW;
-    const left = Math.max(6, Math.min(rect.width - tooltipW - 6, rawLeft));
-    const top = Math.max(6, Math.min(Math.max(6, rect.height - tooltipH - 6), cursorYPx - tooltipH * 0.45));
-    return { left, top };
-  };
+  const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) =>
+    computeChartTooltipPos((xAt(idx) / W) * rect.width, clientY, rect, 176);
 
   const hoveredStageLabel = hovered
     ? hovered.targetRate >= 0.9999

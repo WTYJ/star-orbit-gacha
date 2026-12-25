@@ -387,4 +387,4 @@ pullFreeBonus(pack, pool, state, count, currencyId, rng, { recordHistory, minRar
 
 - 六个正式卡包静态存放于 `src/presets/games/{genshin,wuwa,hsr,zzz,arknights,endfield}.json`，由 `src/presets/games/index.ts` 导入并引入 `gameMechanics` 完成注册。
 - 游戏版本换期后，可按新公示调整对应池的 `itemIds`、`featuredRules[].upItemIds`、`subtitle/notes`；`itemWeights` 用来精确控制非 UP 候选的类别分配。
-- 规则与单测覆盖见 `src/engine/__tests__/game-packs.test.ts`（17 项六游戏专项测试），E2E 报告与截图保存在 `docs/e2e-six-games-report.json` 和 `docs/screenshots/six-games-*.png`。
+- 规则与单测覆盖见 `src/engine/__tests__/game-packs.test.ts` 与 `scripts/validate_packs.mjs`。

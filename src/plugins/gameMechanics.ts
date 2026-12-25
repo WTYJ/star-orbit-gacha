@@ -1,5 +1,10 @@
-import { pluginStateKey, registerMechanicPlugin } from '../engine/plugins';
-import type { EngineState, TierCurvePoint, TierCurveResult } from '../engine/types';
+import {
+  buildTierCurveFromRates,
+  pluginStateKey,
+  registerMechanicPlugin,
+  type BeforeRarityRollContext,
+} from '../engine/plugins';
+import type { EngineState, TierCurveResult } from '../engine/types';
 
 function num(v: unknown, fallback: number): number {
   return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
@@ -16,6 +21,20 @@ function getSharedPluginBucket(state: EngineState, key: string): Record<string, 
   return state.plugins[key];
 }
 
+/** 覆写高稀有度概率时严格保留 4★/A 级 10 抽硬保底，防止 3★/B 级概率泄漏。 */
+function redistributeLowerTiers(
+  ctx: BeforeRarityRollContext,
+  topRarity: number,
+  topProb: number,
+): Record<number, number> {
+  const remaining = Math.max(0, 1 - topProb);
+  const rule4 = ctx.pool.pityRules.find((r) => r.rarity === 4);
+  const is4Hard = Boolean(rule4?.hardLimit && (ctx.pityCounters[4] ?? 0) + 1 >= rule4.hardLimit);
+  const base4 = ctx.marginalProbabilities[4] ?? ctx.pool.baseRates['4'] ?? 0.06;
+  const p4 = is4Hard ? remaining : Math.min(remaining, base4);
+  return { [topRarity]: topProb, 4: p4, 3: Math.max(0, remaining - p4) };
+}
+
 /* -------------------------------------------------------------------------- */
 /* 崩坏：星穹铁道 —— 「星缘相邀」7 槽自定义角色                                */
 /* -------------------------------------------------------------------------- */
@@ -24,7 +43,7 @@ export function starLinkSlotSelectionKey(groupKey: string, slotIndex: number): s
   return `hsr-starlink::${groupKey}::${slotIndex}`;
 }
 
-export function getStarLinkSlots(
+function getStarLinkSlots(
   state: EngineState,
   groupKey: string,
   defaultIds: string[],
@@ -635,46 +654,15 @@ registerMechanicPlugin({
     const bundleNaturalSix = 1 - Math.pow(1 - singleSixRate, itemsPerUnit);
     const pd = ctx.pluginData as Partial<ArsenalInstanceState>;
     const startCounter = ctx.fromCurrent ? Math.min(3, Math.max(0, num(pd.miss6Bundles, 0))) : 0;
-    const maxFutureBundles = Math.max(1, 4 - startCounter);
-    const points: TierCurvePoint[] = [];
-    let survival = 1;
-    let cumulative = 0;
-    let expected = 0;
-    const quantiles: TierCurveResult['quantiles'] = {};
-
-    for (let k = 1; k <= maxFutureBundles; k += 1) {
-      const totalPityCount = startCounter + k;
-      const targetRate = totalPityCount >= 4 ? 1 : bundleNaturalSix;
-      expected += survival;
-      const marginalProbability = survival * targetRate;
-      cumulative += marginalProbability;
-      survival *= 1 - targetRate;
-      points.push({
-        futurePull: k,
-        totalPityCount,
-        targetRate,
-        marginalProbability,
-        cumulativeProbability: Math.min(1, cumulative),
-        survivalAfter: survival,
-      });
-      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
-      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
-      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
-      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
-      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
-    }
-
-    return {
+    return buildTierCurveFromRates({
       rarity: 6,
       label: ctx.pool.rarityLabels['6'] || '6★',
       unitLabel: ctx.pool.unitLabel || '次申领',
       startCounter,
-      points,
-      expectedFuturePulls: expected,
-      quantiles,
-      guaranteedWithinCap: true,
+      maxSteps: Math.max(1, 4 - startCounter),
+      rateAt: (_k, totalPityCount) => (totalPityCount >= 4 ? 1 : bundleNaturalSix),
       note: `按“1 次申领 = ${itemsPerUnit} 件武器”精确建模：单次申领自然出 6★ 概率 ${(bundleNaturalSix * 100).toFixed(2)}%，连续 3 次未出则第 4 次申领必出 6★。`,
-    };
+    });
   },
   inspectState(ctx) {
     const mode = str(ctx.options.mode, 'normal');
@@ -907,44 +895,15 @@ registerMechanicPlugin({
     const group = pRule?.carryGroup || ctx.pool.carryGroup || ctx.pool.id;
     const startCounter = ctx.fromCurrent ? Math.min(hardAt - 1, Math.max(0, ctx.state.pity[`${group}::rarity:${rarity}`] || 0)) : 0;
     const baseRate = ctx.pool.baseRates[String(rarity)] ?? 0.006;
-    const maxFuture = Math.max(1, hardAt - startCounter);
-    const points: TierCurvePoint[] = [];
-    let survival = 1;
-    let cumulative = 0;
-    let expected = 0;
-    const quantiles: TierCurveResult['quantiles'] = {};
-    for (let k = 1; k <= maxFuture; k += 1) {
-      const totalPityCount = startCounter + k;
-      const targetRate = totalPityCount >= hardAt ? 1 : baseRate;
-      expected += survival;
-      const marginalProbability = survival * targetRate;
-      cumulative += marginalProbability;
-      survival *= 1 - targetRate;
-      points.push({
-        futurePull: k,
-        totalPityCount,
-        targetRate,
-        marginalProbability,
-        cumulativeProbability: Math.min(1, cumulative),
-        survivalAfter: survival,
-      });
-      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
-      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
-      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
-      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
-      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
-    }
-    return {
+    return buildTierCurveFromRates({
       rarity,
       label: ctx.pool.rarityLabels[String(rarity)] || `${rarity}★`,
       unitLabel: ctx.pool.unitLabel || '抽',
       startCounter,
-      points,
-      expectedFuturePulls: expected,
-      quantiles,
-      guaranteedWithinCap: true,
+      maxSteps: Math.max(1, hardAt - startCounter),
+      rateAt: (_k, totalPityCount) => (totalPityCount >= hardAt ? 1 : baseRate),
       note: `常驻频段新人保护生效中：至多 ${hardAt} 抽必出首个 S 级代理人（出首个 S 后自动恢复常规 90 抽规则）。`,
-    };
+    });
   },
   inspectState(ctx) {
     const done = Boolean(ctx.pluginData.firstSDone);
@@ -1055,14 +1014,8 @@ registerMechanicPlugin({
     ss._forceLimited = false;
     ss._limShare = total5 > 0 ? limProb / total5 : 1;
 
-    const remaining = Math.max(0, 1 - total5);
-    const rule4 = ctx.pool.pityRules.find((r) => r.rarity === 4);
-    const is4Hard = Boolean(rule4?.hardLimit && (ctx.pityCounters[4] ?? 0) + 1 >= rule4.hardLimit);
-    const base4 = ctx.marginalProbabilities[4] ?? ctx.pool.baseRates['4'] ?? 0.06;
-    const p4 = is4Hard ? remaining : Math.min(remaining, base4);
-    const p3 = Math.max(0, remaining - p4);
     return {
-      probabilities: { [rarity]: total5, 4: p4, 3: p3 },
+      probabilities: redistributeLowerTiers(ctx, rarity, total5),
       reason: isSoft ? '66 抽限定递增' : undefined,
     };
   },
@@ -1101,48 +1054,17 @@ registerMechanicPlugin({
     const bKey = silverPalaceBucketKey(ctx.pool, ctx.options);
     const ss = (ctx.state.plugins[bKey] || {}) as Partial<SilverPalaceScopeState>;
     const startCounter = ctx.fromCurrent ? Math.min(hardLimit - 1, Math.max(0, num(ss.limitedPity, 0))) : 0;
-    const maxFuture = Math.max(1, hardLimit - startCounter);
-    const points: TierCurvePoint[] = [];
-    let survival = 1;
-    let cumulative = 0;
-    let expected = 0;
-    const quantiles: TierCurveResult['quantiles'] = {};
-
-    for (let k = 1; k <= maxFuture; k += 1) {
-      const totalPityCount = startCounter + k;
-      const { limProb } = evalSilverPalaceRates(totalPityCount, ctx.options);
-      expected += survival;
-      const marginalProbability = survival * limProb;
-      cumulative += marginalProbability;
-      survival *= 1 - limProb;
-      points.push({
-        futurePull: k,
-        totalPityCount,
-        targetRate: limProb,
-        marginalProbability,
-        cumulativeProbability: Math.min(1, cumulative),
-        survivalAfter: survival,
-      });
-      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
-      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
-      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
-      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
-      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
-    }
-
     const softStartAt = num(ctx.options.softStartAt, 66);
     const penult = num(ctx.options.penultimateRate, hardLimit >= 100 ? 0.3 : 0.144);
-    return {
+    return buildTierCurveFromRates({
       rarity,
       label: `当期限定 ${ctx.pool.rarityLabels[String(rarity)] || `${rarity}★`}`,
       unitLabel: ctx.pool.unitLabel || '抽',
       startCounter,
-      points,
-      expectedFuturePulls: expected,
-      quantiles,
-      guaranteedWithinCap: true,
+      maxSteps: Math.max(1, hardLimit - startCounter),
+      rateAt: (_k, totalPityCount) => evalSilverPalaceRates(totalPityCount, ctx.options).limProb,
       note: `《白银之城》限定保底曲线：中途抽到常驻 5★ 不清空保底计数；第 ${softStartAt} 抽起限定概率递增至第 ${hardLimit - 1} 抽 ${(penult * 100).toFixed(1)}%，第 ${hardLimit} 抽 100% 必得当期限定。`,
-    };
+    });
   },
   inspectState(ctx) {
     const hardLimit = Math.max(2, num(ctx.options.hardLimit, 100));
@@ -1243,14 +1165,8 @@ registerMechanicPlugin({
       return { forceRarity: rarity, reason: `${num(ctx.options.hardLimit, 90)} 抽棋盘硬保底` };
     }
 
-    const remaining = Math.max(0, 1 - sProb);
-    const rule4 = ctx.pool.pityRules.find((r) => r.rarity === 4);
-    const is4Hard = Boolean(rule4?.hardLimit && (ctx.pityCounters[4] ?? 0) + 1 >= rule4.hardLimit);
-    const base4 = ctx.marginalProbabilities[4] ?? ctx.pool.baseRates['4'] ?? 0.06;
-    const p4 = is4Hard ? remaining : Math.min(remaining, base4);
-    const p3 = Math.max(0, remaining - p4);
     return {
-      probabilities: { [rarity]: sProb, 4: p4, 3: p3 },
+      probabilities: redistributeLowerTiers(ctx, rarity, sProb),
       reason: isTransformed ? '变格棋盘（19.59%）' : undefined,
     };
   },
@@ -1274,47 +1190,16 @@ registerMechanicPlugin({
     const bKey = nteBoardBucketKey(ctx.pool, ctx.options);
     const ss = (ctx.state.plugins[bKey] || {}) as Partial<NteBoardScopeState>;
     const startCounter = ctx.fromCurrent ? Math.min(hardLimit - 1, Math.max(0, num(ss.boardPity, 0))) : 0;
-    const maxFuture = Math.max(1, hardLimit - startCounter);
-    const points: TierCurvePoint[] = [];
-    let survival = 1;
-    let cumulative = 0;
-    let expected = 0;
-    const quantiles: TierCurveResult['quantiles'] = {};
-
-    for (let k = 1; k <= maxFuture; k += 1) {
-      const totalPityCount = startCounter + k;
-      const { sProb } = evalNteBoardRate(totalPityCount, ctx.options);
-      expected += survival;
-      const marginalProbability = survival * sProb;
-      cumulative += marginalProbability;
-      survival *= 1 - sProb;
-      points.push({
-        futurePull: k,
-        totalPityCount,
-        targetRate: sProb,
-        marginalProbability,
-        cumulativeProbability: Math.min(1, cumulative),
-        survivalAfter: survival,
-      });
-      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
-      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
-      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
-      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
-      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
-    }
-
     const guaranteedUp = Boolean(ctx.options.guaranteedUp);
-    return {
+    return buildTierCurveFromRates({
       rarity,
       label: guaranteedUp ? '当期限定 S 级（不歪）' : ctx.pool.rarityLabels[String(rarity)] || `${rarity}★`,
       unitLabel: ctx.pool.unitLabel || '抽',
       startCounter,
-      points,
-      expectedFuturePulls: expected,
-      quantiles,
-      guaranteedWithinCap: true,
+      maxSteps: Math.max(1, hardLimit - startCounter),
+      rateAt: (_k, totalPityCount) => evalNteBoardRate(totalPityCount, ctx.options).sProb,
       note: `《异环》斯卡布罗集市两段式变格曲线：第 1–${transformAt - 1} 抽基准棋盘 ${(num(ctx.options.baseRate, 0.0099) * 100).toFixed(2)}%，第 ${transformAt} 抽起触发变格棋盘跃升至 ${(transformRate * 100).toFixed(2)}%，第 ${hardLimit} 抽 100% 硬保底${guaranteedUp ? '（限定池绝对不歪）' : ''}。`,
-    };
+    });
   },
   inspectState(ctx) {
     const hardLimit = Math.max(2, num(ctx.options.hardLimit, 90));
@@ -1456,44 +1341,15 @@ registerMechanicPlugin({
     const startS = ctx.fromCurrent ? Math.min(sHard - 1, Math.max(0, num(ss.sinceS, 0))) : 0;
     const startUp = ctx.fromCurrent ? Math.min(upHard - 1, Math.max(0, num(ss.sinceUp, 0))) : 0;
     const maxFuture = Math.max(1, Math.min(sHard - startS, upHard - startUp));
-    const points: TierCurvePoint[] = [];
-    let survival = 1;
-    let cumulative = 0;
-    let expected = 0;
-    const quantiles: TierCurveResult['quantiles'] = {};
-
-    for (let k = 1; k <= maxFuture; k += 1) {
-      const targetRate = k >= maxFuture ? 1 : baseRate;
-      expected += survival;
-      const marginalProbability = survival * targetRate;
-      cumulative += marginalProbability;
-      survival *= 1 - targetRate;
-      points.push({
-        futurePull: k,
-        totalPityCount: startS + k,
-        targetRate,
-        marginalProbability,
-        cumulativeProbability: Math.min(1, cumulative),
-        survivalAfter: survival,
-      });
-      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
-      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
-      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
-      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
-      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
-    }
-
-    return {
+    return buildTierCurveFromRates({
       rarity,
       label: '任意 S 级弧盘',
       unitLabel: ctx.pool.unitLabel || '抽',
       startCounter: startS,
-      points,
-      expectedFuturePulls: expected,
-      quantiles,
-      guaranteedWithinCap: true,
+      maxSteps: maxFuture,
+      rateAt: (k) => (k >= maxFuture ? 1 : baseRate),
       note: `弧盘研募计划：基础 S 级 ${(baseRate * 100).toFixed(1)}%，至多 ${sHard} 抽（6 次十连）必出任意 S 级弧盘；至多 ${upHard} 抽（8 次十连）必得当期限定 S 级弧盘，跨期永久继承。`,
-    };
+    });
   },
   inspectState(ctx) {
     const sHard = Math.max(2, num(ctx.options.sHardLimit, 60));

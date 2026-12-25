@@ -14,7 +14,7 @@ import {
   remainingPoolPulls,
   sparkCostFor,
 } from './engine';
-import { getMechanicPlugin, pluginStateKey } from './plugins';
+import { buildTierCurveFromRates, getMechanicPlugin, pluginStateKey } from './plugins';
 import { SeededRng } from './rng';
 import type {
   BannerConfig,
@@ -59,52 +59,118 @@ export function computeTierCurve(
   const baseRate = pool.baseRates[String(targetRarity)] ?? 0;
   const hasBoundedPity = Boolean(rule?.hardLimit || (rule?.softStartAt && rule?.softStep));
   const maxDraws = Math.max(1, Math.min(20_000, rule?.hardLimit ?? 20_000));
-  const points: TierCurvePoint[] = [];
-  let survival = 1;
-  let cumulative = 0;
-  let expected = 0;
-  const quantiles: TierCurveResult['quantiles'] = {};
 
-  for (let k = 1; k <= maxDraws; k += 1) {
-    const drawNumber = startCounter + k;
-    let targetRate = baseRate;
-    if (rule?.softStartAt !== undefined && rule.softStep !== undefined && drawNumber >= rule.softStartAt) {
-      targetRate = baseRate + (drawNumber - rule.softStartAt + 1) * rule.softStep;
-    }
-    if (rule?.hardLimit !== undefined && drawNumber >= rule.hardLimit) targetRate = 1;
-    targetRate = Math.min(1, Math.max(0, targetRate));
-
-    expected += survival;
-    const marginalProbability = survival * targetRate;
-    cumulative += marginalProbability;
-    survival *= 1 - targetRate;
-    points.push({
-      futurePull: k,
-      totalPityCount: drawNumber,
-      targetRate,
-      marginalProbability,
-      cumulativeProbability: Math.min(1, cumulative),
-      survivalAfter: survival,
-    });
-
-    if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
-    if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
-    if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
-    if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
-    if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
-
-    if (survival < 1e-10 && k >= 100) break;
-  }
-
-  return {
+  return buildTierCurveFromRates({
     rarity: targetRarity,
     label: pool.rarityLabels[String(targetRarity)] || `${targetRarity} 档`,
     unitLabel: pool.unitLabel || '抽',
     startCounter,
-    points,
-    expectedFuturePulls: expected,
-    quantiles,
-    guaranteedWithinCap: hasBoundedPity && survival < 1e-10,
+    maxSteps: maxDraws,
+    hasBoundedPity,
+    stopWhenTiny: true,
+    rateAt: (_k, drawNumber) => {
+      let targetRate = baseRate;
+      if (rule?.softStartAt !== undefined && rule.softStep !== undefined && drawNumber >= rule.softStartAt) {
+        targetRate = baseRate + (drawNumber - rule.softStartAt + 1) * rule.softStep;
+      }
+      if (rule?.hardLimit !== undefined && drawNumber >= rule.hardLimit) targetRate = 1;
+      return targetRate;
+    },
+  });
+}
+
+interface PullStatsSummary {
+  mean: number;
+  std: number;
+  quantiles: MonteCarloResult['quantiles'];
+  currency: MonteCarloResult['currency'];
+  cdf: Array<{ units: number; rate: number }>;
+  histogram: Array<{ start: number; end: number; count: number; ratio: number }>;
+}
+
+/** 单池与跨池联算共享的无条件分位数、CDF 序列与自适应直方图汇总器。 */
+function summarizePullCounts(params: {
+  pullAt: Uint32Array;
+  trials: number;
+  maxPulls: number;
+  achieved: number;
+  achievedSum: number;
+  achievedSquareSum: number;
+  currencyId: string;
+  perPull: number;
+  allowUnitWidth1?: boolean;
+}): PullStatsSummary {
+  const { pullAt, trials, maxPulls, achieved, achievedSum, achievedSquareSum, currencyId, perPull, allowUnitWidth1 } = params;
+
+  const targetCum = (q: number): number | undefined => {
+    if (achieved === 0) return undefined;
+    const threshold = Math.ceil(trials * q);
+    if (achieved < threshold) return undefined;
+    let acc = 0;
+    for (let p = 1; p <= maxPulls; p += 1) {
+      acc += pullAt[p];
+      if (acc >= threshold) return p;
+    }
+    return undefined;
+  };
+
+  let maxObserved = 0;
+  for (let p = maxPulls; p >= 1; p -= 1) {
+    if (pullAt[p] > 0) {
+      maxObserved = p;
+      break;
+    }
+  }
+
+  const cdf: Array<{ units: number; rate: number }> = [];
+  const cdfStep = maxPulls <= 1500 ? 1 : Math.ceil(maxPulls / 600);
+  let cumCount = 0;
+  for (let p = 1; p <= maxPulls; p += 1) {
+    cumCount += pullAt[p];
+    if (p === 1 || p === maxPulls || p % cdfStep === 0) {
+      cdf.push({ units: p, rate: cumCount / trials });
+    }
+  }
+
+  const histEnd = Math.max(1, maxObserved > 0 ? maxObserved : maxPulls);
+  const widthCandidates = [5, 10, 20, 25, 50, 100];
+  const bucketWidth =
+    (allowUnitWidth1 && histEnd <= 36
+      ? 1
+      : widthCandidates.find((width) => Math.ceil(histEnd / width) <= 36)) ||
+    Math.ceil(histEnd / 30 / 50) * 50;
+  const bucketCount = Math.ceil(histEnd / bucketWidth);
+  const histogram = Array.from({ length: bucketCount }, (_, index) => {
+    const start = index * bucketWidth + 1;
+    const end = Math.min(histEnd, (index + 1) * bucketWidth);
+    let count = 0;
+    for (let p = start; p <= end; p += 1) count += pullAt[p];
+    return { start, end, count, ratio: count / trials };
+  });
+
+  const mean = achieved > 0 ? achievedSum / achieved : 0;
+  const variance = achieved > 1 ? Math.max(0, achievedSquareSum / achieved - mean * mean) : 0;
+  const q25 = targetCum(0.25);
+  const q50 = targetCum(0.5);
+  const q75 = targetCum(0.75);
+  const q90 = targetCum(0.9);
+  const q95 = targetCum(0.95);
+  const q99 = targetCum(0.99);
+
+  return {
+    mean,
+    std: Math.sqrt(variance),
+    quantiles: { p25: q25, p50: q50, p75: q75, p90: q90, p95: q95, p99: q99 },
+    currency: {
+      currencyId,
+      perPull,
+      mean: mean * perPull,
+      p50: (q50 ?? maxPulls) * perPull,
+      p90: (q90 ?? maxPulls) * perPull,
+      p95: (q95 ?? maxPulls) * perPull,
+    },
+    cdf,
+    histogram,
   };
 }
 
@@ -337,63 +403,18 @@ export function runMonteCarlo(
     }
   }
 
-  // 无条件分位数：按全部 trials 计算（而非仅按达成样本），与滑块达成率 CDF 严格一致！
-  const targetCum = (q: number): number | undefined => {
-    if (achieved === 0) return undefined;
-    const threshold = Math.ceil(trials * q);
-    if (achieved < threshold) return undefined;
-    let acc = 0;
-    for (let p = 1; p <= maxPulls; p += 1) {
-      acc += pullAt[p];
-      if (acc >= threshold) return p;
-    }
-    return undefined;
-  };
-
-  let maxObserved = 0;
-  for (let p = maxPulls; p >= 1; p -= 1) {
-    if (pullAt[p] > 0) {
-      maxObserved = p;
-      break;
-    }
-  }
-
-  // 构建累计达成概率序列（<=1500 全保留，确保与分位数精确一致）
-  const cdf: Array<{ units: number; rate: number }> = [];
-  const cdfStep = maxPulls <= 1500 ? 1 : Math.ceil(maxPulls / 600);
-  let cumCount = 0;
-  for (let p = 1; p <= maxPulls; p += 1) {
-    cumCount += pullAt[p];
-    if (p === 1 || p === maxPulls || p % cdfStep === 0) {
-      cdf.push({ units: p, rate: cumCount / trials });
-    }
-  }
-
-  // 直方图范围裁剪至实际有样本的最大抽数（消除大段空白死区），让柱状图铺满画布且精度更高
-  const histEnd = Math.max(1, maxObserved > 0 ? maxObserved : maxPulls);
-  const widthCandidates = [1, 2, 5, 10, 20, 25, 50, 100];
-  const bucketWidth =
-    (histEnd <= 36 ? 1 : widthCandidates.find((width) => width >= 5 && Math.ceil(histEnd / width) <= 36)) ||
-    Math.ceil(histEnd / 30 / 50) * 50;
-  const bucketCount = Math.ceil(histEnd / bucketWidth);
-  const histogram = Array.from({ length: bucketCount }, (_, index) => {
-    const start = index * bucketWidth + 1;
-    const end = Math.min(histEnd, (index + 1) * bucketWidth);
-    let count = 0;
-    for (let p = start; p <= end; p += 1) count += pullAt[p];
-    return { start, end, count, ratio: count / trials };
-  });
-
-  const mean = achieved > 0 ? achievedSum / achieved : 0;
-  const variance = achieved > 1 ? Math.max(0, achievedSquareSum / achieved - mean * mean) : 0;
-  const q25 = targetCum(0.25);
-  const q50 = targetCum(0.5);
-  const q75 = targetCum(0.75);
-  const q90 = targetCum(0.9);
-  const q95 = targetCum(0.95);
-  const q99 = targetCum(0.99);
   const eq = pool.pricingEquivalent || { currencyId: pack.pricing.currencyId, perUnit: pack.pricing.perPull };
-  const perPull = eq.perUnit;
+  const stats = summarizePullCounts({
+    pullAt,
+    trials,
+    maxPulls,
+    achieved,
+    achievedSum,
+    achievedSquareSum,
+    currencyId: eq.currencyId,
+    perPull: eq.perUnit,
+    allowUnitWidth1: true,
+  });
 
   let targetLabel = '';
   if (options.target.kind === 'item') {
@@ -458,29 +479,15 @@ export function runMonteCarlo(
     itemsPerUnit,
     capRate: capped / trials,
     closedRate: closedBeforeTarget / trials,
-    meanAchievedPulls: mean,
-    stdAchievedPulls: Math.sqrt(variance),
-    quantiles: {
-      p25: q25,
-      p50: q50,
-      p75: q75,
-      p90: q90,
-      p95: q95,
-      p99: q99,
-    },
-    currency: {
-      currencyId: eq.currencyId,
-      perPull,
-      mean: mean * perPull,
-      p50: (q50 ?? maxPulls) * perPull,
-      p90: (q90 ?? maxPulls) * perPull,
-      p95: (q95 ?? maxPulls) * perPull,
-    },
+    meanAchievedPulls: stats.mean,
+    stdAchievedPulls: stats.std,
+    quantiles: stats.quantiles,
+    currency: stats.currency,
     meanSparkExchanges: totalSparks / trials,
     sparkUsageRate: sparkUsedTrials / trials,
-    cdf,
+    cdf: stats.cdf,
     longRun,
-    histogram,
+    histogram: stats.histogram,
     censoredCount: capped + closedBeforeTarget,
     totalSimulatedPulls,
     durationMs: performance.now() - started,
@@ -624,56 +631,16 @@ export function runComboMonteCarlo(
     }
   }
 
-  const targetCum = (q: number): number | undefined => {
-    if (achieved === 0) return undefined;
-    const threshold = Math.ceil(trials * q);
-    if (achieved < threshold) return undefined;
-    let acc = 0;
-    for (let p = 1; p <= maxPulls; p += 1) {
-      acc += pullAt[p];
-      if (acc >= threshold) return p;
-    }
-    return undefined;
-  };
-
-  let maxObserved = 0;
-  for (let p = maxPulls; p >= 1; p -= 1) {
-    if (pullAt[p] > 0) {
-      maxObserved = p;
-      break;
-    }
-  }
-
-  const cdf: Array<{ units: number; rate: number }> = [];
-  const cdfStep = maxPulls <= 1500 ? 1 : Math.ceil(maxPulls / 600);
-  let cumCount = 0;
-  for (let p = 1; p <= maxPulls; p += 1) {
-    cumCount += pullAt[p];
-    if (p === 1 || p === maxPulls || p % cdfStep === 0) cdf.push({ units: p, rate: cumCount / trials });
-  }
-
-  const histEnd = Math.max(1, maxObserved > 0 ? maxObserved : maxPulls);
-  const widthCandidates = [5, 10, 20, 25, 50, 100];
-  const bucketWidth =
-    widthCandidates.find((w) => Math.ceil(histEnd / w) <= 36) || Math.ceil(histEnd / 30 / 50) * 50;
-  const bucketCount = Math.ceil(histEnd / bucketWidth);
-  const histogram = Array.from({ length: bucketCount }, (_, i) => {
-    const start = i * bucketWidth + 1;
-    const end = Math.min(histEnd, (i + 1) * bucketWidth);
-    let count = 0;
-    for (let p = start; p <= end; p += 1) count += pullAt[p];
-    return { start, end, count, ratio: count / trials };
+  const stats = summarizePullCounts({
+    pullAt,
+    trials,
+    maxPulls,
+    achieved,
+    achievedSum,
+    achievedSquareSum,
+    currencyId: pack.pricing.currencyId,
+    perPull: pack.pricing.perPull,
   });
-
-  const mean = achieved > 0 ? achievedSum / achieved : 0;
-  const variance = achieved > 1 ? Math.max(0, achievedSquareSum / achieved - mean * mean) : 0;
-  const q25 = targetCum(0.25);
-  const q50 = targetCum(0.5);
-  const q75 = targetCum(0.75);
-  const q90 = targetCum(0.9);
-  const q95 = targetCum(0.95);
-  const q99 = targetCum(0.99);
-  const perPull = pack.pricing.perPull;
 
   const targetLabel = validStages
     .map((s) => {
@@ -700,29 +667,15 @@ export function runComboMonteCarlo(
     itemsPerUnit: 1,
     capRate: capped / trials,
     closedRate: closedBeforeTarget / trials,
-    meanAchievedPulls: mean,
-    stdAchievedPulls: Math.sqrt(variance),
-    quantiles: {
-      p25: q25,
-      p50: q50,
-      p75: q75,
-      p90: q90,
-      p95: q95,
-      p99: q99,
-    },
-    currency: {
-      currencyId: pack.pricing.currencyId,
-      perPull,
-      mean: mean * perPull,
-      p50: (q50 ?? maxPulls) * perPull,
-      p90: (q90 ?? maxPulls) * perPull,
-      p95: (q95 ?? maxPulls) * perPull,
-    },
+    meanAchievedPulls: stats.mean,
+    stdAchievedPulls: stats.std,
+    quantiles: stats.quantiles,
+    currency: stats.currency,
     meanSparkExchanges: 0,
     sparkUsageRate: 0,
-    cdf,
+    cdf: stats.cdf,
     longRun: null,
-    histogram,
+    histogram: stats.histogram,
     censoredCount: capped + closedBeforeTarget,
     totalSimulatedPulls,
     durationMs: performance.now() - started,

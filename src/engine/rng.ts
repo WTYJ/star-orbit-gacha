@@ -26,13 +26,7 @@ export class SeededRng implements RandomSource {
   }
 }
 
-export class MathRandomSource implements RandomSource {
-  next(): number {
-    return Math.random();
-  }
-}
-
-export function hashSeed(input: string): number {
+function hashSeed(input: string): number {
   let h = 2166136261 >>> 0;
   for (let i = 0; i < input.length; i += 1) {
     h ^= input.charCodeAt(i);

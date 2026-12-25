@@ -21,12 +21,7 @@ import { PoolSwitcher } from './simulator/PoolSwitcher';
 import { formatCostText, PullDock } from './simulator/PullDock';
 import { SimulatorSidebar } from './simulator/SimulatorSidebar';
 
-export function SimulatorView({
-  mobilePane = 'stage',
-}: {
-  mobilePane?: 'stage' | 'records';
-  onMobilePaneChange?: (next: 'stage' | 'records') => void;
-}) {
+export function SimulatorView({ mobilePane = 'stage' }: { mobilePane?: 'stage' | 'records' }) {
   const store = useGachaStore();
   const { activePack: pack, currentPool: pool, state, prefs, selectedPoolId } = store;
 

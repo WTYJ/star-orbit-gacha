@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Sparkles, Target, Zap } from 'lucide-react';
 import { isPoolClosed, planOperations, remainingPoolUnits } from '../../engine/engine';
 import type { BannerConfig, BannerPack, CurrencyMap, EngineState } from '../../engine/types';
+import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { integer } from '../../utils/format';
 
 export function formatCostText(cost: CurrencyMap, pack: BannerPack): string {
@@ -54,23 +55,8 @@ export function PullDock({
     setCustomOpen(false);
   }, [pack.id, pool.id, isBundlePool]);
 
-  useEffect(() => {
-    if (!customOpen) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (customRef.current && !customRef.current.contains(e.target as Node)) {
-        setCustomOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setCustomOpen(false);
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [customOpen]);
+  const closeCustom = useCallback(() => setCustomOpen(false), []);
+  useDismissableLayer(customRef, customOpen, closeCustom);
 
   const nextSingle = useMemo(() => planOperations(pool, state, 1, 'single')[0], [pool, state]);
   const nextTen = useMemo(

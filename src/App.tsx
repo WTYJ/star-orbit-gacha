@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BarChart3, History, Info, Power, SlidersHorizontal, Sparkles, Undo2 } from 'lucide-react';
 import { AboutView } from './components/AboutView';
 import { AnalyticsView } from './components/AnalyticsView';
+import { BrandMark } from './components/BrandMark';
 import { GameSwitcherPopover } from './components/chrome/GameSwitcherPopover';
 import { SettingsPopover } from './components/chrome/SettingsPopover';
 import { WalletPopover } from './components/chrome/WalletPopover';
@@ -75,20 +76,7 @@ export function App() {
             title="回到抽卡台"
           >
             <div className="brand-mark">
-              <svg viewBox="0 0 40 40" aria-hidden="true">
-                <circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-                <ellipse
-                  cx="20"
-                  cy="20"
-                  rx="18"
-                  ry="6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  transform="rotate(-28 20 20)"
-                />
-                <circle cx="33" cy="12" r="2.5" fill="#f6c453" />
-              </svg>
+              <BrandMark />
             </div>
             <strong className="brand-title">星轨工坊</strong>
           </button>
@@ -186,9 +174,7 @@ export function App() {
 
       <div className="page-container">
         {loadError && <div className="error-banner">卡包加载失败：{loadError}</div>}
-        {tab === 'simulator' && (
-          <SimulatorView mobilePane={mobileSimPane} onMobilePaneChange={setMobileSimPane} />
-        )}
+        {tab === 'simulator' && <SimulatorView mobilePane={mobileSimPane} />}
         {tab === 'analytics' && <AnalyticsView />}
         {tab === 'workshop' && <WorkshopView />}
         {tab === 'research' && <ResearchView />}

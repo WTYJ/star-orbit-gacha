@@ -37,7 +37,7 @@ interface CachedPoolItems {
 const itemMapCache = new WeakMap<BannerPack, CachedItemMap>();
 const poolItemsCache = new WeakMap<BannerConfig, CachedPoolItems>();
 
-export function getItemMap(pack: BannerPack): Map<string, ItemDef> {
+function getItemMap(pack: BannerPack): Map<string, ItemDef> {
   const len = pack.items.length;
   const firstId = pack.items[0]?.id;
   const lastId = pack.items[len - 1]?.id;
@@ -50,7 +50,7 @@ export function getItemMap(pack: BannerPack): Map<string, ItemDef> {
   return map;
 }
 
-export function getPoolItems(pack: BannerPack, pool: BannerConfig): ItemDef[] {
+function getPoolItems(pack: BannerPack, pool: BannerConfig): ItemDef[] {
   const len = pool.itemIds.length;
   const firstId = pool.itemIds[0];
   const lastId = pool.itemIds[len - 1];
@@ -118,7 +118,7 @@ export function carryGroupOf(pool: BannerConfig): string {
   return pool.carryGroup || pool.id;
 }
 
-export function bannerScopeKey(pool: BannerConfig, scope: ScopeMode): string {
+function bannerScopeKey(pool: BannerConfig, scope: ScopeMode): string {
   return scope === 'banner' ? `banner:${pool.id}` : `group:${carryGroupOf(pool)}`;
 }
 
@@ -132,7 +132,7 @@ export function guaranteeKey(pool: BannerConfig, rule: FeaturedRule): string {
   return `${group}::rarity:${rule.rarity}`;
 }
 
-export function sparkKey(pool: BannerConfig): string {
+function sparkKey(pool: BannerConfig): string {
   if (!pool.spark) return '';
   return `spark:${bannerScopeKey(pool, pool.spark.scope)}`;
 }
@@ -156,7 +156,7 @@ export function sparkCostFor(pool: BannerConfig, itemId: string): number {
   return pool.spark.targetCosts?.[itemId] ?? pool.spark.cost;
 }
 
-export function tenDiscountKey(pool: BannerConfig): string {
+function tenDiscountKey(pool: BannerConfig): string {
   const scope = pool.tenPullDiscount?.scope ?? 'banner';
   return `ten:${bannerScopeKey(pool, scope)}`;
 }
@@ -169,7 +169,7 @@ export function selectionKey(pool: BannerConfig, rarity: number): string {
   return `${pool.id}::rarity:${rarity}`;
 }
 
-export function milestoneClaimKey(pool: BannerConfig, id: string, scope: ScopeMode): string {
+function milestoneClaimKey(pool: BannerConfig, id: string, scope: ScopeMode): string {
   return `${bannerScopeKey(pool, scope)}::milestone:${id}`;
 }
 
@@ -359,12 +359,6 @@ export function resolveTierDetails(pool: BannerConfig, state: EngineState): Tier
     details[details.length - 1].marginalProbability += remaining;
   }
   return details;
-}
-
-export function resolveTierProbabilities(pool: BannerConfig, state: EngineState): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const d of resolveTierDetails(pool, state)) out[String(d.rarity)] = d.marginalProbability;
-  return out;
 }
 
 function addMap(target: CurrencyMap, source: CurrencyMap): void {

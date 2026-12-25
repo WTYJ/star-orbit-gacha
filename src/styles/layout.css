@@ -286,13 +286,11 @@
   border-radius: 8px;
   border: 1px solid transparent;
 }
-.popover-list-row.active,
-.popover-list-item.active {
+.popover-list-row.active {
   background: rgba(99, 216, 255, 0.12);
   border-color: rgba(99, 216, 255, 0.3);
 }
-.popover-list-main,
-.popover-list-item {
+.popover-list-main {
   flex: 1;
   display: flex;
   align-items: center;
@@ -301,16 +299,13 @@
   background: transparent;
   border: 1px solid transparent;
   color: var(--text);
-  padding: 6px 8px;
+  padding: 3px 4px;
   border-radius: 8px;
   font-size: 12px;
   text-align: left;
 }
-.popover-list-main { padding: 3px 4px; }
-.popover-list-item:hover,
 .popover-list-row:hover { background: rgba(255, 255, 255, 0.05); }
-.popover-list-main small,
-.popover-list-item small { color: var(--muted); font-size: 11px; }
+.popover-list-main small { color: var(--muted); font-size: 11px; }
 
 .popover-details {
   border-top: 1px solid var(--border);

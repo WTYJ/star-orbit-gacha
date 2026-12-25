@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { BookOpen, Download, Info, Settings, Upload } from 'lucide-react';
+import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { useGachaStore } from '../../state/GachaStore';
 import { downloadJson, normalizeEngineState } from '../../storage';
 
@@ -10,7 +11,7 @@ export function SettingsPopover() {
     prefs,
     updatePrefs,
     setSeed,
-    replaceState,
+    editStateSave,
     setTab,
     notify,
   } = useGachaStore();
@@ -19,24 +20,8 @@ export function SettingsPopover() {
   const [seedInput, setSeedInput] = useState(() => `seed-${Math.random().toString(36).slice(2, 8)}`);
   const wrapRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismissableLayer(wrapRef, open, close);
 
   return (
     <div className="popover-anchor" ref={wrapRef}>
@@ -161,7 +146,7 @@ export function SettingsPopover() {
                   if (!file) return;
                   try {
                     const parsed = JSON.parse(await file.text());
-                    replaceState(normalizeEngineState(parsed.state ?? parsed, pack));
+                    editStateSave(normalizeEngineState(parsed.state ?? parsed, pack));
                     notify('存档已导入当前游戏');
                     setOpen(false);
                   } catch {

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { MonteCarloResult } from '../engine/analytics';
+import { computeChartTooltipPos } from '../utils/chart';
 import { integer, percent } from '../utils/format';
 
 export function MonteCarloHistogram({
@@ -103,17 +104,8 @@ export function MonteCarloHistogram({
   const p50LabelY = pad.top - 7;
   const p90LabelY = p90TooCloseToP50 ? pad.top - 21 : pad.top - 7;
 
-  const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) => {
-    const tooltipW = Math.min(232, Math.max(180, rect.width - 12));
-    const tooltipH = 188;
-    const barCenterPx = ((pad.left + (idx + 0.5) * slotW) / W) * rect.width;
-    const cursorYPx = clientY - rect.top;
-    const preferRight = barCenterPx + 14 + tooltipW <= rect.width - 6;
-    const rawLeft = preferRight ? barCenterPx + 14 : barCenterPx - 14 - tooltipW;
-    const left = Math.max(6, Math.min(rect.width - tooltipW - 6, rawLeft));
-    const top = Math.max(6, Math.min(Math.max(6, rect.height - tooltipH - 6), cursorYPx - tooltipH * 0.45));
-    return { left, top };
-  };
+  const computeTooltipPos = (idx: number, clientY: number, rect: DOMRect) =>
+    computeChartTooltipPos(((pad.left + (idx + 0.5) * slotW) / W) * rect.width, clientY, rect, 188);
 
   const quantileRibbon = [
     { label: '欧皇 25%', value: result.quantiles.p25, color: '#8ef5c8' },

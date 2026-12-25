@@ -30,21 +30,39 @@ function getTopFeaturedItemId(pool: BannerConfig): string | undefined {
   return topRule?.upItemIds[0];
 }
 
+function activePoolPlugins(pool: BannerConfig) {
+  return (pool.plugins || []).filter((p) => p.enabled !== false);
+}
+
+function getPluginHardCap(pool: BannerConfig): number | undefined {
+  for (const p of activePoolPlugins(pool)) {
+    if (p.id === 'sp-non-reset-pity' && typeof p.options?.hardLimit === 'number') return p.options.hardLimit;
+    if (p.id === 'nte-arc-research' && typeof p.options?.upHardLimit === 'number') return p.options.upHardLimit;
+    if (p.id === 'nte-board-pity' && typeof p.options?.hardLimit === 'number') return p.options.hardLimit;
+  }
+  return undefined;
+}
+
+function getPluginSoftStart(pool: BannerConfig): number | undefined {
+  for (const p of activePoolPlugins(pool)) {
+    if (p.id === 'sp-non-reset-pity' && typeof p.options?.softStartAt === 'number') return p.options.softStartAt;
+    if (p.id === 'nte-board-pity' && typeof p.options?.transformAt === 'number') return p.options.transformAt;
+  }
+  return undefined;
+}
+
+function isGuaranteedUpCurve(pool: BannerConfig): boolean {
+  return activePoolPlugins(pool).some(
+    (p) => p.id === 'sp-non-reset-pity' || (p.id === 'nte-board-pity' && Boolean(p.options?.guaranteedUp)),
+  );
+}
+
 function hasStrongUpCap(pool: BannerConfig): boolean {
   const topRule = [...pool.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
   if (!topRule) return true;
   if (topRule.selectable || topRule.guaranteeEnabled || topRule.chance >= 1) return true;
   if (pool.fate || pool.spark) return true;
-  if (
-    (pool.plugins || []).some(
-      (p) =>
-        p.enabled !== false &&
-        (p.id === 'sp-non-reset-pity' || p.id === 'nte-board-pity' || p.id === 'nte-arc-research'),
-    )
-  ) {
-    return true;
-  }
-  return false;
+  return getPluginHardCap(pool) !== undefined;
 }
 
 function safeMaxPullsForPool(pool: BannerConfig, copies: number, hasConsumedOneTimeCap = false): number {
@@ -143,16 +161,10 @@ export function AnalyticsView() {
     const fromWallet = !prefs.freeMode && walletEst && walletEst.totalUnits > 0 ? walletEst.totalUnits : null;
     const topFeat = [...pool.featuredRules].sort((a, b) => b.rarity - a.rarity)[0];
     const topHard = [...pool.pityRules].sort((a, b) => b.rarity - a.rarity)[0]?.hardLimit;
-    const spPlugin = (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'sp-non-reset-pity');
-    const spHard = typeof spPlugin?.options?.hardLimit === 'number' ? spPlugin.options.hardLimit : undefined;
-    const nteBoardPlugin = (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'nte-board-pity');
-    const nteBoardHard = typeof nteBoardPlugin?.options?.hardLimit === 'number' ? nteBoardPlugin.options.hardLimit : undefined;
-    const nteArcPlugin = (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'nte-arc-research');
-    const nteArcHard = typeof nteArcPlugin?.options?.upHardLimit === 'number' ? nteArcPlugin.options.upHardLimit : undefined;
-    const pluginHard = spHard ?? nteArcHard ?? nteBoardHard;
+    const pluginHard = getPluginHardCap(pool);
     const isStandardOrNewbie = !topFeat;
     const defaultSingleBudget = isStandardOrNewbie
-      ? Math.min(90, pool.lifecycle?.maxPulls ?? topHard ?? nteBoardHard ?? 90)
+      ? Math.min(90, pool.lifecycle?.maxPulls ?? topHard ?? pluginHard ?? 90)
       : pluginHard
         ? pluginHard
         : topFeat && (topFeat.chance >= 1 || topFeat.selectable) && topHard
@@ -164,14 +176,9 @@ export function AnalyticsView() {
   const pityRarities = useMemo(() => {
     if (!pool) return [];
     const topR = Math.max(...Object.keys(pool.baseRates).map(Number));
-    const hasTopPlugin = (pool.plugins || []).some(
-      (p) =>
-        p.enabled !== false &&
-        (p.id === 'sp-non-reset-pity' ||
-          p.id === 'ef-arsenal' ||
-          p.id === 'nte-board-pity' ||
-          p.id === 'nte-arc-research'),
-    );
+    const hasTopPlugin =
+      getPluginHardCap(pool) !== undefined ||
+      activePoolPlugins(pool).some((p) => p.id === 'ef-arsenal');
     const fromPity = pool.pityRules.map((r) => r.rarity);
     if (fromPity.length) {
       return [...new Set([...(hasTopPlugin ? [topR] : []), ...fromPity])].sort((a, b) => b - a);
@@ -862,13 +869,7 @@ export function AnalyticsView() {
               onClick={() => setSubView('curve')}
             >
               <TrendingUp size={14} style={{ verticalAlign: '-2px', marginRight: 5 }} />
-              {pool.plugins?.some(
-                (p) =>
-                  p.enabled !== false &&
-                  (p.id === 'sp-non-reset-pity' || (p.id === 'nte-board-pity' && Boolean(p.options?.guaranteedUp))),
-              )
-                ? '下个限定出货曲线'
-                : '下一金出货曲线（含歪）'}
+              {isGuaranteedUpCurve(pool) ? '下个限定出货曲线' : '下一金出货曲线（含歪）'}
             </button>
           </div>
 
@@ -926,15 +927,8 @@ export function AnalyticsView() {
         ) : (
           <>
             <p className="muted small-text" style={{ marginBottom: 10 }}>
-              精确计算距离下一次出「{curve.label}」
-              {pool.plugins?.some(
-                (p) =>
-                  p.enabled !== false &&
-                  (p.id === 'sp-non-reset-pity' || (p.id === 'nte-board-pity' && Boolean(p.options?.guaranteedUp))),
-              )
-                ? ''
-                : '（不论是否歪）'}
-              还需多少{curve.unitLabel || unitLabel}。
+              精确计算距离下一次出「{curve.label}」{isGuaranteedUpCurve(pool) ? '' : '（不论是否歪）'}还需多少
+              {curve.unitLabel || unitLabel}。
             </p>
             <div className="curve-kpi-grid">
               <div className="kpi-box">
@@ -969,15 +963,9 @@ export function AnalyticsView() {
             </div>
             <TierCurveChart
               curve={curve}
-              softStartAt={(() => {
-                const ruleSoft = pool.pityRules.find((r) => r.rarity === curveRarity)?.softStartAt;
-                if (ruleSoft !== undefined) return ruleSoft;
-                const sp = (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'sp-non-reset-pity');
-                if (typeof sp?.options?.softStartAt === 'number') return sp.options.softStartAt;
-                const nte = (pool.plugins || []).find((p) => p.enabled !== false && p.id === 'nte-board-pity');
-                if (typeof nte?.options?.transformAt === 'number') return nte.options.transformAt;
-                return undefined;
-              })()}
+              softStartAt={
+                pool.pityRules.find((r) => r.rarity === curveRarity)?.softStartAt ?? getPluginSoftStart(pool)
+              }
             />
           </>
         )}

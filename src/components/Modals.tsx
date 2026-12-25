@@ -16,7 +16,7 @@ import type { BannerConfig, BannerPack, EngineState, ItemDef, PullResult } from 
 import { integer, percent, rarityColor } from '../utils/format';
 import { ItemCard } from './ItemCard';
 
-export function Modal({
+function Modal({
   title,
   subtitle,
   onClose,

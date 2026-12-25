@@ -13,18 +13,12 @@ import { gamePacks } from './games';
 
 export { gamePacks } from './games';
 
-/** 正式游戏卡包放在最前，早期原创实验室与机制参考模板保留兼容。 */
-export const builtinPacks: BannerPack[] = [
+/** 单测夹具集合：8 款正式游戏卡包 + 原创实验室与机制参考模板（不进入生产包）。 */
+export const allBuiltinPacks: BannerPack[] = [
   ...gamePacks,
   labPack,
   ...referencePacks,
 ];
-
-export const allBuiltinPacks: BannerPack[] = builtinPacks;
-
-export function getBuiltinPack(id: string): BannerPack | undefined {
-  return builtinPacks.find((pack) => pack.id === id);
-}
 
 export {
   referencePacks,

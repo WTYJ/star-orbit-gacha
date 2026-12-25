@@ -7,7 +7,7 @@ const scopeSchema = z.enum(['banner', 'carryGroup']);
 const imageFitSchema = z.enum(['contain', 'cover-right', 'cover-center', 'cover-top']);
 const poolCategorySchema = z.enum(['limited', 'weapon', 'collab', 'standard', 'newbie', 'special']);
 
-export const bannerPackSchema = z.object({
+const bannerPackSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   shortTitle: z.string().min(1),

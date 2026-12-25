@@ -1,6 +1,7 @@
 import { ArrowRight, BookOpen, Cpu, ExternalLink, HardDrive, Layers, ShieldCheck, Sparkles, Tag } from 'lucide-react';
 import { GAME_MANIFEST } from '../presets/registry';
 import { useGachaStore } from '../state/GachaStore';
+import { BrandMark } from './BrandMark';
 
 const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';
 const DATA_VERSION_DATE = '2026-12-25';
@@ -17,20 +18,7 @@ export function AboutView() {
         <div className="about-hero-main">
           <div className="about-brand-row">
             <div className="about-brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 40 40">
-                <circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-                <ellipse
-                  cx="20"
-                  cy="20"
-                  rx="18"
-                  ry="6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  transform="rotate(-28 20 20)"
-                />
-                <circle cx="33" cy="12" r="2.5" fill="#f6c453" />
-              </svg>
+              <BrandMark />
             </div>
             <div>
               <div className="about-title-line">

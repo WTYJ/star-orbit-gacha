@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ChevronDown, Sparkles, Trash2 } from 'lucide-react';
+import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { useGachaStore } from '../../state/GachaStore';
 
 export function GameSwitcherPopover() {
@@ -12,24 +13,8 @@ export function GameSwitcherPopover() {
   } = useGachaStore();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismissableLayer(wrapRef, open, close);
 
   const activeEntry = packManifest.find((p) => p.id === activePackId);
   const gameEntries = packManifest.filter((p) => p.kind === 'game');
