@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:packs": "node scripts/validate_packs.mjs"
+    "validate:packs": "node scripts/validate_packs.mjs",
+    "app:start": "./start.sh",
+    "app:stop": "./stop.sh",
+    "app:status": "./scripts/server.sh status",
+    "app:restart": "./scripts/server.sh restart"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

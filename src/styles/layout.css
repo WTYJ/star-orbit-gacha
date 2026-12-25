@@ -64,6 +64,7 @@
 }
 
 .header-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; min-width: 112px; }
+.shutdown-confirm-group { display: inline-flex; align-items: center; gap: 6px; }
 
 .page-container {
   width: 100%;
@@ -234,7 +235,8 @@
 
 @media (max-width: 640px) {
   .app-header { padding: 8px 12px; gap: 8px; }
-  .brand-block span, .header-actions { display: none; }
+  .brand-block span, .hide-on-mobile { display: none; }
+  .header-actions { min-width: auto; }
   .main-nav {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

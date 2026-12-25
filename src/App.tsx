@@ -1,4 +1,5 @@
-import { BarChart3, BookOpen, Download, SlidersHorizontal, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { BarChart3, BookOpen, Download, Power, SlidersHorizontal, Sparkles } from 'lucide-react';
 import { AnalyticsView } from './components/AnalyticsView';
 import { ResearchView } from './components/ResearchView';
 import { SimulatorView } from './components/SimulatorView';
@@ -6,8 +7,45 @@ import { WorkshopView } from './components/WorkshopView';
 import { useGachaStore } from './state/GachaStore';
 import { downloadJson } from './storage';
 
+const LOCAL_CONTROL_ENABLED = typeof __GACHA_LOCAL_CONTROL__ !== 'undefined' && __GACHA_LOCAL_CONTROL__;
+
 export function App() {
-  const { tab, setTab, activePack, isPackLoading, loadError, toast } = useGachaStore();
+  const { tab, setTab, activePack, isPackLoading, loadError, toast, notify } = useGachaStore();
+  const [confirmShutdown, setConfirmShutdown] = useState(false);
+  const [shuttingDown, setShuttingDown] = useState(false);
+  const [serverStopped, setServerStopped] = useState(false);
+
+  const handleShutdownServer = async () => {
+    setShuttingDown(true);
+    try {
+      const res = await fetch('/__local/shutdown', { method: 'POST' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setServerStopped(true);
+    } catch {
+      // 若服务已迅速退出导致连接断开，同样视为退出成功
+      setServerStopped(true);
+    } finally {
+      setShuttingDown(false);
+      setConfirmShutdown(false);
+    }
+  };
+
+  if (serverStopped) {
+    return (
+      <div className="error-boundary-shell">
+        <div className="error-boundary-card panel-card">
+          <Power size={34} style={{ color: '#67e3ad', marginBottom: 10 }} />
+          <h1>本地服务已安全关闭</h1>
+          <p className="muted">
+            你的抽卡记录、保底进度与自定义卡包均已保存在当前浏览器本地，现在可以直接关闭此标签页。
+          </p>
+          <p className="muted small-text" style={{ marginBottom: 0 }}>
+            下次使用时，双击项目目录中的「一键启动.command」或在终端运行 <code>./start.sh</code> 即可重新启动。
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="app-shell">
@@ -52,13 +90,44 @@ export function App() {
 
         <div className="header-actions">
           <button
-            className="button ghost small"
+            className="button ghost small hide-on-mobile"
             disabled={!activePack}
             onClick={() => activePack && downloadJson(`${activePack.shortTitle}-pack.json`, activePack)}
             title="导出当前生效的完整规则配置"
           >
             <Download size={14} /> 导出规则
           </button>
+
+          {LOCAL_CONTROL_ENABLED &&
+            (confirmShutdown ? (
+              <div className="shutdown-confirm-group">
+                <button
+                  className="button danger small"
+                  disabled={shuttingDown}
+                  onClick={handleShutdownServer}
+                >
+                  {shuttingDown ? '退出中…' : '确认退出'}
+                </button>
+                <button
+                  className="button ghost small"
+                  disabled={shuttingDown}
+                  onClick={() => {
+                    setConfirmShutdown(false);
+                    notify('已取消退出');
+                  }}
+                >
+                  取消
+                </button>
+              </div>
+            ) : (
+              <button
+                className="button danger-ghost small"
+                onClick={() => setConfirmShutdown(true)}
+                title="一键关闭本地后台服务"
+              >
+                <Power size={14} /> 退出服务
+              </button>
+            ))}
         </div>
       </header>
 
