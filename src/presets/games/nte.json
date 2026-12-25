@@ -1,0 +1,437 @@
+{
+  "id": "game-nte",
+  "title": "异环 · 斯卡布罗集市卡包",
+  "shortTitle": "异环",
+  "gameShortName": "异环",
+  "gameLabel": "异环 · 斯卡布罗集市与弧盘研募",
+  "kind": "game",
+  "description": "依据《异环》（Neverness to Everness）2026 公测官方规则建模：斯卡布罗集市限定角色池 S 级 100% 不歪、70 抽触发棋盘变格（0.99% → 19.59%）且 90 抽硬保底（综合 1.88%）；弧盘研募计划 60 抽保 S、80 抽必出当期 UP（综合 4.19%）；常驻「世间奇遇」前 5 次十连 8 折且累计 50 抽自选 S 角色。",
+  "themeColor": "#ff4d7d",
+  "updatedAt": "2026-12-25",
+  "assumptionNote": "角色棋盘 0.99% 基准 / 第 71–89 抽变格 19.59% / 90 抽硬保底（综合 1.88%）与弧盘研募 3% 基础 / 60 保 S / 80 必出 UP（综合 4.19%）均对齐 2026 公测官方公示；大富翁特殊格子额外赠抽未纳入保守估算，可在自定义规则中微调。",
+  "sources": [
+    { "title": "异环官网（完美世界 Hotta Studio 公测主站）", "url": "https://yh.wanmei.com/", "kind": "official" },
+    { "title": "异环 BWIKI 图鉴（角色头像与弧盘 3D 图标）", "url": "https://wiki.biligame.com/yh/%E8%A7%92%E8%89%B2%E5%9B%BE%E9%AA%8C", "kind": "reference" }
+  ],
+  "currencies": [
+    {
+      "id": "annulith",
+      "name": "环石",
+      "symbol": "◈",
+      "color": "#f472b6",
+      "description": "通用抽卡货币，160 环石 = 1 枚骰子 / 1 把三重钥匙"
+    },
+    {
+      "id": "solidDice",
+      "name": "质实骰子",
+      "symbol": "⚄",
+      "color": "#f6c453",
+      "description": "限定角色棋盘专用骰子（100% 不歪）"
+    },
+    {
+      "id": "fabricatedDice",
+      "name": "捏造骰子",
+      "symbol": "⚃",
+      "color": "#60a5fa",
+      "description": "常驻棋盘「世间奇遇」专用骰子"
+    },
+    {
+      "id": "tripleKey",
+      "name": "三重钥匙",
+      "symbol": "⚷",
+      "color": "#c084fc",
+      "description": "弧盘研募计划专用钥匙，10 把开启一次限定特刊十连"
+    },
+    {
+      "id": "lostPiece",
+      "name": "失纬棋子",
+      "symbol": "♛",
+      "color": "#fbbf24",
+      "description": "高阶副产物，可兑换骰子与角色心像"
+    },
+    {
+      "id": "rosemaryPiece",
+      "name": "迷迭棋子",
+      "symbol": "♟",
+      "color": "#94a3b8",
+      "description": "基础副产物，可兑换骰子与三重钥匙"
+    }
+  ],
+  "initialWallet": {
+    "annulith": 25600,
+    "solidDice": 20,
+    "fabricatedDice": 40,
+    "tripleKey": 20,
+    "lostPiece": 0,
+    "rosemaryPiece": 0
+  },
+  "exchangeRules": [
+    {
+      "id": "nte-ex-solid",
+      "from": "annulith",
+      "to": "solidDice",
+      "fromAmount": 160,
+      "toAmount": 1,
+      "label": "160 环石 → 1 质实骰子"
+    },
+    {
+      "id": "nte-ex-fab",
+      "from": "annulith",
+      "to": "fabricatedDice",
+      "fromAmount": 160,
+      "toAmount": 1,
+      "label": "160 环石 → 1 捏造骰子"
+    },
+    {
+      "id": "nte-ex-key",
+      "from": "annulith",
+      "to": "tripleKey",
+      "fromAmount": 160,
+      "toAmount": 1,
+      "label": "160 环石 → 1 三重钥匙"
+    }
+  ],
+  "pricing": {
+    "currencyId": "annulith",
+    "perPull": 160
+  },
+  "items": [
+    { "id": "nte-c5-nanally", "name": "娜娜莉", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": true, "accent": "#ff4d7d", "subtitle": "灵 · 主力输出 · 追加攻击", "imageUrl": "https://patchwiki.biligame.com/images/yh/c/c3/8oir3jfn584h0zh775iql0bohfc56tt.png" },
+    { "id": "nte-c5-xun", "name": "浔", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": true, "accent": "#f6c453", "subtitle": "光 · 爆发输出 · 输出增益", "imageUrl": "https://patchwiki.biligame.com/images/yh/0/09/rah39z9oyzcnovtf74rt298siv83f3j.png" },
+    { "id": "nte-c5-requiem", "name": "安魂曲", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": true, "accent": "#c084fc", "subtitle": "暗 · 主力输出 · 持续伤害", "imageUrl": "https://patchwiki.biligame.com/images/yh/d/d6/svbtyw3lo908ztuwz6ffh4ab2vyqfnr.png" },
+    { "id": "nte-c5-zhenhong", "name": "真红", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": true, "accent": "#fb7185", "subtitle": "光 · 主力输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/6/6b/00kckgzwda4q0ffsssvs19vxdnb5vs9.png" },
+
+    { "id": "nte-c5-baizang", "name": "白藏", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "咒 · 输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/0/0d/chndpw06zj4h1ab9hpylm07ui2kxm97.png" },
+    { "id": "nte-c5-hathor", "name": "哈索尔", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#fb923c", "subtitle": "相 · 爆发输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/1/15/snlmvqbdclan312cg4hqko1r6gzjqea.png" },
+    { "id": "nte-c5-zaowu", "name": "早雾", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "咒 · 控制 · 输出增益", "imageUrl": "https://patchwiki.biligame.com/images/yh/f/fc/emv8y40kj53273nwimccilvvqnk37t7.png" },
+    { "id": "nte-c5-fadia", "name": "法帝娅", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#f472b6", "subtitle": "魂 · 生存 · 伤害分摊", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b9/ech2yrngjpf4hcynz4bzmfma179j5mk.png" },
+    { "id": "nte-c5-jiuyuan", "name": "九原", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#60a5fa", "subtitle": "灵 · 爆发输出 · 控制", "imageUrl": "https://patchwiki.biligame.com/images/yh/a/aa/r81bdrgl44rc8c0stchwube8gokl6za.png" },
+    { "id": "nte-c5-daffodil", "name": "达芙蒂尔", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#e879f9", "subtitle": "暗 · 爆发输出 · 倾陷增益", "imageUrl": "https://patchwiki.biligame.com/images/yh/5/57/8cyvizzuzjvnqpofikrd5641293e2jc.png" },
+    { "id": "nte-c5-xiaozhi", "name": "小吱", "rarity": 5, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#facc15", "subtitle": "光 · 主力输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/3/35/ipme2ponysrtq62cs0p1yl1aw9z0h8t.png" },
+
+    { "id": "nte-c4-bohe", "name": "薄荷", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#34d399", "subtitle": "灵 · 主力输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/0/0a/7t6vp54molwgulzn9005d9fgfblp0t1.png" },
+    { "id": "nte-c4-yi", "name": "翳", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "相 · 主力输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/6/63/fuod207lk311swr0sjx9wffyn08ky37.png" },
+    { "id": "nte-c4-adler", "name": "阿德勒", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#94a3b8", "subtitle": "咒 · 护盾 · 持续伤害", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b6/74a8avaslusbu49c9kekaktt70bw9gk.png" },
+    { "id": "nte-c4-hania", "name": "哈尼娅", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "暗 · 输出增益", "imageUrl": "https://patchwiki.biligame.com/images/yh/d/dc/02osd16ivxwlz43vvaogtv3p2zk8gkx.png" },
+    { "id": "nte-c4-edgar", "name": "埃德嘉", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#facc15", "subtitle": "光 · 生存 · 治疗", "imageUrl": "https://patchwiki.biligame.com/images/yh/c/ce/9cd29mhpdmhgk2j5e9ivdrk7ysjtf53.png" },
+    { "id": "nte-c4-haiyue", "name": "海月", "rarity": 4, "category": "character", "categoryLabel": "角色", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "魂 · 主力输出", "imageUrl": "https://patchwiki.biligame.com/images/yh/d/d9/0j6ozyw5v22iszr8m3jpgyhqigod7bk.png" },
+
+    { "id": "nte-w5-yubeibei", "name": "预备备", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": true, "accent": "#ff4d7d", "subtitle": "「司令虎符」· 娜娜莉专属弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/2/28/bkdjmc85yme2h0yzi8vnprgsdf5y5ze.png" },
+    { "id": "nte-w5-outoftime", "name": "行进于时间之外", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": true, "accent": "#f6c453", "subtitle": "「时间之外的时间」· 浔专属弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b9/47xo2qx1t42bth92c63tt74c018bttp.png" },
+    { "id": "nte-w5-lastrose", "name": "「最后一朵玫瑰」", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": true, "accent": "#c084fc", "subtitle": "「落拓玫瑰」· 安魂曲专属弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/0/04/mxoe0boudevmkd5my3qqf72eb1oyugf.png" },
+    { "id": "nte-w5-yanhun", "name": "焰魂狂飙", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#fb923c", "subtitle": "「无首铁驭」· 常驻 S 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/8/83/lss4m5imozuq75fi978i9tjiq7qwr33.png" },
+    { "id": "nte-w5-darkbook", "name": "漆黑青春妄想", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "「黑之书」· 常驻 S 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/1/1c/55iqg8aryr4cr0x49nbey1ce5p4v1id.png" },
+    { "id": "nte-w5-dayoff", "name": "休息日", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#60a5fa", "subtitle": "「日蚀」· 常驻 S 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/4/42/evyexhb94t2ea4k64rv43e5cluvfesx.png" },
+    { "id": "nte-w5-gooddog", "name": "好狗狗走四方", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#38bdf8", "subtitle": "「墨菲克斯」· 常驻 S 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/3/33/nwtp0ltxzeqi9ey0bbcbkywnyi2xb7m.png" },
+    { "id": "nte-w5-teaparty", "name": "茶花会", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#f472b6", "subtitle": "「静默庭园」· 常驻 S 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b9/h7iq14tui5l0jd2muzvha7ci2pb6k0y.png" },
+    { "id": "nte-w5-galaxy", "name": "「银河暂留」", "rarity": 5, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "「水星图」· 常驻 S 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/e/e9/2vuornv6vbqymboqefu513bnr16ufox.png" },
+
+    { "id": "nte-w4-encounter", "name": "该死的邂逅", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "「团三郎」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/7/7e/06yin7srikbs71ehrikp3p86grebgvl.png" },
+    { "id": "nte-w4-forgotten", "name": "被遗忘者", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "「无画框」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/7/78/p3h8uwjazpj5zr5nhgj53f8xjbtvvjf.png" },
+    { "id": "nte-w4-drawblade", "name": "拔刀", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "「血染妖刀」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/6/68/bxoh5jwaukrqvyb23g19om72gndvdgc.png" },
+    { "id": "nte-w4-intime", "name": "终有时", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "「起潮洄天」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b1/arjdxmulcvl5qe68ngbuux2210j9598.png" },
+    { "id": "nte-w4-timethief", "name": "时间大盗", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "「撬撬」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b5/62ck57nb10b6us31i7kq08lo16pv2tf.png" },
+    { "id": "nte-w4-shining", "name": "闪耀的每一天", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "「胶卷-MANISHI」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/b/ba/ffwpf0ubmkacmj5pq0e6txkcdepuvhr.png" },
+    { "id": "nte-w4-foolspring", "name": "愚者种春", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "「夏刑草」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/3/3a/77k4yijxxk3mxcav75y5kopynxlcuom.png" },
+    { "id": "nte-w4-oraora", "name": "欧拉欧拉！", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "「欧拉拳套」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/7/7e/kytv3cwelgx7a87w0ypohyespddb0u9.png" },
+    { "id": "nte-w4-clearair", "name": "开始净空", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "「纸翼战队」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/c/cd/arnepmruqmukun0vhxm5ljm8ab7vksq.png" },
+    { "id": "nte-w4-lightwave", "name": "光波眩晕，迷走狂欢", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#c084fc", "subtitle": "「波普」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/a/a9/0darpi2z8jznp5zt4zirjcqohz9uhfo.png" },
+    { "id": "nte-w4-umbrella", "name": "勿忘伞", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#a78bfa", "subtitle": "「雨人」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/9/96/hmgwiko0u39vxpv7ghun7t5sfwaa422.png" },
+    { "id": "nte-w4-watchhead", "name": "当心头顶", "rarity": 4, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "accent": "#818cf8", "subtitle": "「诡面筝」· A 级弧盘", "imageUrl": "https://patchwiki.biligame.com/images/yh/a/a8/1lw5smrcvf6d5rni180bafwcc8xoyqt.png" },
+
+    { "id": "nte-w3-edm", "name": "「电音」狂欢", "rarity": 3, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "imageUrl": "https://patchwiki.biligame.com/images/yh/3/36/hej7gcwefumxi7jfbvgaryirrb43mjh.png" },
+    { "id": "nte-w3-firststep", "name": "成功的第一步", "rarity": 3, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "imageUrl": "https://patchwiki.biligame.com/images/yh/c/cc/k27ciq7smtr3lygwesy6raag3sqvkqw.png" },
+    { "id": "nte-w3-danger", "name": "危险游戏", "rarity": 3, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "imageUrl": "https://patchwiki.biligame.com/images/yh/b/bc/noa67hr5ck3eg17dctrhv85j3vva9sc.png" },
+    { "id": "nte-w3-smile", "name": "笑口常开", "rarity": 3, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "imageUrl": "https://patchwiki.biligame.com/images/yh/2/2e/fpr2nkw7s0joc5gtxgee49p9e0q8yhk.png" },
+    { "id": "nte-w3-we", "name": "「我们。」", "rarity": 3, "category": "weapon", "categoryLabel": "弧盘", "weight": 1, "limited": false, "imageUrl": "https://patchwiki.biligame.com/images/yh/b/b1/0xwtff05rxv0vmzu10w1fs17ijsph9b.png" }
+  ],
+  "defaultPoolId": "nte-limited-nanally",
+  "pools": [
+    {
+      "id": "nte-limited-nanally",
+      "name": "王牌一代目（UP 娜娜莉）",
+      "subtitle": "斯卡布罗集市限定棋盘 · S 级 100% 不歪 · 70 抽变格 19.59% · 90 抽硬保底",
+      "tagline": "100% 不歪 · 70 抽变格 · 90 抽必出 UP",
+      "accent": "#ff4d7d",
+      "poolCategory": "limited",
+      "pullActionLabel": "掷骰",
+      "carryGroup": "nte-limited-char",
+      "rarityLabels": { "5": "S级", "4": "A级", "3": "B级" },
+      "itemIds": [
+        "nte-c5-nanally",
+        "nte-c4-bohe", "nte-c4-yi", "nte-c4-adler", "nte-c4-hania", "nte-c4-edgar", "nte-c4-haiyue",
+        "nte-w4-encounter", "nte-w4-forgotten", "nte-w4-drawblade", "nte-w4-intime",
+        "nte-w4-timethief", "nte-w4-shining", "nte-w4-foolspring", "nte-w4-oraora",
+        "nte-w3-edm", "nte-w3-firststep", "nte-w3-danger", "nte-w3-smile", "nte-w3-we"
+      ],
+      "baseRates": { "5": 0.0099, "4": 0.06, "3": 0.9301 },
+      "officialReferenceRates": {
+        "5": { "base": 0.0099, "consolidated": 0.0188 },
+        "4": { "base": 0.06, "consolidated": 0.13 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "nte-limited-char" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["nte-c5-nanally"], "chance": 1, "guaranteeEnabled": false },
+        { "rarity": 4, "upItemIds": ["nte-c4-bohe", "nte-c4-yi", "nte-c4-adler"], "chance": 0.5, "guaranteeEnabled": true, "guaranteeScope": "carryGroup" }
+      ],
+      "cost": { "single": { "solidDice": 1 }, "ten": { "solidDice": 10 } },
+      "rewardRules": [
+        { "id": "nte-lim-rosemary", "minRarity": 3, "give": { "rosemaryPiece": 10 }, "label": "每次掷骰：迷迭棋子 ×10" },
+        { "id": "nte-lim-lost", "rarity": 5, "ownedBeforeMin": 1, "give": { "lostPiece": 25 }, "label": "重复 S 角色：失纬棋子 ×25" }
+      ],
+      "pricingEquivalent": { "currencyId": "annulith", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "nte-board-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "baseRate": 0.0099,
+            "transformAt": 71,
+            "transformRate": 0.1959,
+            "hardLimit": 90,
+            "guaranteedUp": true
+          }
+        }
+      ],
+      "notes": [
+        "【100% 不歪】限定角色棋盘抽出的 S 级角色必定为当期限定 UP「娜娜莉」，不存在 50/50 歪常驻。",
+        "【70 抽棋盘变格】第 1–70 抽基准棋盘单抽 S 级概率 0.99%；连续 70 抽未出后触发变格棋盘，第 71–89 抽单抽跃升至 19.59%，第 90 抽 100% 硬保底（官方综合 1.88%，均值约 53.2 抽）。",
+        "【跨期继承】所有限定角色棋盘（王牌一代目 / 时序流转 / 落拓玫瑰）共享 70 变格与 90 抽硬保底计数。"
+      ]
+    },
+    {
+      "id": "nte-arc-nanally",
+      "name": "虎符特别研募（UP 预备备 · 专武）",
+      "subtitle": "弧盘研募计划 · 仅限十连 · 60 抽保 S · 80 抽必得当期限定弧盘",
+      "tagline": "3% 基础 S · 60 保 S · 80 必出专武",
+      "accent": "#c084fc",
+      "poolCategory": "weapon",
+      "pullActionLabel": "研募",
+      "carryGroup": "nte-limited-arc",
+      "rarityLabels": { "5": "S级", "4": "A级", "3": "B级" },
+      "itemIds": [
+        "nte-w5-yubeibei",
+        "nte-w5-yanhun", "nte-w5-darkbook", "nte-w5-dayoff", "nte-w5-gooddog", "nte-w5-teaparty", "nte-w5-galaxy",
+        "nte-w4-encounter", "nte-w4-forgotten", "nte-w4-drawblade", "nte-w4-intime",
+        "nte-w4-timethief", "nte-w4-shining", "nte-w4-foolspring", "nte-w4-oraora",
+        "nte-w4-clearair", "nte-w4-lightwave", "nte-w4-umbrella", "nte-w4-watchhead",
+        "nte-w3-edm", "nte-w3-firststep", "nte-w3-danger", "nte-w3-smile", "nte-w3-we"
+      ],
+      "baseRates": { "5": 0.03, "4": 0.07, "3": 0.9 },
+      "officialReferenceRates": {
+        "5": { "base": 0.03, "consolidated": 0.0419 },
+        "4": { "base": 0.07 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "nte-limited-arc" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["nte-w5-yubeibei"], "chance": 0.25, "guaranteeEnabled": false }
+      ],
+      "lifecycle": {
+        "allowedBatchSizes": [10]
+      },
+      "cost": { "single": { "tripleKey": 1 }, "ten": { "tripleKey": 10 } },
+      "rewardRules": [
+        { "id": "nte-arc-rosemary", "minRarity": 3, "give": { "rosemaryPiece": 5 }, "label": "每件弧盘：迷迭棋子 ×5" }
+      ],
+      "pricingEquivalent": { "currencyId": "annulith", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "nte-arc-research",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "sHardLimit": 60,
+            "upHardLimit": 80,
+            "upChance": 0.25
+          }
+        }
+      ],
+      "notes": [
+        "【仅限十连】每次开启限定特刊消耗 10 把「三重钥匙」（合 1,600 环石，亦可由方斯/银棋子免费兑换），获得 10 件弧盘且必含 ≥1 件 A 级及以上。",
+        "【60/80 双保底】单件 S 级弧盘基础概率 3%（当期限定占 25%，综合 S 级率约 4.19%）；至多 60 抽（6 次十连）保底任意 S 级弧盘，至多 80 抽（8 次十连）必出当期限定「预备备」。",
+        "【跨期永久继承】所有限定弧盘特刊共享 60 抽 S 保底与 80 抽限定大保底计数；中途歪常驻 S 弧盘不清空 80 抽大保底。"
+      ]
+    },
+    {
+      "id": "nte-limited-xun",
+      "name": "时序流转（UP 浔 · 下半）",
+      "subtitle": "1.0 下半限定棋盘 · 与「王牌一代目」共享 70 变格 / 90 硬保底 · 100% 不歪",
+      "tagline": "跨期继承 · 100% 不歪 · 90 抽必出浔",
+      "accent": "#f6c453",
+      "poolCategory": "limited",
+      "pullActionLabel": "掷骰",
+      "carryGroup": "nte-limited-char",
+      "rarityLabels": { "5": "S级", "4": "A级", "3": "B级" },
+      "itemIds": [
+        "nte-c5-xun",
+        "nte-c4-hania", "nte-c4-edgar", "nte-c4-haiyue", "nte-c4-bohe", "nte-c4-yi", "nte-c4-adler",
+        "nte-w4-encounter", "nte-w4-forgotten", "nte-w4-drawblade", "nte-w4-intime",
+        "nte-w4-timethief", "nte-w4-shining", "nte-w4-foolspring", "nte-w4-oraora",
+        "nte-w3-edm", "nte-w3-firststep", "nte-w3-danger", "nte-w3-smile", "nte-w3-we"
+      ],
+      "baseRates": { "5": 0.0099, "4": 0.06, "3": 0.9301 },
+      "officialReferenceRates": {
+        "5": { "base": 0.0099, "consolidated": 0.0188 },
+        "4": { "base": 0.06, "consolidated": 0.13 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "nte-limited-char" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["nte-c5-xun"], "chance": 1, "guaranteeEnabled": false },
+        { "rarity": 4, "upItemIds": ["nte-c4-hania", "nte-c4-edgar", "nte-c4-haiyue"], "chance": 0.5, "guaranteeEnabled": true, "guaranteeScope": "carryGroup" }
+      ],
+      "cost": { "single": { "solidDice": 1 }, "ten": { "solidDice": 10 } },
+      "rewardRules": [
+        { "id": "nte-xun-rosemary", "minRarity": 3, "give": { "rosemaryPiece": 10 }, "label": "每次掷骰：迷迭棋子 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "annulith", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "nte-board-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "baseRate": 0.0099,
+            "transformAt": 71,
+            "transformRate": 0.1959,
+            "hardLimit": 90,
+            "guaranteedUp": true
+          }
+        }
+      ],
+      "notes": [
+        "1.0 下半限定角色棋盘（UP 浔），与「王牌一代目」共享 70 抽变格与 90 抽硬保底计数，S 级 100% 不歪。"
+      ]
+    },
+    {
+      "id": "nte-limited-requiem",
+      "name": "落拓玫瑰（UP 安魂曲 · 1.1）",
+      "subtitle": "1.1 限定角色棋盘 · 同组共享保底 · S 级 100% 不歪",
+      "tagline": "跨期继承 · 100% 不歪 · 90 抽必出安魂曲",
+      "accent": "#a855f7",
+      "poolCategory": "limited",
+      "pullActionLabel": "掷骰",
+      "carryGroup": "nte-limited-char",
+      "rarityLabels": { "5": "S级", "4": "A级", "3": "B级" },
+      "itemIds": [
+        "nte-c5-requiem",
+        "nte-c4-hania", "nte-c4-adler", "nte-c4-yi", "nte-c4-bohe", "nte-c4-edgar", "nte-c4-haiyue",
+        "nte-w4-encounter", "nte-w4-forgotten", "nte-w4-drawblade", "nte-w4-intime",
+        "nte-w4-timethief", "nte-w4-shining", "nte-w4-foolspring", "nte-w4-oraora",
+        "nte-w3-edm", "nte-w3-firststep", "nte-w3-danger", "nte-w3-smile", "nte-w3-we"
+      ],
+      "baseRates": { "5": 0.0099, "4": 0.06, "3": 0.9301 },
+      "officialReferenceRates": {
+        "5": { "base": 0.0099, "consolidated": 0.0188 },
+        "4": { "base": 0.06, "consolidated": 0.13 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "nte-limited-char" }
+      ],
+      "featuredRules": [
+        { "rarity": 5, "upItemIds": ["nte-c5-requiem"], "chance": 1, "guaranteeEnabled": false },
+        { "rarity": 4, "upItemIds": ["nte-c4-hania", "nte-c4-adler", "nte-c4-yi"], "chance": 0.5, "guaranteeEnabled": true, "guaranteeScope": "carryGroup" }
+      ],
+      "cost": { "single": { "solidDice": 1 }, "ten": { "solidDice": 10 } },
+      "rewardRules": [
+        { "id": "nte-req-rosemary", "minRarity": 3, "give": { "rosemaryPiece": 10 }, "label": "每次掷骰：迷迭棋子 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "annulith", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "nte-board-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "baseRate": 0.0099,
+            "transformAt": 71,
+            "transformRate": 0.1959,
+            "hardLimit": 90,
+            "guaranteedUp": true
+          }
+        }
+      ],
+      "notes": [
+        "1.1 限定角色棋盘（UP 安魂曲），与所有限定角色棋盘共享 70 变格 / 90 硬保底进度，出金 100% 必得安魂曲。"
+      ]
+    },
+    {
+      "id": "nte-standard",
+      "name": "世间奇遇（常驻棋盘 · 50 抽自选 S）",
+      "subtitle": "前 5 次十连 8 折（8 捏造骰子）· 累计 50 抽自选常驻 S · 70 变格 90 保底",
+      "tagline": "前 5 十连 8 折 · 50 抽自选 S · 90 抽保底",
+      "accent": "#60a5fa",
+      "poolCategory": "standard",
+      "pullActionLabel": "掷骰",
+      "carryGroup": "nte-standard-char",
+      "rarityLabels": { "5": "S级", "4": "A级", "3": "B级" },
+      "itemIds": [
+        "nte-c5-baizang", "nte-c5-hathor", "nte-c5-zaowu", "nte-c5-fadia", "nte-c5-jiuyuan", "nte-c5-daffodil", "nte-c5-xiaozhi",
+        "nte-c4-bohe", "nte-c4-yi", "nte-c4-adler", "nte-c4-hania", "nte-c4-edgar", "nte-c4-haiyue",
+        "nte-w4-encounter", "nte-w4-forgotten", "nte-w4-drawblade", "nte-w4-intime",
+        "nte-w4-timethief", "nte-w4-shining", "nte-w4-foolspring", "nte-w4-oraora",
+        "nte-w3-edm", "nte-w3-firststep", "nte-w3-danger", "nte-w3-smile", "nte-w3-we"
+      ],
+      "baseRates": { "5": 0.0099, "4": 0.06, "3": 0.9301 },
+      "officialReferenceRates": {
+        "5": { "base": 0.0099, "consolidated": 0.0188 },
+        "4": { "base": 0.06, "consolidated": 0.13 }
+      },
+      "pityRules": [
+        { "rarity": 4, "hardLimit": 10, "carryGroup": "nte-standard-char" }
+      ],
+      "featuredRules": [],
+      "tenPullDiscount": {
+        "currencyId": "fabricatedDice",
+        "count": 5,
+        "costPerTen": 8,
+        "scope": "banner"
+      },
+      "milestones": [
+        {
+          "id": "nte-std-50-pick",
+          "at": 50,
+          "scope": "banner",
+          "label": "世间奇遇（累计 50 抽自选 1 名常驻 S 级角色）",
+          "rewardRarity": 5,
+          "rewardCategory": "character"
+        }
+      ],
+      "cost": { "single": { "fabricatedDice": 1 }, "ten": { "fabricatedDice": 10 } },
+      "rewardRules": [
+        { "id": "nte-std-rosemary", "minRarity": 3, "give": { "rosemaryPiece": 10 }, "label": "每次掷骰：迷迭棋子 ×10" }
+      ],
+      "pricingEquivalent": { "currencyId": "annulith", "perUnit": 160 },
+      "plugins": [
+        {
+          "id": "nte-board-pity",
+          "enabled": true,
+          "scope": "carryGroup",
+          "options": {
+            "rarity": 5,
+            "baseRate": 0.0099,
+            "transformAt": 71,
+            "transformRate": 0.1959,
+            "hardLimit": 90,
+            "guaranteedUp": false
+          }
+        }
+      ],
+      "notes": [
+        "常驻标准棋盘「世间奇遇」使用「捏造骰子」，前 5 次十连享 8 折优惠（每次仅需 8 枚捏造骰子）。",
+        "首次累计掷骰 50 次可直接从白藏、哈索尔、早雾、法帝娅、九原、达芙蒂尔、小吱 7 名常驻 S 级角色中自选 1 名。",
+        "同样采用 70 抽棋盘变格（0.99% → 19.59%）与 90 抽硬保底机制，与限定角色棋盘计数完全独立。"
+      ]
+    }
+  ]
+}

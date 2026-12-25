@@ -147,6 +147,106 @@ function PluginOptionsEditor({
     );
   }
 
+  if (pluginId === 'nte-board-pity') {
+    const hardLimit = typeof value.hardLimit === 'number' ? value.hardLimit : 90;
+    const transformAt = typeof value.transformAt === 'number' ? value.transformAt : 71;
+    const baseRate = typeof value.baseRate === 'number' ? value.baseRate : 0.0099;
+    const transformRate = typeof value.transformRate === 'number' ? value.transformRate : 0.1959;
+    return (
+      <div className="field-grid-2">
+        <label className="field-block">
+          <span>硬保底抽数</span>
+          <input
+            type="number"
+            min={2}
+            max={500}
+            value={hardLimit}
+            onChange={(e) => onChange({ ...value, hardLimit: Math.max(2, Number(e.target.value) || 90) })}
+          />
+        </label>
+        <label className="field-block">
+          <span>触发变格棋盘起始抽</span>
+          <input
+            type="number"
+            min={2}
+            max={hardLimit}
+            value={transformAt}
+            onChange={(e) => onChange({ ...value, transformAt: Math.max(2, Number(e.target.value) || 71) })}
+          />
+        </label>
+        <label className="field-block">
+          <span>基准棋盘 S 级单抽概率（%）</span>
+          <input
+            type="number"
+            step="0.01"
+            min={0.01}
+            max={100}
+            value={Number((baseRate * 100).toFixed(2))}
+            onChange={(e) =>
+              onChange({ ...value, baseRate: Math.min(1, Math.max(0.0001, (Number(e.target.value) || 0.99) / 100)) })
+            }
+          />
+        </label>
+        <label className="field-block">
+          <span>变格棋盘 S 级单抽概率（%）</span>
+          <input
+            type="number"
+            step="0.1"
+            min={0.1}
+            max={100}
+            value={Number((transformRate * 100).toFixed(2))}
+            onChange={(e) =>
+              onChange({ ...value, transformRate: Math.min(1, Math.max(0.001, (Number(e.target.value) || 19.59) / 100)) })
+            }
+          />
+        </label>
+      </div>
+    );
+  }
+
+  if (pluginId === 'nte-arc-research') {
+    const sHardLimit = typeof value.sHardLimit === 'number' ? value.sHardLimit : 60;
+    const upHardLimit = typeof value.upHardLimit === 'number' ? value.upHardLimit : 80;
+    const upChance = typeof value.upChance === 'number' ? value.upChance : 0.25;
+    return (
+      <div className="field-grid-2">
+        <label className="field-block">
+          <span>S 级弧盘小保底抽数</span>
+          <input
+            type="number"
+            min={10}
+            max={500}
+            value={sHardLimit}
+            onChange={(e) => onChange({ ...value, sHardLimit: Math.max(10, Number(e.target.value) || 60) })}
+          />
+        </label>
+        <label className="field-block">
+          <span>当期限定弧盘大保底抽数</span>
+          <input
+            type="number"
+            min={sHardLimit}
+            max={500}
+            value={upHardLimit}
+            onChange={(e) => onChange({ ...value, upHardLimit: Math.max(sHardLimit, Number(e.target.value) || 80) })}
+          />
+        </label>
+        <label className="field-block">
+          <span>出 S 弧盘时当期 UP 占比（%）</span>
+          <input
+            type="number"
+            step="1"
+            min={1}
+            max={100}
+            value={Number((upChance * 100).toFixed(1))}
+            onChange={(e) =>
+              onChange({ ...value, upChance: Math.min(1, Math.max(0.01, (Number(e.target.value) || 25) / 100)) })
+            }
+          />
+        </label>
+      </div>
+    );
+  }
+
   return (
     <div className="plugin-options-editor">
       <input

@@ -4,6 +4,7 @@ import {
   createInitialState,
   isPoolClosed,
   pityKey,
+  planOperations,
   pullFreeBonus,
   pullMany,
   resetPoolCounters,
@@ -28,10 +29,10 @@ function findPool(pack: BannerPack, id: string): BannerConfig {
   return pool;
 }
 
-describe('七款正式游戏卡包：结构校验、真实物品与图标', () => {
-  it('七个正式游戏包全部通过严格 Schema 与跨字段校验', () => {
+describe('八款正式游戏卡包：结构校验、真实物品与图标', () => {
+  it('八个正式游戏包全部通过严格 Schema 与跨字段校验', () => {
     expect(gamePacks.map((p) => p.gameShortName)).toEqual([
-      '原神', '鸣潮', '崩铁', '绝区零', '明日方舟', '终末地', '白银之城',
+      '原神', '鸣潮', '崩铁', '绝区零', '明日方舟', '终末地', '白银之城', '异环',
     ]);
     for (const pack of gamePacks) {
       const res = validateBannerPack(pack);
@@ -676,5 +677,116 @@ describe('白银之城：常驻不重置限定保底、66 抽递增与跨期继�
     expect(out.spent.simulationShot).toBe(40);
     expect(out.results.some((r) => r.rarity === 5)).toBe(true);
     expect(isPoolClosed(stNew, newbie)).toBe(true);
+  });
+});
+
+describe('异环（NTE）：斯卡布罗集市不歪棋盘变格、弧盘研募 60/80 与常驻 50 自选', () => {
+  it('限定棋盘「王牌一代目」100% 不歪、70 抽变格（0.99% → 19.59%）、90 抽硬保底且与「时序流转」共享进度', () => {
+    const pack = findPack('game-nte');
+    const nanally = findPool(pack, 'nte-limited-nanally');
+    const xun = findPool(pack, 'nte-limited-xun');
+
+    // 1. 解析曲线精确对齐官方 0.99% / 19.59% / 1.88% 综合概率与 53.18 均值
+    const curve = computeTierCurve(nanally, createInitialState(pack), 5, false);
+    expect(curve.points.length).toBe(90);
+    expect(curve.guaranteedWithinCap).toBe(true);
+    expect(curve.points[0].targetRate).toBeCloseTo(0.0099, 6);
+    expect(curve.points[69].targetRate).toBeCloseTo(0.0099, 6);
+    expect(curve.points[70].targetRate).toBeCloseTo(0.1959, 6);
+    expect(curve.points[88].targetRate).toBeCloseTo(0.1959, 6);
+    expect(curve.points[89].targetRate).toBe(1);
+    expect(curve.expectedFuturePulls).toBeCloseTo(53.183, 2);
+    expect(1 / curve.expectedFuturePulls).toBeCloseTo(0.0188, 3);
+    expect(curve.quantiles.p50).toBe(70);
+    expect(curve.quantiles.p90).toBe(78);
+
+    // 2. 100% 不歪：连续 500 抽内所有 S 级必为当期 UP 娜娜莉
+    const st = createInitialState(pack);
+    const out = pullMany(pack, nanally, st, 500, new SeededRng('nte-no-5050'), { free: true, recordHistory: false });
+    const sHits = out.results.filter((r) => r.rarity === 5);
+    expect(sHits.length).toBeGreaterThan(5);
+    expect(sHits.every((r) => r.isUp && r.itemId === 'nte-c5-nanally')).toBe(true);
+
+    // 3. 蒙特卡洛 90 抽必达 100%，直方图不超出 90
+    const mc = runMonteCarlo(pack, nanally, {
+      target: { kind: 'item', itemId: 'nte-c5-nanally', copies: 1 },
+      trials: 2000,
+      maxPulls: 180,
+      seed: 'nte-nanally-90',
+      includeLongRun: false,
+    });
+    expect(mc.cdf.find((pt) => pt.units === 90)?.rate).toBe(1);
+    expect(mc.histogram.at(-1)?.end).toBeLessThanOrEqual(90);
+
+    // 4. 跨期继承：在「王牌一代目」垫到 89 抽后切至下半「时序流转」，第 90 抽必出「浔」并归零
+    const carrySt = createInitialState(pack);
+    carrySt.plugins['nte-board::nte-limited-char'] = { boardPity: 89 };
+    const xunMetrics = inspectPoolPlugins(pack, xun, carrySt).metrics;
+    expect(xunMetrics.find((m) => m.id === 'nte-board-pity')?.value).toBe('89');
+    const hit90 = applyPull(pack, xun, carrySt, { next: () => 0.999 }, { recordHistory: false });
+    expect(hit90.rarity).toBe(5);
+    expect(hit90.isUp).toBe(true);
+    expect(hit90.itemId).toBe('nte-c5-xun');
+    expect((carrySt.plugins['nte-board::nte-limited-char'] as { boardPity: number }).boardPity).toBe(0);
+  });
+
+  it('弧盘研募「虎符特别研募」仅限十连、60 抽保 S、80 抽必出 UP 且歪常驻 S 不重置 80 抽大保底', () => {
+    const pack = findPack('game-nte');
+    const arc = findPool(pack, 'nte-arc-nanally');
+    const st = createInitialState(pack);
+
+    // 仅允许十连
+    expect(planOperations(arc, st, 1, 'single')).toEqual([]);
+    expect(planOperations(arc, st, 10, 'ten').length).toBe(1);
+
+    // 第 1 抽强制歪常驻 S（roll1=0.01 < 0.03, roll2=0.95 >= 0.25）→ sinceS 清零、sinceUp 变为 1
+    const seqOff = [0.01, 0.95, 0.1];
+    let iOff = 0;
+    const offHit = applyPull(pack, arc, st, { next: () => seqOff[iOff++] ?? 0.5 }, { recordHistory: false });
+    expect(offHit.rarity).toBe(5);
+    expect(offHit.isUp).toBe(false);
+    expect(offHit.tags).toContain('常驻 S 弧盘不重置 80 抽 UP 保底');
+    const arcBucket = st.plugins['nte-arc::nte-limited-arc'] as { sinceS: number; sinceUp: number };
+    expect(arcBucket.sinceS).toBe(0);
+    expect(arcBucket.sinceUp).toBe(1);
+
+    // 连续非 S 59 抽后，第 60 抽强制出 S 级弧盘
+    const st60 = createInitialState(pack);
+    for (let k = 0; k < 59; k += 1) {
+      const r = applyPull(pack, arc, st60, { next: () => 0.99 }, { recordHistory: false });
+      expect(r.rarity).toBeLessThan(5);
+    }
+    const r60 = applyPull(pack, arc, st60, { next: () => 0.99 }, { recordHistory: false });
+    expect(r60.rarity).toBe(5);
+
+    // 蒙特卡洛 80 抽必达 100%「预备备」，长期综合 S 率对齐官方 4.19%
+    const mc = runMonteCarlo(pack, arc, {
+      target: { kind: 'item', itemId: 'nte-w5-yubeibei', copies: 1 },
+      trials: 2000,
+      maxPulls: 160,
+      seed: 'nte-arc-80',
+      includeLongRun: true,
+    });
+    expect(mc.cdf.find((pt) => pt.units === 80)?.rate).toBe(1);
+    expect(mc.histogram.at(-1)?.end).toBeLessThanOrEqual(80);
+    expect(mc.longRun!.rarityRates['5']).toBeGreaterThan(0.039);
+    expect(mc.longRun!.rarityRates['5']).toBeLessThan(0.045);
+  });
+
+  it('常驻棋盘「世间奇遇」前 5 次十连 8 折（共 40 捏造骰子）且 50 抽解锁常驻 S 自选里程碑', () => {
+    const pack = findPack('game-nte');
+    const std = findPool(pack, 'nte-standard');
+    const st = createInitialState(pack);
+    st.wallet.fabricatedDice = 40;
+    const out = pullMany(pack, std, st, 50, new SeededRng('nte-std-50'), {
+      mode: 'ten',
+      free: false,
+      autoConvert: false,
+      recordHistory: false,
+    });
+    expect(out.completedUnits).toBe(50);
+    expect(out.spent.fabricatedDice).toBe(40);
+    expect(st.poolPulls[std.id]).toBe(50);
+    expect(std.milestones?.[0]?.at).toBe(50);
   });
 });

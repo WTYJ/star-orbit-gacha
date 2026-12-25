@@ -107,6 +107,19 @@ export const GAME_MANIFEST: PackSummary[] = [
     thumbUrl: 'https://patchwiki.biligame.com/images/byzc/1/17/budicy81mwbiz3p8vospkvx17cl3sgs.png',
     thumbFit: 'cover-top',
   },
+  {
+    id: 'game-nte',
+    title: '异环 · 斯卡布罗集市卡包',
+    shortTitle: '异环',
+    gameShortName: '异环',
+    gameLabel: '异环 · 斯卡布罗集市与弧盘研募',
+    kind: 'game',
+    themeColor: '#ff4d7d',
+    poolCount: 5,
+    defaultPoolId: 'nte-limited-nanally',
+    thumbUrl: 'https://patchwiki.biligame.com/images/yh/c/c3/8oir3jfn584h0zh775iql0bohfc56tt.png',
+    thumbFit: 'contain',
+  },
 ];
 
 export const BUILTIN_MANIFEST: PackSummary[] = [...GAME_MANIFEST];
@@ -141,6 +154,7 @@ const loaders: Record<string, () => Promise<BannerPack>> = {
   'game-arknights': async () => (await import('./games/arknights.json')).default as unknown as BannerPack,
   'game-endfield': async () => (await import('./games/endfield.json')).default as unknown as BannerPack,
   'game-silverpalace': async () => (await import('./games/silverpalace.json')).default as unknown as BannerPack,
+  'game-nte': async () => (await import('./games/nte.json')).default as unknown as BannerPack,
 };
 
 export async function loadPackById(id: string, customPacks: BannerPack[]): Promise<BannerPack> {

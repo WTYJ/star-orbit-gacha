@@ -16,6 +16,7 @@ const files = [
   'arknights.json',
   'endfield.json',
   'silverpalace.json',
+  'nte.json',
 ];
 
 let failed = false;

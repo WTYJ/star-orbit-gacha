@@ -7,6 +7,7 @@ import wuwaData from './wuwa.json';
 import arknightsData from './arknights.json';
 import endfieldData from './endfield.json';
 import silverPalaceData from './silverpalace.json';
+import nteData from './nte.json';
 
 export const gamePacks: BannerPack[] = [
   genshinData as unknown as BannerPack,
@@ -16,6 +17,7 @@ export const gamePacks: BannerPack[] = [
   arknightsData as unknown as BannerPack,
   endfieldData as unknown as BannerPack,
   silverPalaceData as unknown as BannerPack,
+  nteData as unknown as BannerPack,
 ];
 
 export const GAME_ORDER_IDS = [
@@ -26,6 +28,7 @@ export const GAME_ORDER_IDS = [
   'game-arknights',
   'game-endfield',
   'game-silverpalace',
+  'game-nte',
 ] as const;
 
 export function isOfficialGamePack(pack: BannerPack): boolean {

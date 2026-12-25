@@ -24,6 +24,8 @@ const sources = [
   { title: '白银之城 BWIKI 图鉴·角色（官方扉页立绘与简中译名）', url: 'https://wiki.biligame.com/byzc/%E5%9B%BE%E9%89%B4%C2%B7%E8%A7%92%E8%89%B2', tag: '公开图鉴' },
   { title: '白银之城 Motive 动机数据库（游戏内 5★/4★/3★ 动机图标）', url: 'https://www.silverpalacebuild.com/motives', tag: '游戏数据同步' },
   { title: '白银之城 TapTap 官方社区（2026-12-19《工作室信笺》概率与 100/80 保底机制详解）', url: 'https://www.taptap.cn/app/751799', tag: '官方公告' },
+  { title: '异环官网（完美世界 Hotta Studio 公测主站与 FAQ）', url: 'https://yh.wanmei.com/', tag: '官方入口' },
+  { title: '异环 BWIKI 图鉴（角色头像与弧盘 3D 图标数据库）', url: 'https://wiki.biligame.com/yh/%E8%A7%92%E8%89%B2%E5%9B%BE%E9%AA%8C', tag: '公开图鉴' },
 ];
 
 const matrixRows = [
@@ -99,6 +101,14 @@ const matrixRows = [
     special: '固定剧目（常驻角色）与固定独白（常驻动机）各为 80 抽保底，固定剧目累计 200 抽送「启幕自荐」5★ 自选；首演剧目（新手池）仅十连且前 5 次 8 折（8 张演绎弹），50 抽必出 5★ 且抽满关池。',
     url: 'https://silverpalace.elementagames.com/zh-cn',
   },
+  {
+    game: '异环 · 斯卡布罗集市（限定/常驻）与弧盘研募计划',
+    rate: '角色棋盘 S 级基础 0.99%（综合 1.88%）、A 级 6%（10 抽保底）；弧盘研募 S 级基础 3.0%（综合 4.19%）、A 级 7%',
+    pity: '角色棋盘采用两段“棋盘变格”：1–70 抽基准 0.99%，连续 70 抽未出后第 71–89 抽跃升至 19.59%，第 90 抽硬保底（限定间跨期继承）；弧盘研募仅限十连，60 抽保任意 S、80 抽必出当期 UP（跨期永久继承）。',
+    up: '限定角色棋盘 S 级 100% 必为当期 UP，绝不歪常驻！弧盘研募出 S 时 25% 为当期限定，中途歪常驻 S 不清空 80 抽限定大保底。',
+    special: '常驻棋盘「世间奇遇」使用捏造骰子，前 5 次十连 8 折（8 骰子）且累计 50 抽直接自选 1 名常驻 S 级角色；限定池使用质实骰子，弧盘池使用三重钥匙（160 环石 = 1 枚/把，钥匙亦可由游戏内方斯/银棋子兑换）。',
+    url: 'https://yh.wanmei.com/',
+  },
 ];
 
 export function ResearchView() {
@@ -132,7 +142,7 @@ export function ResearchView() {
 
       <section className="panel-card research-table-panel">
         <div className="panel-title-row">
-          <div><h2>七款游戏官方规则矩阵（核对日期 2026-12-25）</h2><p>点击右侧「官方出处」打开公告或实时公示入口。模拟器内置的七款正式游戏卡包均已按此矩阵建模并配齐真实角色/武器/动机。</p></div>
+          <div><h2>八款游戏官方规则矩阵（核对日期 2026-12-25）</h2><p>点击右侧「官方出处」打开公告或实时公示入口。模拟器内置的八款正式游戏卡包均已按此矩阵建模并配齐真实角色/武器/动机/弧盘贴图。</p></div>
         </div>
         <div className="table-scroll">
           <table className="data-table research-matrix">
@@ -182,10 +192,10 @@ export function ResearchView() {
         </div>
         <div className="code-map-grid">
           <div><code>src/engine/types.ts &amp; engine.ts</code><span>纯 TS 逐抽状态机、互斥档位分配、前 N 抽保底、包型单位与事务扣费</span></div>
-          <div><code>src/engine/plugins.ts &amp; src/plugins/gameMechanics.ts</code><span>声明式插件契约（含状态 HUD、解析曲线与作用域重置）及七游戏机制实现</span></div>
+          <div><code>src/engine/plugins.ts &amp; src/plugins/gameMechanics.ts</code><span>声明式插件契约（含状态 HUD、解析曲线与作用域重置）及八游戏机制实现</span></div>
           <div><code>src/engine/analytics.ts &amp; src/workers/</code><span>精确解析曲线、Web Worker 蒙特卡洛、CDF 预算反查与 20 万件稳态采样</span></div>
           <div><code>src/engine/validation.ts &amp; scripts/validate_packs.mjs</code><span>Zod Schema + 跨表引用/重复 ID/权重键严格校验与 CLI 自检</span></div>
-          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>七款正式游戏按需懒加载清单与 JSON 卡包</span></div>
+          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>八款正式游戏按需懒加载清单与 JSON 卡包</span></div>
           <div><code>src/state/GachaStore.tsx &amp; src/storage.ts</code><span>统一状态 Store、URL Hash 路由同步、撤销栈与防丢档本地持久化</span></div>
           <div><code>src/components/simulator/ &amp; src/styles/</code><span>高内聚拆分组件、零游戏硬编码 HUD 与模块化 CSS 设计体系</span></div>
           <div><code>docs/RESEARCH.md &amp; ARCHITECTURE.md</code><span>调研出处索引、公式推导与新游戏接入文档</span></div>
@@ -207,7 +217,7 @@ export function ResearchView() {
       </section>
 
       <div className="disclaimer-box">
-        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星、乐元素等厂商无关联。七款正式游戏卡包依据 2026-12-25 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设。抽卡模拟结果不构成消费建议，请理性消费。
+        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星、乐元素、完美世界等厂商无关联。八款正式游戏卡包依据 2026-12-25 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设。抽卡模拟结果不构成消费建议，请理性消费。
       </div>
     </div>
   );
