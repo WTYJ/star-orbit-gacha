@@ -251,38 +251,140 @@
 .kpi-box > small { display: block; font-size: 10px; color: #7f90ad; margin-top: 3px; }
 
 .curve-chart-wrap { border-top: 1px solid var(--border); padding-top: 10px; }
-.chart-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #c5d2e8; margin-bottom: 4px; }
-.chart-legend .muted { font-size: 11px; margin-left: auto; }
+.chart-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.chart-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #c5d2e8; }
+.chart-interact-hint { font-size: 11px; color: var(--muted); }
 .legend-line, .legend-bar { display: inline-block; vertical-align: middle; margin-right: 5px; }
 .legend-line { width: 18px; height: 3px; border-radius: 3px; }
 .legend-line.cyan { background: var(--cyan); }
 .legend-bar { width: 10px; height: 10px; border-radius: 2px; background: var(--gold); opacity: 0.78; }
 .chart-canvas-relative { position: relative; }
-.curve-svg, .hist-svg { width: 100%; display: block; cursor: crosshair; }
-.chart-tooltip {
+.curve-svg, .hist-svg { width: 100%; display: block; cursor: crosshair; user-select: none; }
+
+/* 随鼠标精准定位且不越界、不遮挡柱条的富信息浮窗 */
+.chart-floating-tooltip {
   position: absolute;
-  right: 14px;
-  top: 12px;
   pointer-events: none;
-  background: rgba(8, 14, 25, 0.96);
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 8px 11px;
+  width: min(232px, calc(100% - 12px));
+  background: rgba(8, 15, 28, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 216, 255, 0.36);
+  border-radius: 11px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+  z-index: 12;
+  transition: left 0.06s linear, top 0.06s linear;
+}
+
+.tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.tooltip-head strong { font-size: 13px; color: #ffffff; }
+.tooltip-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 99px;
+}
+.tooltip-badge.ok { background: rgba(103, 227, 173, 0.18); color: #8ff4c7; }
+.tooltip-badge.over { background: rgba(255, 119, 137, 0.18); color: #ffacb8; }
+.tooltip-badge.soft { background: rgba(196, 181, 253, 0.2); color: #d8ccff; }
+.tooltip-badge.neutral { background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+
+.tooltip-primary-stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: #b7c8e4;
+}
+.tooltip-primary-stat strong {
+  font-size: 18px;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.tooltip-mini-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin: 5px 0 8px;
+}
+.tooltip-mini-bar > div {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #63d8ff, #67e3ad);
+}
+
+.tooltip-rows {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   font-size: 11px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
-  z-index: 4;
+  color: #b8c6de;
 }
-.chart-tooltip.left { right: auto; left: 54px; }
-.chart-tooltip strong { color: var(--cyan); margin-bottom: 2px; }
+.tooltip-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tooltip-rows b { color: #eef4ff; font-variant-numeric: tabular-nums; }
+.tooltip-rows .muted-row { color: var(--muted); padding-top: 3px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.tooltip-foot-hint {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(99, 216, 255, 0.22);
+  font-size: 10px;
+  color: #8fdfff;
+  text-align: center;
+}
+
+/* 底部关键分位速览条 */
+.chart-quantile-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(154, 178, 224, 0.1);
+}
+.ribbon-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(154, 178, 224, 0.12);
+  background: rgba(11, 19, 34, 0.72);
+  color: var(--text);
+  transition: border-color 0.14s, background 0.14s;
+}
+.ribbon-stat:hover:not(:disabled),
+.ribbon-stat.active {
+  border-color: rgba(99, 216, 255, 0.5);
+  background: rgba(99, 216, 255, 0.1);
+}
+.ribbon-stat span { font-size: 10px; color: var(--muted); }
+.ribbon-stat strong { font-size: 13px; font-variant-numeric: tabular-nums; }
 
 .histogram-box {
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 12px 12px 8px;
-  background: rgba(6, 11, 20, 0.44);
+  padding: 13px 14px 11px;
+  background: rgba(6, 11, 20, 0.46);
 }
 .route-breakdown {
   display: flex;

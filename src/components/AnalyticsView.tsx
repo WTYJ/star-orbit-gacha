@@ -850,7 +850,12 @@ export function AnalyticsView() {
         {subView === 'planner' ? (
           result ? (
             <>
-              <MonteCarloHistogram result={result} budgetUnits={budgetQuery} />
+              <MonteCarloHistogram
+                result={result}
+                budgetUnits={budgetQuery}
+                currencyName={pricingCurrency?.name || ''}
+                onSelectBudget={(u) => setBudgetQuery(u)}
+              />
               <div className="route-breakdown" style={{ marginTop: 10 }}>
                 <span>
                   直接抽出 <strong>{percent(result.directFinishRate, 1)}</strong>
@@ -918,7 +923,10 @@ export function AnalyticsView() {
                 <small>接近软保底峰值</small>
               </div>
             </div>
-            <TierCurveChart curve={curve} />
+            <TierCurveChart
+              curve={curve}
+              softStartAt={pool.pityRules.find((r) => r.rarity === curveRarity)?.softStartAt}
+            />
           </>
         )}
       </section>
