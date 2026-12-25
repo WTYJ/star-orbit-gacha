@@ -1,0 +1,2566 @@
+{
+ "id": "game-zzz",
+ "title": "绝区零 · 官方规则卡包",
+ "shortTitle": "绝区零",
+ "gameShortName": "绝区零",
+ "gameLabel": "绝区零 · 官方公示与当前调频",
+ "kind": "game",
+ "themeColor": "#c4f178",
+ "description": "基于 2026-12-24 官方公示：两个并行独家频段（挽昼 / 知更鸟，共享保底）、两个并行音擎频段（75% 单 UP，共享保底）、含全部新人福利的常驻频段「热门卡司」和自选 UP 邦布频段「卓越搭档」。S/A/B 档位标签、A 级代理人/音擎官方基础细分与信号余波副产物均已建模。",
+ "assumptionNote": "基础概率、官方细分（如 A 代理人 7.05%/A 音擎 2.35%）、硬保底与继承均来自官方公示；官方未公布软保底线性参数，包内提供了拟合官方 1.6% / 2.0% 综合率的显式软保底假设，可在工作台关闭。",
+ "updatedAt": "2026-12-24",
+ "sources": [
+  {
+   "title": "《绝区零》官方调频概率公示入口",
+   "url": "https://webstatic.mihoyo.com/static/mihoyo-nap-official-gacha-probability-fe/index.html?lang=zh-cn",
+   "kind": "official"
+  },
+  {
+   "title": "绝区零官方 gacha_info 当期调频列表（nap）",
+   "url": "https://operation-webstatic.mihoyo.com/gacha_info/nap/prod_gf_cn/gacha/list.json",
+   "kind": "official"
+  },
+  {
+   "title": "《绝区零》3.4 版本限时频段官方公告",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkxMzMwMDE0OQ==&mid=2247502936&idx=3&sn=5e3cec24a4de1e55b05fd8bb2f1edbf4",
+   "kind": "official"
+  }
+ ],
+ "currencies": [
+  {
+   "id": "polychrome",
+   "name": "菲林",
+   "symbol": "◆",
+   "color": "#6ee7f9"
+  },
+  {
+   "id": "encryptedTape",
+   "name": "加密母带",
+   "symbol": "▰",
+   "color": "#f6c86e"
+  },
+  {
+   "id": "originalTape",
+   "name": "原装母带",
+   "symbol": "▱",
+   "color": "#9cb4ff"
+  },
+  {
+   "id": "bangbooTicket",
+   "name": "邦布券",
+   "symbol": "●",
+   "color": "#c4f178"
+  },
+  {
+   "id": "echo",
+   "name": "信号余波",
+   "symbol": "✺",
+   "color": "#d8b4fe"
+  },
+  {
+   "id": "residue",
+   "name": "信号残响",
+   "symbol": "✧",
+   "color": "#b9c6dc"
+  },
+  {
+   "id": "bangbooCoin",
+   "name": "邦布币",
+   "symbol": "◉",
+   "color": "#ffd166"
+  }
+ ],
+ "initialWallet": {
+  "polychrome": 32000,
+  "encryptedTape": 30,
+  "originalTape": 60,
+  "bangbooTicket": 80,
+  "echo": 0,
+  "residue": 0,
+  "bangbooCoin": 0
+ },
+ "exchangeRules": [
+  {
+   "id": "zzz-ex-1",
+   "from": "polychrome",
+   "to": "encryptedTape",
+   "fromAmount": 160,
+   "toAmount": 1,
+   "label": "160 菲林 → 1 加密母带"
+  },
+  {
+   "id": "zzz-ex-2",
+   "from": "polychrome",
+   "to": "originalTape",
+   "fromAmount": 160,
+   "toAmount": 1,
+   "label": "160 菲林 → 1 原装母带"
+  }
+ ],
+ "pricing": {
+  "currencyId": "polychrome",
+  "perPull": 160
+ },
+ "items": [
+  {
+   "id": "zzz-a-0da535ab1e",
+   "name": "猫又",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/5/5d/iujgf90ks7g6grel632bkl72b2ko8ml.png/240px-%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98-%E7%8C%AB%E5%8F%88.png"
+  },
+  {
+   "id": "zzz-a-ce88766224",
+   "name": "「11号」",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/8f/5lni87qdf8kab6tseh5wiiwo1kcffsj.png/240px-%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98-%E3%80%8C11%E5%8F%B7%E3%80%8D.png"
+  },
+  {
+   "id": "zzz-a-7b1f5e0608",
+   "name": "珂蕾妲",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/9/9c/80dhqm3q31lf5e0d2zjrtclxqkexu7x.png/240px-%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98-%E7%8F%82%E8%95%BE%E5%A6%B2.png"
+  },
+  {
+   "id": "zzz-a-829c934826",
+   "name": "莱卡恩",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/2/23/5ghjducgfuc5ljl3f0y13r74xqhvfwz.png/240px-%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98-%E8%8E%B1%E5%8D%A1%E6%81%A9.png"
+  },
+  {
+   "id": "zzz-a-fc87d9c084",
+   "name": "格莉丝",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/5/58/nw5y9tvrqvyl8lxhux266pdguvh9l0g.png/240px-%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98-%E6%A0%BC%E8%8E%89%E4%B8%9D.png"
+  },
+  {
+   "id": "zzz-a-b90e9fa960",
+   "name": "丽娜",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/83/a9cxm4j8i1gcm16w7auxft1lz0dq4u9.png/240px-%E8%A7%92%E8%89%B2%E7%AB%8B%E7%BB%98-%E4%B8%BD%E5%A8%9C.png"
+  },
+  {
+   "id": "zzz-a-78faa19364",
+   "name": "安比",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/383e4e8d299eccd5ccdc3be4afb9e814_8044273094538712869.png"
+  },
+  {
+   "id": "zzz-a-dfcb436687",
+   "name": "妮可",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/f012aab6c6ec61da277941d49cd91cbc_7278948133312912577.png"
+  },
+  {
+   "id": "zzz-a-0790ec9bfd",
+   "name": "可琳",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/f8dd855427f87d502cd1319400c8a336_4709717976423367236.png"
+  },
+  {
+   "id": "zzz-a-03b76eb032",
+   "name": "比利",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/2adfb7e4ab5cc23a04b1edcc1aa58fdd_8779506009253248975.png"
+  },
+  {
+   "id": "zzz-a-93de6315ba",
+   "name": "安东",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/8a9fb83e9f68ece0bc583c6352259982_6313596830216483420.png"
+  },
+  {
+   "id": "zzz-a-a4fb8425cd",
+   "name": "本",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/81be33349de7c58cac710aee825252cf_6882992233190504612.png"
+  },
+  {
+   "id": "zzz-a-41c009e6eb",
+   "name": "苍角",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/e752bf903388d25106a44889574c222e_1952627802780610399.png"
+  },
+  {
+   "id": "zzz-a-05e67fe698",
+   "name": "露西",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/028946a7b461414b44e3a459501ade2c_8797331047014573857.png"
+  },
+  {
+   "id": "zzz-a-3ec96e5b37",
+   "name": "赛斯",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/344d291774e4388db1277c81affbb06a_4747330395048884651.png"
+  },
+  {
+   "id": "zzz-a-cf84964429",
+   "name": "派派",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/e901c13f3efe93030954f498715d704c_1917533623601758617.png"
+  },
+  {
+   "id": "zzz-a-6f5d1c6210",
+   "name": "波可娜",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/4cc752d7c2351a0e21fedee028b68efb_7538118875902599540.png"
+  },
+  {
+   "id": "zzz-a-965b926176",
+   "name": "潘引壶",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/67e14a20696c40291d368a8b15e7f29d_1285546460473493826.png"
+  },
+  {
+   "id": "zzz-a-904ca31c8d",
+   "name": "真斗",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/66badb1bddc5b682fcbaf57505b024a1_498306966528991600.png"
+  },
+  {
+   "id": "zzz-e-11acf3f072",
+   "name": "钢铁肉垫",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/2/21/0fls90pvb2a185manqgdn38i79loss6.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E9%92%A2%E9%93%81%E8%82%89%E5%9E%AB.png"
+  },
+  {
+   "id": "zzz-e-ae120e57df",
+   "name": "硫磺石",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/c0/52pu832zn8dvleeaoph2an37whzp9o4.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E7%A1%AB%E7%A3%BA%E7%9F%B3.png"
+  },
+  {
+   "id": "zzz-e-98ba88fdcb",
+   "name": "燃狱齿轮",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/0/02/8fjb1akagqkzuzubt9vx7yo2078q6np.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E7%87%83%E7%8B%B1%E9%BD%BF%E8%BD%AE.png"
+  },
+  {
+   "id": "zzz-e-f0a2f2b6e6",
+   "name": "拘缚者",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b6/8sm5t23px6dalck4olcgz4j38kx3km9.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E6%8B%98%E7%BC%9A%E8%80%85.png"
+  },
+  {
+   "id": "zzz-e-fb63c135d1",
+   "name": "嵌合编译器",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/d/de/t52jpjknfm3f55p8e6wootjfkeckish.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E5%B5%8C%E5%90%88%E7%BC%96%E8%AF%91%E5%99%A8.png"
+  },
+  {
+   "id": "zzz-e-ae8801119a",
+   "name": "啜泣摇篮",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/e7/9y5nahfb0n4nln6q3ivv6siedoxrubw.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E5%95%9C%E6%B3%A3%E6%91%87%E7%AF%AE.png"
+  },
+  {
+   "id": "zzz-e-77f71b2a1c",
+   "name": "街头巨星",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/3e/4cw6gjq9esjtj2xlvw87zpkpdtgb2nh.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E8%A1%97%E5%A4%B4%E5%B7%A8%E6%98%9F.png"
+  },
+  {
+   "id": "zzz-e-1e3c2579cb",
+   "name": "时光切片",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/ed/m9rfox0jyqpagq7up9qsua0pu1bmoe3.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E6%97%B6%E5%85%89%E5%88%87%E7%89%87.png"
+  },
+  {
+   "id": "zzz-e-247b113f71",
+   "name": "雨林饕客",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/5/55/k28aie00njoqj7r3wpy80c7mcscusf4.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E9%9B%A8%E6%9E%97%E9%A5%95%E5%AE%A2.png"
+  },
+  {
+   "id": "zzz-e-b8a5b1d2c3",
+   "name": "星徽引擎",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/c8/i8gsqyaer0zw34kbv1g4ensq1tlq4rw.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E6%98%9F%E5%BE%BD%E5%BC%95%E6%93%8E.png"
+  },
+  {
+   "id": "zzz-e-749b5efeac",
+   "name": "人为刀俎",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/a/ad/g6t768ufgvx8aydr78e31onj1p5eomy.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E4%BA%BA%E4%B8%BA%E5%88%80%E4%BF%8E.png"
+  },
+  {
+   "id": "zzz-e-03f01b584e",
+   "name": "贵重骨核",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b4/akbub2tms1j5zf5mfliq4tgvxls539z.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E8%B4%B5%E9%87%8D%E9%AA%A8%E6%A0%B8.png"
+  },
+  {
+   "id": "zzz-e-e7a695c319",
+   "name": "正版变身器",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/1/1d/rbeqi2y8b7c2xxrk6ew7ijxf7pyxhsw.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E6%AD%A3%E7%89%88%E5%8F%98%E8%BA%AB%E5%99%A8.png"
+  },
+  {
+   "id": "zzz-e-ad730648bf",
+   "name": "双生泣星",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/2/2e/1uu72on9fpskptfofdhagpffndm7p50.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E5%8F%8C%E7%94%9F%E6%B3%A3%E6%98%9F.png"
+  },
+  {
+   "id": "zzz-e-11aad3194b",
+   "name": "兔能环",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/a/a7/c1na4yyjukuiefl2cm9eoce9uo7dii1.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E5%85%94%E8%83%BD%E7%8E%AF.png"
+  },
+  {
+   "id": "zzz-e-43e184a2b2",
+   "name": "幻变魔方",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/c4/ju3mv9dtgfiy4y512fd6x3rwsr520u9.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E5%B9%BB%E5%8F%98%E9%AD%94%E6%96%B9.png"
+  },
+  {
+   "id": "zzz-e-adfd10c091",
+   "name": "喵运当头",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false
+  },
+  {
+   "id": "zzz-e-d727d7a1a1",
+   "name": "德玛拉电池Ⅱ型",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/4dd6ff7c56b6e997226d38f0da8bc886_7283443941266921142.png"
+  },
+  {
+   "id": "zzz-e-3d17405aef",
+   "name": "聚宝箱",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/d7fa2c5c3d8dd6f6e1e6aa18e2c1dd4c_2545609355900195439.png"
+  },
+  {
+   "id": "zzz-e-1ac300240d",
+   "name": "家政员",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/9593a639ecf272065c735e8f60d818d5_4393409756989185337.png"
+  },
+  {
+   "id": "zzz-e-fd499dd413",
+   "name": "仿制星徽引擎",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/b7bed611d2e1c3da797940fb6cd3bf05_2539839795570261417.png"
+  },
+  {
+   "id": "zzz-e-1e99036119",
+   "name": "旋钻机-赤轴",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/6fff661f1b1983fa2023a89b740ee0ce_4781154640928661260.png"
+  },
+  {
+   "id": "zzz-e-446418c274",
+   "name": "比格气缸",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/cc0da6cc559addad29ea05b46c6692f6_7722565732414713035.png"
+  },
+  {
+   "id": "zzz-e-42dd4c3b80",
+   "name": "含羞恶面",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/baf28a67b12b7ee4ff713bb570e93060_7332706395152752797.png"
+  },
+  {
+   "id": "zzz-e-d76e94a598",
+   "name": "好斗的阿炮",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/6f73b80ff19ae67d51e25f03f1d5034a_2646973431854498295.png"
+  },
+  {
+   "id": "zzz-e-8479fb1735",
+   "name": "维序者-特化型",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/825775ac02581e220c44e7ae59818d52_979264386714219489.png"
+  },
+  {
+   "id": "zzz-e-a5228870c4",
+   "name": "轰鸣座驾",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/56562a482deb4f57338ea40b3d6d6006_1465922827324387092.png"
+  },
+  {
+   "id": "zzz-e-1ef339f9c6",
+   "name": "裁纸刀",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/a7c3684495edc7dee03433c73dd50b02_3390362809579263714.png"
+  },
+  {
+   "id": "zzz-e-7f099a9c7c",
+   "name": "震元奇枢",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/0ddbd99727c0c4683f6a73e98ae1f0a8_2429387060769632950.png"
+  },
+  {
+   "id": "zzz-e-ea6a3c8fe1",
+   "name": "燔火胧夜",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/76e0be5afb51e4f689fd7ecc5c06d050_5472560464128966274.png"
+  },
+  {
+   "id": "zzz-e-1506846c2c",
+   "name": "「月相」-望",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/1/16/fc6nhb8iproi10omlqh5l3yxlg62vpp.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%9C%88%E7%9B%B8%E3%80%8D-%E6%9C%9B.png"
+  },
+  {
+   "id": "zzz-e-5432e8b676",
+   "name": "「月相」-晦",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/ca/eav2gcdxnlq85t3othp8rdug3xvtm0h.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%9C%88%E7%9B%B8%E3%80%8D-%E6%99%A6.png"
+  },
+  {
+   "id": "zzz-e-6f66794336",
+   "name": "「月相」-朔",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/33/tpq9g45f66kffu6ajg7orngoe06t0gz.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%9C%88%E7%9B%B8%E3%80%8D-%E6%9C%94.png"
+  },
+  {
+   "id": "zzz-e-bc9aab9d3a",
+   "name": "「残响」-Ⅰ型",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/ee/j91t9qhq7r4r4k8u48cfrd4k5fmuc0y.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%AE%8B%E5%93%8D%E3%80%8D-%E2%85%A0%E5%9E%8B.png"
+  },
+  {
+   "id": "zzz-e-b83a8f0818",
+   "name": "「残响」-Ⅱ型",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/6/6f/q942zm99h03gcqiwjypur3jj0xp10yw.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%AE%8B%E5%93%8D%E3%80%8D-%E2%85%A1%E5%9E%8B.png"
+  },
+  {
+   "id": "zzz-e-839f9a91ff",
+   "name": "「残响」-Ⅲ型",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/6/60/tg12sopam2crx2sg0r1un1bn8m6dk9o.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%AE%8B%E5%93%8D%E3%80%8D-%E2%85%A2%E5%9E%8B.png"
+  },
+  {
+   "id": "zzz-e-0e597638ad",
+   "name": "「湍流」-铳型",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/88/dk5e9lsyxkuifv2fq36dxev8bdpp8wk.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%B9%8D%E6%B5%81%E3%80%8D-%E9%93%B3%E5%9E%8B.png"
+  },
+  {
+   "id": "zzz-e-568b795a8b",
+   "name": "「湍流」-矢型",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/e2/5ifytz49biay5aljoa9mzl7vd4t4gnu.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%B9%8D%E6%B5%81%E3%80%8D-%E7%9F%A2%E5%9E%8B.png"
+  },
+  {
+   "id": "zzz-e-f15ddea032",
+   "name": "「湍流」-斧型",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/3c/lexajj77p0cy5i4zi5jendswofi3ayi.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%B9%8D%E6%B5%81%E3%80%8D-%E6%96%A7%E5%9E%8B.png"
+  },
+  {
+   "id": "zzz-e-a61ce6b70b",
+   "name": "「电磁暴」-壹式",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b4/bhsnugt1v52d710yvic71txpcx3srcf.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%94%B5%E7%A3%81%E6%9A%B4%E3%80%8D-%E5%A3%B9%E5%BC%8F.png"
+  },
+  {
+   "id": "zzz-e-1e207255f4",
+   "name": "「电磁暴」-贰式",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b8/hk86gwv70d93qfd0bmt1hrks2pylj2u.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%94%B5%E7%A3%81%E6%9A%B4%E3%80%8D-%E8%B4%B0%E5%BC%8F.png"
+  },
+  {
+   "id": "zzz-e-0a7131ef0e",
+   "name": "「电磁暴」-叁式",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/e1/k2hzqivgwm690p91eqpsadgtyulmfdt.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%94%B5%E7%A3%81%E6%9A%B4%E3%80%8D-%E5%8F%81%E5%BC%8F.png"
+  },
+  {
+   "id": "zzz-e-6a677ab8b0",
+   "name": "「恒等式」-本格",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/ed/gw3u73rih12jlgabzouyuonzjv5k9cd.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%81%92%E7%AD%89%E5%BC%8F%E3%80%8D-%E6%9C%AC%E6%A0%BC.png"
+  },
+  {
+   "id": "zzz-e-1a3ee6cd09",
+   "name": "「恒等式」-变格",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/2/20/7j8gtwaf4bqmqstve283zoye7o6wpbi.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%81%92%E7%AD%89%E5%BC%8F%E3%80%8D-%E5%8F%98%E6%A0%BC.png"
+  },
+  {
+   "id": "zzz-e-6f18e95878",
+   "name": "「灰烬」-钴蓝",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/9/97/2m2lsa3pqzg0m2iiga4bhpyvay6o8km.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%81%B0%E7%83%AC%E3%80%8D-%E9%92%B4%E8%93%9D.png"
+  },
+  {
+   "id": "zzz-e-1701aae39d",
+   "name": "「月相」-弦",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "B级信号",
+   "weight": 1,
+   "limited": false
+  },
+  {
+   "id": "zzz-a-f5b11e30c5",
+   "name": "挽昼",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/590d4fd7be8999b19faa15c0d398c2ad_6188506687855431027.png"
+  },
+  {
+   "id": "zzz-a-6a1ec4fc5c",
+   "name": "知更鸟",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "代理人",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/0fa103236ab8ea813ae669b16e565280_2382421279752785399.png"
+  },
+  {
+   "id": "zzz-e-32aa2852e8",
+   "name": "蜃炎梦火",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/bef8f11517589f80dbfe2e4bc90851b4_1152979136593454407.png"
+  },
+  {
+   "id": "zzz-e-25a8335843",
+   "name": "星韵流彩",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "音擎",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/nap/8393f6c67dee0c30a6761cbd9cea662c_6080893834882188222.png"
+  },
+  {
+   "id": "zzz-b-b871abebe5",
+   "name": "鲨牙布",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/be/fpejjeg198frwa0wdqoex9comkqjxd3.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E9%B2%A8%E7%89%99%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-d4cdb381a6",
+   "name": "阿全",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/7/74/ivr53556e9xezlbz4ovz3m6lmhnc0fd.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E9%98%BF%E5%85%A8.png"
+  },
+  {
+   "id": "zzz-b-ff8f5f30b8",
+   "name": "巴特勒",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/5/56/c3j28cut4ingng1xhumh7eyp2bgx8h7.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E5%B7%B4%E7%89%B9%E5%8B%92.png"
+  },
+  {
+   "id": "zzz-b-002c358b19",
+   "name": "艾米莉安",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/d/d3/gg90jme7ze1lg4gtul4u7tt8yder1c4.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E8%89%BE%E7%B1%B3%E8%8E%89%E5%AE%89.png"
+  },
+  {
+   "id": "zzz-b-f8fdb8d6f9",
+   "name": "飚速布",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/f/fa/kikdbvwgs1rn4eh689py2uhphbospf5.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E9%A3%9A%E9%80%9F%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-4c4f24747c",
+   "name": "插头布",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/8b/oc6itvy2u5lyupczp2evzloehj43388.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%8F%92%E5%A4%B4%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-4c89116331",
+   "name": "共鸣布",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/5/51/4dszanec8g8h3lddv7x9oimk7dd2dfu.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E5%85%B1%E9%B8%A3%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-ff62368406",
+   "name": "阿饭",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/4/43/bkwu9n5erkmo2mwfqd5ur1063wj12gv.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E9%98%BF%E9%A5%AD.png"
+  },
+  {
+   "id": "zzz-b-bf4b913224",
+   "name": "赤红莫库斯",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/6/6e/i4git5g7692ao4xpom4wm12n6b74kyi.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E8%B5%A4%E7%BA%A2%E8%8E%AB%E5%BA%93%E6%96%AF.png"
+  },
+  {
+   "id": "zzz-b-3f61ef92c9",
+   "name": "阿崔巡查",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/4/4d/guv8lluex6p23n3he2hidgenerozki1.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E9%98%BF%E5%B4%94%E5%B7%A1%E6%9F%A5.png"
+  },
+  {
+   "id": "zzz-b-f8c84bd4c4",
+   "name": "左轮布",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/9/92/a8a44pdnfvaik09yw0twyjk444791xb.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E5%B7%A6%E8%BD%AE%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-5ea1cb98ec",
+   "name": "格列佛探员",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/0/09/jl0c9t7ugzv0w7dfyspyiwa3w20hk9b.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%A0%BC%E5%88%97%E4%BD%9B%E6%8E%A2%E5%91%98.png"
+  },
+  {
+   "id": "zzz-b-b2b90bba1a",
+   "name": "咔嚓仔",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b8/36nas8ey7odzkpc2jupdyfvj954uhfy.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E5%92%94%E5%9A%93%E4%BB%94.png"
+  },
+  {
+   "id": "zzz-b-b2dcfeed76",
+   "name": "罗宾",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/0/0a/0x3ystguvt9qaam81pidfo47r7xbptb.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E7%BD%97%E5%AE%BE.png"
+  },
+  {
+   "id": "zzz-b-ab75b773be",
+   "name": "狮耶",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/8d/bm5jiqwhivfz11x1q8l6ibx4kyymj23.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E7%8B%AE%E8%80%B6.png"
+  },
+  {
+   "id": "zzz-b-8b1253c0e6",
+   "name": "艾丝弥小姐",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/3f/c2a4ho9uslbavhg8crkghdunqpc6tla.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E8%89%BE%E4%B8%9D%E5%BC%A5%E5%B0%8F%E5%A7%90.png"
+  },
+  {
+   "id": "zzz-b-6c6d63eed5",
+   "name": "「墨丘利」",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/cb/rvhlgoieihyfaixqloi70k1112d0jfd.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E3%80%8C%E5%A2%A8%E4%B8%98%E5%88%A9%E3%80%8D.png"
+  },
+  {
+   "id": "zzz-b-b30ea373c5",
+   "name": "比克布利克",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/5/58/3r7kw9tby9tyz2pox4auur8dacn21dh.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%AF%94%E5%85%8B%E5%B8%83%E5%88%A9%E5%85%8B.png"
+  },
+  {
+   "id": "zzz-b-c691b4ad14",
+   "name": "芽芽",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/7/7c/kqll4ffxwuiv4lcf69gmli2etsc78qf.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E8%8A%BD%E8%8A%BD.png"
+  },
+  {
+   "id": "zzz-b-9d05376233",
+   "name": "超极杰克",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/e9/ih6b69b43niq170sl7k3vdnujbd6qf4.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E8%B6%85%E6%9E%81%E6%9D%B0%E5%85%8B.png"
+  },
+  {
+   "id": "zzz-b-6a17b1f0a6",
+   "name": "艾瑞儿",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/9/97/hg47v9cprw9wuygbumz85y87g6n1r2p.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E8%89%BE%E7%91%9E%E5%84%BF.png"
+  },
+  {
+   "id": "zzz-b-b2c29c0f19",
+   "name": "梦游布",
+   "rarity": 5,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false
+  },
+  {
+   "id": "zzz-b-e837e402c9",
+   "name": "企鹅布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/1/15/0lo015ca23bconzxa0tik3ihofhz240.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E4%BC%81%E9%B9%85%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-0f538f5417",
+   "name": "寻宝布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/c8/s3or0jgz4wmpylcuz5iqfbdg74frfl0.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E5%AF%BB%E5%AE%9D%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-ca98115c38",
+   "name": "扑击布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/2/2f/47do278b4bpi0xuqs1lzncscpgvhifj.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%89%91%E5%87%BB%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-d114099c22",
+   "name": "纸壳布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/9/91/66s6cpelpa1me79ldhspvtbqvbir919.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E7%BA%B8%E5%A3%B3%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-171c2e2936",
+   "name": "纸袋布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/4/43/4ft8z4ijpnwz7w0kwbjrrrf9dy55mnj.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E7%BA%B8%E8%A2%8B%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-a870928141",
+   "name": "泪眼布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/4/40/ddn9b06csa787xyu0ns4hzkx097ps4w.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%B3%AA%E7%9C%BC%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-653068e3a9",
+   "name": "果核布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/38/oh4jwdnzatwp1wimvgf1z93tdx8ro79.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%9E%9C%E6%A0%B8%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-9445217897",
+   "name": "飞靶布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/d/df/1ec6c1b64wl20h5l4flnip51r0s9w1m.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E9%A3%9E%E9%9D%B6%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-0057bcafca",
+   "name": "电击布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/4/4f/n07gqpddixs1hkx8dy9etkl0tmqcjyb.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E7%94%B5%E5%87%BB%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-723e006be2",
+   "name": "磁力布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/a/a9/cim76nqerkuqwby8uhdjgq1uqf9cxg9.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E7%A3%81%E5%8A%9B%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-231295c36f",
+   "name": "不良布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/8b/0bim0ngwffq9173r706d6tk05xmnl14.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E4%B8%8D%E8%89%AF%E5%B8%83.png"
+  },
+  {
+   "id": "zzz-b-a92383008b",
+   "name": "恶魔布",
+   "rarity": 4,
+   "category": "bangboo",
+   "categoryLabel": "邦布",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/4/4f/ppjpy4g8unljvgy4j3n24ovwcp9kx4g.png/200px-%E9%82%A6%E5%B8%83%E7%AB%8B%E7%BB%98-%E6%81%B6%E9%AD%94%E5%B8%83.png"
+  }
+ ],
+ "pools": [
+  {
+   "id": "zzz-char-1",
+   "name": "燃夜为昼（UP 挽昼）",
+   "subtitle": "独家频段 · S UP：挽昼",
+   "tagline": "同频段多池共享保底",
+   "accent": "#c4f178",
+   "rarityLabels": {
+    "5": "S级",
+    "4": "A级",
+    "3": "B级"
+   },
+   "itemIds": [
+    "zzz-a-f5b11e30c5",
+    "zzz-a-0da535ab1e",
+    "zzz-a-ce88766224",
+    "zzz-a-7b1f5e0608",
+    "zzz-a-829c934826",
+    "zzz-a-fc87d9c084",
+    "zzz-a-b90e9fa960",
+    "zzz-a-05e67fe698",
+    "zzz-a-a4fb8425cd",
+    "zzz-a-78faa19364",
+    "zzz-a-dfcb436687",
+    "zzz-a-0790ec9bfd",
+    "zzz-a-03b76eb032",
+    "zzz-a-93de6315ba",
+    "zzz-a-41c009e6eb",
+    "zzz-a-3ec96e5b37",
+    "zzz-a-cf84964429",
+    "zzz-a-6f5d1c6210",
+    "zzz-a-965b926176",
+    "zzz-a-904ca31c8d",
+    "zzz-e-77f71b2a1c",
+    "zzz-e-1e3c2579cb",
+    "zzz-e-247b113f71",
+    "zzz-e-b8a5b1d2c3",
+    "zzz-e-749b5efeac",
+    "zzz-e-03f01b584e",
+    "zzz-e-e7a695c319",
+    "zzz-e-ad730648bf",
+    "zzz-e-11aad3194b",
+    "zzz-e-43e184a2b2",
+    "zzz-e-adfd10c091",
+    "zzz-e-d727d7a1a1",
+    "zzz-e-3d17405aef",
+    "zzz-e-1ac300240d",
+    "zzz-e-fd499dd413",
+    "zzz-e-1e99036119",
+    "zzz-e-446418c274",
+    "zzz-e-42dd4c3b80",
+    "zzz-e-d76e94a598",
+    "zzz-e-8479fb1735",
+    "zzz-e-a5228870c4",
+    "zzz-e-1ef339f9c6",
+    "zzz-e-7f099a9c7c",
+    "zzz-e-ea6a3c8fe1",
+    "zzz-e-1506846c2c",
+    "zzz-e-5432e8b676",
+    "zzz-e-6f66794336",
+    "zzz-e-bc9aab9d3a",
+    "zzz-e-b83a8f0818",
+    "zzz-e-839f9a91ff",
+    "zzz-e-0e597638ad",
+    "zzz-e-568b795a8b",
+    "zzz-e-f15ddea032",
+    "zzz-e-a61ce6b70b",
+    "zzz-e-1e207255f4",
+    "zzz-e-0a7131ef0e",
+    "zzz-e-6a677ab8b0",
+    "zzz-e-1a3ee6cd09",
+    "zzz-e-6f18e95878",
+    "zzz-e-1701aae39d"
+   ],
+   "itemWeights": {
+    "zzz-a-78faa19364": 0.090909,
+    "zzz-a-dfcb436687": 0.090909,
+    "zzz-a-0790ec9bfd": 0.090909,
+    "zzz-a-03b76eb032": 0.090909,
+    "zzz-a-93de6315ba": 0.090909,
+    "zzz-a-41c009e6eb": 0.090909,
+    "zzz-a-3ec96e5b37": 0.090909,
+    "zzz-a-cf84964429": 0.090909,
+    "zzz-a-6f5d1c6210": 0.090909,
+    "zzz-a-965b926176": 0.090909,
+    "zzz-a-904ca31c8d": 0.090909,
+    "zzz-e-77f71b2a1c": 0.041667,
+    "zzz-e-1e3c2579cb": 0.041667,
+    "zzz-e-247b113f71": 0.041667,
+    "zzz-e-b8a5b1d2c3": 0.041667,
+    "zzz-e-749b5efeac": 0.041667,
+    "zzz-e-03f01b584e": 0.041667,
+    "zzz-e-e7a695c319": 0.041667,
+    "zzz-e-ad730648bf": 0.041667,
+    "zzz-e-11aad3194b": 0.041667,
+    "zzz-e-43e184a2b2": 0.041667,
+    "zzz-e-adfd10c091": 0.041667,
+    "zzz-e-d727d7a1a1": 0.041667,
+    "zzz-e-3d17405aef": 0.041667,
+    "zzz-e-1ac300240d": 0.041667,
+    "zzz-e-fd499dd413": 0.041667,
+    "zzz-e-1e99036119": 0.041667,
+    "zzz-e-446418c274": 0.041667,
+    "zzz-e-42dd4c3b80": 0.041667,
+    "zzz-e-d76e94a598": 0.041667,
+    "zzz-e-8479fb1735": 0.041667,
+    "zzz-e-a5228870c4": 0.041667,
+    "zzz-e-1ef339f9c6": 0.041667,
+    "zzz-e-7f099a9c7c": 0.041667,
+    "zzz-e-ea6a3c8fe1": 0.041667,
+    "zzz-a-05e67fe698": 1,
+    "zzz-a-a4fb8425cd": 1
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.094,
+    "3": 0.9
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "zzz-a-f5b11e30c5"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "zzz-a-05e67fe698",
+      "zzz-a-a4fb8425cd"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "zzz-exclusive",
+   "cost": {
+    "single": {
+     "encryptedTape": 1
+    },
+    "ten": {
+     "encryptedTape": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "zzz-b-res",
+     "rarity": 3,
+     "category": "weapon",
+     "give": {
+      "residue": 20
+     },
+     "label": "B级信号：信号残响×20"
+    },
+    {
+     "id": "zzz-a-eng",
+     "rarity": 4,
+     "category": "weapon",
+     "give": {
+      "echo": 8
+     },
+     "label": "A级音擎：信号余波×8"
+    },
+    {
+     "id": "zzz-a-ag-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 8
+     },
+     "label": "第2~7次重复A级代理人：余波×8"
+    },
+    {
+     "id": "zzz-a-ag-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 20
+     },
+     "label": "第8次起重复A级代理人：余波×20"
+    },
+    {
+     "id": "zzz-s-ag-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 40
+     },
+     "label": "第2~7次重复S级代理人：余波×40"
+    },
+    {
+     "id": "zzz-s-ag-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 100
+     },
+     "label": "第8次起重复S级代理人：余波×100"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.094,
+     "consolidated": 0.144
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "polychrome",
+    "perUnit": 160
+   },
+   "notes": [
+    "核对日期 2026-12-24：绝区零「独家频段」官方公示：S级代理人基础 0.6%（综合 1.6%，UP 综合 1.067%），90 抽 S 硬保底；50% 概率为本期限定 UP，非 UP 后下次 S 代理人必为 UP。同属「独家频段」的卡池（本包燃夜为昼与璨光清音）共享调频保底计数，与其他频段独立。",
+    "A级信号基础 9.4%（官方细分 A级代理人基础 7.05%、A级音擎基础 2.35%），综合 14.4%，10 抽必出 A 或 S。A 级物品 50% 为 UP 代理人组（露西、本均等），非 UP 后下一次 A 级必为 UP；非 UP 分支用权重使非 UP 代理人与 A 音擎各占一半，恰好还原 7.05% / 2.35% 基础细分！",
+    "官方公示未给出软保底线性阈值；74 抽起 +6% 为拟合 1.6% 综合率的常见假设参数（纯 0.6% 无软保底的综合率约 1.44%），可在规则工作台关闭或修改。官方「定制调频」可自定义非 UP 的 S 代理人和 UP 的 A 代理人，可在工作台调整物品候选与权重体验。"
+   ]
+  },
+  {
+   "id": "zzz-char-2",
+   "name": "璨光清音（UP 知更鸟）",
+   "subtitle": "独家频段 · S UP：知更鸟",
+   "tagline": "同频段多池共享保底",
+   "accent": "#6cdcff",
+   "rarityLabels": {
+    "5": "S级",
+    "4": "A级",
+    "3": "B级"
+   },
+   "itemIds": [
+    "zzz-a-6a1ec4fc5c",
+    "zzz-a-0da535ab1e",
+    "zzz-a-ce88766224",
+    "zzz-a-7b1f5e0608",
+    "zzz-a-829c934826",
+    "zzz-a-fc87d9c084",
+    "zzz-a-b90e9fa960",
+    "zzz-a-05e67fe698",
+    "zzz-a-a4fb8425cd",
+    "zzz-a-78faa19364",
+    "zzz-a-dfcb436687",
+    "zzz-a-0790ec9bfd",
+    "zzz-a-03b76eb032",
+    "zzz-a-93de6315ba",
+    "zzz-a-41c009e6eb",
+    "zzz-a-3ec96e5b37",
+    "zzz-a-cf84964429",
+    "zzz-a-6f5d1c6210",
+    "zzz-a-965b926176",
+    "zzz-a-904ca31c8d",
+    "zzz-e-77f71b2a1c",
+    "zzz-e-1e3c2579cb",
+    "zzz-e-247b113f71",
+    "zzz-e-b8a5b1d2c3",
+    "zzz-e-749b5efeac",
+    "zzz-e-03f01b584e",
+    "zzz-e-e7a695c319",
+    "zzz-e-ad730648bf",
+    "zzz-e-11aad3194b",
+    "zzz-e-43e184a2b2",
+    "zzz-e-adfd10c091",
+    "zzz-e-d727d7a1a1",
+    "zzz-e-3d17405aef",
+    "zzz-e-1ac300240d",
+    "zzz-e-fd499dd413",
+    "zzz-e-1e99036119",
+    "zzz-e-446418c274",
+    "zzz-e-42dd4c3b80",
+    "zzz-e-d76e94a598",
+    "zzz-e-8479fb1735",
+    "zzz-e-a5228870c4",
+    "zzz-e-1ef339f9c6",
+    "zzz-e-7f099a9c7c",
+    "zzz-e-ea6a3c8fe1",
+    "zzz-e-1506846c2c",
+    "zzz-e-5432e8b676",
+    "zzz-e-6f66794336",
+    "zzz-e-bc9aab9d3a",
+    "zzz-e-b83a8f0818",
+    "zzz-e-839f9a91ff",
+    "zzz-e-0e597638ad",
+    "zzz-e-568b795a8b",
+    "zzz-e-f15ddea032",
+    "zzz-e-a61ce6b70b",
+    "zzz-e-1e207255f4",
+    "zzz-e-0a7131ef0e",
+    "zzz-e-6a677ab8b0",
+    "zzz-e-1a3ee6cd09",
+    "zzz-e-6f18e95878",
+    "zzz-e-1701aae39d"
+   ],
+   "itemWeights": {
+    "zzz-a-78faa19364": 0.090909,
+    "zzz-a-dfcb436687": 0.090909,
+    "zzz-a-0790ec9bfd": 0.090909,
+    "zzz-a-03b76eb032": 0.090909,
+    "zzz-a-93de6315ba": 0.090909,
+    "zzz-a-41c009e6eb": 0.090909,
+    "zzz-a-3ec96e5b37": 0.090909,
+    "zzz-a-cf84964429": 0.090909,
+    "zzz-a-6f5d1c6210": 0.090909,
+    "zzz-a-965b926176": 0.090909,
+    "zzz-a-904ca31c8d": 0.090909,
+    "zzz-e-77f71b2a1c": 0.041667,
+    "zzz-e-1e3c2579cb": 0.041667,
+    "zzz-e-247b113f71": 0.041667,
+    "zzz-e-b8a5b1d2c3": 0.041667,
+    "zzz-e-749b5efeac": 0.041667,
+    "zzz-e-03f01b584e": 0.041667,
+    "zzz-e-e7a695c319": 0.041667,
+    "zzz-e-ad730648bf": 0.041667,
+    "zzz-e-11aad3194b": 0.041667,
+    "zzz-e-43e184a2b2": 0.041667,
+    "zzz-e-adfd10c091": 0.041667,
+    "zzz-e-d727d7a1a1": 0.041667,
+    "zzz-e-3d17405aef": 0.041667,
+    "zzz-e-1ac300240d": 0.041667,
+    "zzz-e-fd499dd413": 0.041667,
+    "zzz-e-1e99036119": 0.041667,
+    "zzz-e-446418c274": 0.041667,
+    "zzz-e-42dd4c3b80": 0.041667,
+    "zzz-e-d76e94a598": 0.041667,
+    "zzz-e-8479fb1735": 0.041667,
+    "zzz-e-a5228870c4": 0.041667,
+    "zzz-e-1ef339f9c6": 0.041667,
+    "zzz-e-7f099a9c7c": 0.041667,
+    "zzz-e-ea6a3c8fe1": 0.041667,
+    "zzz-a-05e67fe698": 1,
+    "zzz-a-a4fb8425cd": 1
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.094,
+    "3": 0.9
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "zzz-a-6a1ec4fc5c"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "zzz-a-05e67fe698",
+      "zzz-a-a4fb8425cd"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "zzz-exclusive",
+   "cost": {
+    "single": {
+     "encryptedTape": 1
+    },
+    "ten": {
+     "encryptedTape": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "zzz-b-res",
+     "rarity": 3,
+     "category": "weapon",
+     "give": {
+      "residue": 20
+     },
+     "label": "B级信号：信号残响×20"
+    },
+    {
+     "id": "zzz-a-eng",
+     "rarity": 4,
+     "category": "weapon",
+     "give": {
+      "echo": 8
+     },
+     "label": "A级音擎：信号余波×8"
+    },
+    {
+     "id": "zzz-a-ag-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 8
+     },
+     "label": "第2~7次重复A级代理人：余波×8"
+    },
+    {
+     "id": "zzz-a-ag-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 20
+     },
+     "label": "第8次起重复A级代理人：余波×20"
+    },
+    {
+     "id": "zzz-s-ag-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 40
+     },
+     "label": "第2~7次重复S级代理人：余波×40"
+    },
+    {
+     "id": "zzz-s-ag-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 100
+     },
+     "label": "第8次起重复S级代理人：余波×100"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.094,
+     "consolidated": 0.144
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "polychrome",
+    "perUnit": 160
+   },
+   "notes": [
+    "核对日期 2026-12-24：绝区零「独家频段」官方公示：S级代理人基础 0.6%（综合 1.6%，UP 综合 1.067%），90 抽 S 硬保底；50% 概率为本期限定 UP，非 UP 后下次 S 代理人必为 UP。同属「独家频段」的卡池（本包燃夜为昼与璨光清音）共享调频保底计数，与其他频段独立。",
+    "A级信号基础 9.4%（官方细分 A级代理人基础 7.05%、A级音擎基础 2.35%），综合 14.4%，10 抽必出 A 或 S。A 级物品 50% 为 UP 代理人组（露西、本均等），非 UP 后下一次 A 级必为 UP；非 UP 分支用权重使非 UP 代理人与 A 音擎各占一半，恰好还原 7.05% / 2.35% 基础细分！",
+    "官方公示未给出软保底线性阈值；74 抽起 +6% 为拟合 1.6% 综合率的常见假设参数（纯 0.6% 无软保底的综合率约 1.44%），可在规则工作台关闭或修改。官方「定制调频」可自定义非 UP 的 S 代理人和 UP 的 A 代理人，可在工作台调整物品候选与权重体验。"
+   ]
+  },
+  {
+   "id": "zzz-engine-1",
+   "name": "蜃炎梦火（UP 蜃炎梦火）",
+   "subtitle": "音擎频段 · S UP：蜃炎梦火",
+   "tagline": "同频段多池共享保底",
+   "accent": "#f5b45e",
+   "rarityLabels": {
+    "5": "S级",
+    "4": "A级",
+    "3": "B级"
+   },
+   "itemIds": [
+    "zzz-e-32aa2852e8",
+    "zzz-e-11acf3f072",
+    "zzz-e-ae120e57df",
+    "zzz-e-98ba88fdcb",
+    "zzz-e-f0a2f2b6e6",
+    "zzz-e-fb63c135d1",
+    "zzz-e-ae8801119a",
+    "zzz-e-d76e94a598",
+    "zzz-e-446418c274",
+    "zzz-e-77f71b2a1c",
+    "zzz-e-1e3c2579cb",
+    "zzz-e-247b113f71",
+    "zzz-e-b8a5b1d2c3",
+    "zzz-e-749b5efeac",
+    "zzz-e-03f01b584e",
+    "zzz-e-e7a695c319",
+    "zzz-e-ad730648bf",
+    "zzz-e-11aad3194b",
+    "zzz-e-43e184a2b2",
+    "zzz-e-adfd10c091",
+    "zzz-e-d727d7a1a1",
+    "zzz-e-3d17405aef",
+    "zzz-e-1ac300240d",
+    "zzz-e-fd499dd413",
+    "zzz-e-1e99036119",
+    "zzz-e-42dd4c3b80",
+    "zzz-e-8479fb1735",
+    "zzz-e-a5228870c4",
+    "zzz-e-1ef339f9c6",
+    "zzz-e-7f099a9c7c",
+    "zzz-e-ea6a3c8fe1",
+    "zzz-a-78faa19364",
+    "zzz-a-dfcb436687",
+    "zzz-a-0790ec9bfd",
+    "zzz-a-03b76eb032",
+    "zzz-a-93de6315ba",
+    "zzz-a-a4fb8425cd",
+    "zzz-a-41c009e6eb",
+    "zzz-a-05e67fe698",
+    "zzz-a-3ec96e5b37",
+    "zzz-a-cf84964429",
+    "zzz-a-6f5d1c6210",
+    "zzz-a-965b926176",
+    "zzz-a-904ca31c8d",
+    "zzz-e-1506846c2c",
+    "zzz-e-5432e8b676",
+    "zzz-e-6f66794336",
+    "zzz-e-bc9aab9d3a",
+    "zzz-e-b83a8f0818",
+    "zzz-e-839f9a91ff",
+    "zzz-e-0e597638ad",
+    "zzz-e-568b795a8b",
+    "zzz-e-f15ddea032",
+    "zzz-e-a61ce6b70b",
+    "zzz-e-1e207255f4",
+    "zzz-e-0a7131ef0e",
+    "zzz-e-6a677ab8b0",
+    "zzz-e-1a3ee6cd09",
+    "zzz-e-6f18e95878",
+    "zzz-e-1701aae39d"
+   ],
+   "itemWeights": {
+    "zzz-a-78faa19364": 0.076923,
+    "zzz-a-dfcb436687": 0.076923,
+    "zzz-a-0790ec9bfd": 0.076923,
+    "zzz-a-03b76eb032": 0.076923,
+    "zzz-a-93de6315ba": 0.076923,
+    "zzz-a-a4fb8425cd": 0.076923,
+    "zzz-a-41c009e6eb": 0.076923,
+    "zzz-a-05e67fe698": 0.076923,
+    "zzz-a-3ec96e5b37": 0.076923,
+    "zzz-a-cf84964429": 0.076923,
+    "zzz-a-6f5d1c6210": 0.076923,
+    "zzz-a-965b926176": 0.076923,
+    "zzz-a-904ca31c8d": 0.076923,
+    "zzz-e-77f71b2a1c": 0.045455,
+    "zzz-e-1e3c2579cb": 0.045455,
+    "zzz-e-247b113f71": 0.045455,
+    "zzz-e-b8a5b1d2c3": 0.045455,
+    "zzz-e-749b5efeac": 0.045455,
+    "zzz-e-03f01b584e": 0.045455,
+    "zzz-e-e7a695c319": 0.045455,
+    "zzz-e-ad730648bf": 0.045455,
+    "zzz-e-11aad3194b": 0.045455,
+    "zzz-e-43e184a2b2": 0.045455,
+    "zzz-e-adfd10c091": 0.045455,
+    "zzz-e-d727d7a1a1": 0.045455,
+    "zzz-e-3d17405aef": 0.045455,
+    "zzz-e-1ac300240d": 0.045455,
+    "zzz-e-fd499dd413": 0.045455,
+    "zzz-e-1e99036119": 0.045455,
+    "zzz-e-42dd4c3b80": 0.045455,
+    "zzz-e-8479fb1735": 0.045455,
+    "zzz-e-a5228870c4": 0.045455,
+    "zzz-e-1ef339f9c6": 0.045455,
+    "zzz-e-7f099a9c7c": 0.045455,
+    "zzz-e-ea6a3c8fe1": 0.045455,
+    "zzz-e-d76e94a598": 1,
+    "zzz-e-446418c274": 1
+   },
+   "baseRates": {
+    "5": 0.01,
+    "4": 0.15,
+    "3": 0.84
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 80,
+     "softStartAt": 65,
+     "softStep": 0.055
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "zzz-e-32aa2852e8"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "zzz-e-d76e94a598",
+      "zzz-e-446418c274"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "zzz-engine",
+   "cost": {
+    "single": {
+     "encryptedTape": 1
+    },
+    "ten": {
+     "encryptedTape": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "zzz-b-res",
+     "rarity": 3,
+     "category": "weapon",
+     "give": {
+      "residue": 20
+     },
+     "label": "B级信号：信号残响×20"
+    },
+    {
+     "id": "zzz-a-eng",
+     "rarity": 4,
+     "category": "weapon",
+     "give": {
+      "echo": 8
+     },
+     "label": "A级音擎：信号余波×8"
+    },
+    {
+     "id": "zzz-a-ag-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 8
+     },
+     "label": "第2~7次重复A级代理人：余波×8"
+    },
+    {
+     "id": "zzz-a-ag-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 20
+     },
+     "label": "第8次起重复A级代理人：余波×20"
+    },
+    {
+     "id": "zzz-s-eng",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "echo": 40
+     },
+     "label": "S级音擎：信号余波×40"
+    },
+    {
+     "id": "zzz-s-ag-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 40
+     },
+     "label": "第2~7次重复S级代理人：余波×40"
+    },
+    {
+     "id": "zzz-s-ag-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 100
+     },
+     "label": "第8次起重复S级代理人：余波×100"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.01,
+     "consolidated": 0.02
+    },
+    "4": {
+     "base": 0.15,
+     "consolidated": 0.18
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "polychrome",
+    "perUnit": 160
+   },
+   "notes": [
+    "核对日期 2026-12-24：绝区零「音擎频段」官方公示：S级音擎基础 1.0%（综合 2.0%，本期 UP 综合 1.6%），80 抽 S 硬保底；75% 为本期限定 UP 音擎，非 UP 后下次 S 音擎必为 UP。所有「音擎频段」之间共享保底，与独家/常驻/邦布频段独立。",
+    "A级信号基础 15.0%（A级音擎 13.125%、A级代理人 1.875%），综合 18.0%，10 抽 A 或 S；A 级物品 75% 为 UP 音擎组（好斗的阿炮、比格气缸均等），非 UP 后下一次 A 级物品必为 UP 组。通过非 UP 分支内音擎与代理人各半权重，精确还原 13.125% / 1.875% 基础细分。",
+    "软保底 65 起 +5.5% 为拟合官方 2.0% 综合率的演示假设（非官方公示分段），可在工作台修改。"
+   ]
+  },
+  {
+   "id": "zzz-engine-2",
+   "name": "星韵流彩（UP 星韵流彩）",
+   "subtitle": "音擎频段 · S UP：星韵流彩",
+   "tagline": "同频段多池共享保底",
+   "accent": "#b28dff",
+   "rarityLabels": {
+    "5": "S级",
+    "4": "A级",
+    "3": "B级"
+   },
+   "itemIds": [
+    "zzz-e-25a8335843",
+    "zzz-e-11acf3f072",
+    "zzz-e-ae120e57df",
+    "zzz-e-98ba88fdcb",
+    "zzz-e-f0a2f2b6e6",
+    "zzz-e-fb63c135d1",
+    "zzz-e-ae8801119a",
+    "zzz-e-d76e94a598",
+    "zzz-e-446418c274",
+    "zzz-e-77f71b2a1c",
+    "zzz-e-1e3c2579cb",
+    "zzz-e-247b113f71",
+    "zzz-e-b8a5b1d2c3",
+    "zzz-e-749b5efeac",
+    "zzz-e-03f01b584e",
+    "zzz-e-e7a695c319",
+    "zzz-e-ad730648bf",
+    "zzz-e-11aad3194b",
+    "zzz-e-43e184a2b2",
+    "zzz-e-adfd10c091",
+    "zzz-e-d727d7a1a1",
+    "zzz-e-3d17405aef",
+    "zzz-e-1ac300240d",
+    "zzz-e-fd499dd413",
+    "zzz-e-1e99036119",
+    "zzz-e-42dd4c3b80",
+    "zzz-e-8479fb1735",
+    "zzz-e-a5228870c4",
+    "zzz-e-1ef339f9c6",
+    "zzz-e-7f099a9c7c",
+    "zzz-e-ea6a3c8fe1",
+    "zzz-a-78faa19364",
+    "zzz-a-dfcb436687",
+    "zzz-a-0790ec9bfd",
+    "zzz-a-03b76eb032",
+    "zzz-a-93de6315ba",
+    "zzz-a-a4fb8425cd",
+    "zzz-a-41c009e6eb",
+    "zzz-a-05e67fe698",
+    "zzz-a-3ec96e5b37",
+    "zzz-a-cf84964429",
+    "zzz-a-6f5d1c6210",
+    "zzz-a-965b926176",
+    "zzz-a-904ca31c8d",
+    "zzz-e-1506846c2c",
+    "zzz-e-5432e8b676",
+    "zzz-e-6f66794336",
+    "zzz-e-bc9aab9d3a",
+    "zzz-e-b83a8f0818",
+    "zzz-e-839f9a91ff",
+    "zzz-e-0e597638ad",
+    "zzz-e-568b795a8b",
+    "zzz-e-f15ddea032",
+    "zzz-e-a61ce6b70b",
+    "zzz-e-1e207255f4",
+    "zzz-e-0a7131ef0e",
+    "zzz-e-6a677ab8b0",
+    "zzz-e-1a3ee6cd09",
+    "zzz-e-6f18e95878",
+    "zzz-e-1701aae39d"
+   ],
+   "itemWeights": {
+    "zzz-a-78faa19364": 0.076923,
+    "zzz-a-dfcb436687": 0.076923,
+    "zzz-a-0790ec9bfd": 0.076923,
+    "zzz-a-03b76eb032": 0.076923,
+    "zzz-a-93de6315ba": 0.076923,
+    "zzz-a-a4fb8425cd": 0.076923,
+    "zzz-a-41c009e6eb": 0.076923,
+    "zzz-a-05e67fe698": 0.076923,
+    "zzz-a-3ec96e5b37": 0.076923,
+    "zzz-a-cf84964429": 0.076923,
+    "zzz-a-6f5d1c6210": 0.076923,
+    "zzz-a-965b926176": 0.076923,
+    "zzz-a-904ca31c8d": 0.076923,
+    "zzz-e-77f71b2a1c": 0.045455,
+    "zzz-e-1e3c2579cb": 0.045455,
+    "zzz-e-247b113f71": 0.045455,
+    "zzz-e-b8a5b1d2c3": 0.045455,
+    "zzz-e-749b5efeac": 0.045455,
+    "zzz-e-03f01b584e": 0.045455,
+    "zzz-e-e7a695c319": 0.045455,
+    "zzz-e-ad730648bf": 0.045455,
+    "zzz-e-11aad3194b": 0.045455,
+    "zzz-e-43e184a2b2": 0.045455,
+    "zzz-e-adfd10c091": 0.045455,
+    "zzz-e-d727d7a1a1": 0.045455,
+    "zzz-e-3d17405aef": 0.045455,
+    "zzz-e-1ac300240d": 0.045455,
+    "zzz-e-fd499dd413": 0.045455,
+    "zzz-e-1e99036119": 0.045455,
+    "zzz-e-42dd4c3b80": 0.045455,
+    "zzz-e-8479fb1735": 0.045455,
+    "zzz-e-a5228870c4": 0.045455,
+    "zzz-e-1ef339f9c6": 0.045455,
+    "zzz-e-7f099a9c7c": 0.045455,
+    "zzz-e-ea6a3c8fe1": 0.045455,
+    "zzz-e-d76e94a598": 1,
+    "zzz-e-446418c274": 1
+   },
+   "baseRates": {
+    "5": 0.01,
+    "4": 0.15,
+    "3": 0.84
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 80,
+     "softStartAt": 65,
+     "softStep": 0.055
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "zzz-e-25a8335843"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "zzz-e-d76e94a598",
+      "zzz-e-446418c274"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "zzz-engine",
+   "cost": {
+    "single": {
+     "encryptedTape": 1
+    },
+    "ten": {
+     "encryptedTape": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "zzz-b-res",
+     "rarity": 3,
+     "category": "weapon",
+     "give": {
+      "residue": 20
+     },
+     "label": "B级信号：信号残响×20"
+    },
+    {
+     "id": "zzz-a-eng",
+     "rarity": 4,
+     "category": "weapon",
+     "give": {
+      "echo": 8
+     },
+     "label": "A级音擎：信号余波×8"
+    },
+    {
+     "id": "zzz-a-ag-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 8
+     },
+     "label": "第2~7次重复A级代理人：余波×8"
+    },
+    {
+     "id": "zzz-a-ag-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 20
+     },
+     "label": "第8次起重复A级代理人：余波×20"
+    },
+    {
+     "id": "zzz-s-eng",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "echo": 40
+     },
+     "label": "S级音擎：信号余波×40"
+    },
+    {
+     "id": "zzz-s-ag-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 40
+     },
+     "label": "第2~7次重复S级代理人：余波×40"
+    },
+    {
+     "id": "zzz-s-ag-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 100
+     },
+     "label": "第8次起重复S级代理人：余波×100"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.01,
+     "consolidated": 0.02
+    },
+    "4": {
+     "base": 0.15,
+     "consolidated": 0.18
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "polychrome",
+    "perUnit": 160
+   },
+   "notes": [
+    "核对日期 2026-12-24：绝区零「音擎频段」官方公示：S级音擎基础 1.0%（综合 2.0%，本期 UP 综合 1.6%），80 抽 S 硬保底；75% 为本期限定 UP 音擎，非 UP 后下次 S 音擎必为 UP。所有「音擎频段」之间共享保底，与独家/常驻/邦布频段独立。",
+    "A级信号基础 15.0%（A级音擎 13.125%、A级代理人 1.875%），综合 18.0%，10 抽 A 或 S；A 级物品 75% 为 UP 音擎组（好斗的阿炮、比格气缸均等），非 UP 后下一次 A 级物品必为 UP 组。通过非 UP 分支内音擎与代理人各半权重，精确还原 13.125% / 1.875% 基础细分。",
+    "软保底 65 起 +5.5% 为拟合官方 2.0% 综合率的演示假设（非官方公示分段），可在工作台修改。"
+   ]
+  },
+  {
+   "id": "zzz-standard",
+   "name": "热门卡司（常驻频段）",
+   "subtitle": "前 5 次十连 8 折 · 首个 S 必为代理人（≤50 抽）· 300 抽自选 S 代理人",
+   "tagline": "新人折扣 + 新人保底 + 常驻自选里程碑全实现",
+   "accent": "#9aa8c7",
+   "rarityLabels": {
+    "5": "S级",
+    "4": "A级",
+    "3": "B级"
+   },
+   "itemIds": [
+    "zzz-a-0da535ab1e",
+    "zzz-a-ce88766224",
+    "zzz-a-7b1f5e0608",
+    "zzz-a-829c934826",
+    "zzz-a-fc87d9c084",
+    "zzz-a-b90e9fa960",
+    "zzz-e-11acf3f072",
+    "zzz-e-ae120e57df",
+    "zzz-e-98ba88fdcb",
+    "zzz-e-f0a2f2b6e6",
+    "zzz-e-fb63c135d1",
+    "zzz-e-ae8801119a",
+    "zzz-a-78faa19364",
+    "zzz-a-dfcb436687",
+    "zzz-a-0790ec9bfd",
+    "zzz-a-03b76eb032",
+    "zzz-a-93de6315ba",
+    "zzz-a-a4fb8425cd",
+    "zzz-a-41c009e6eb",
+    "zzz-a-05e67fe698",
+    "zzz-a-3ec96e5b37",
+    "zzz-a-cf84964429",
+    "zzz-a-6f5d1c6210",
+    "zzz-a-965b926176",
+    "zzz-a-904ca31c8d",
+    "zzz-e-77f71b2a1c",
+    "zzz-e-1e3c2579cb",
+    "zzz-e-247b113f71",
+    "zzz-e-b8a5b1d2c3",
+    "zzz-e-749b5efeac",
+    "zzz-e-03f01b584e",
+    "zzz-e-e7a695c319",
+    "zzz-e-ad730648bf",
+    "zzz-e-11aad3194b",
+    "zzz-e-43e184a2b2",
+    "zzz-e-adfd10c091",
+    "zzz-e-d727d7a1a1",
+    "zzz-e-3d17405aef",
+    "zzz-e-1ac300240d",
+    "zzz-e-fd499dd413",
+    "zzz-e-1e99036119",
+    "zzz-e-446418c274",
+    "zzz-e-42dd4c3b80",
+    "zzz-e-d76e94a598",
+    "zzz-e-8479fb1735",
+    "zzz-e-a5228870c4",
+    "zzz-e-1ef339f9c6",
+    "zzz-e-7f099a9c7c",
+    "zzz-e-ea6a3c8fe1",
+    "zzz-e-1506846c2c",
+    "zzz-e-5432e8b676",
+    "zzz-e-6f66794336",
+    "zzz-e-bc9aab9d3a",
+    "zzz-e-b83a8f0818",
+    "zzz-e-839f9a91ff",
+    "zzz-e-0e597638ad",
+    "zzz-e-568b795a8b",
+    "zzz-e-f15ddea032",
+    "zzz-e-a61ce6b70b",
+    "zzz-e-1e207255f4",
+    "zzz-e-0a7131ef0e",
+    "zzz-e-6a677ab8b0",
+    "zzz-e-1a3ee6cd09",
+    "zzz-e-6f18e95878",
+    "zzz-e-1701aae39d"
+   ],
+   "itemWeights": {
+    "zzz-a-0da535ab1e": 0.166667,
+    "zzz-a-ce88766224": 0.166667,
+    "zzz-a-7b1f5e0608": 0.166667,
+    "zzz-a-829c934826": 0.166667,
+    "zzz-a-fc87d9c084": 0.166667,
+    "zzz-a-b90e9fa960": 0.166667,
+    "zzz-e-11acf3f072": 0.166667,
+    "zzz-e-ae120e57df": 0.166667,
+    "zzz-e-98ba88fdcb": 0.166667,
+    "zzz-e-f0a2f2b6e6": 0.166667,
+    "zzz-e-fb63c135d1": 0.166667,
+    "zzz-e-ae8801119a": 0.166667,
+    "zzz-a-78faa19364": 0.076923,
+    "zzz-a-dfcb436687": 0.076923,
+    "zzz-a-0790ec9bfd": 0.076923,
+    "zzz-a-03b76eb032": 0.076923,
+    "zzz-a-93de6315ba": 0.076923,
+    "zzz-a-a4fb8425cd": 0.076923,
+    "zzz-a-41c009e6eb": 0.076923,
+    "zzz-a-05e67fe698": 0.076923,
+    "zzz-a-3ec96e5b37": 0.076923,
+    "zzz-a-cf84964429": 0.076923,
+    "zzz-a-6f5d1c6210": 0.076923,
+    "zzz-a-965b926176": 0.076923,
+    "zzz-a-904ca31c8d": 0.076923,
+    "zzz-e-77f71b2a1c": 0.041667,
+    "zzz-e-1e3c2579cb": 0.041667,
+    "zzz-e-247b113f71": 0.041667,
+    "zzz-e-b8a5b1d2c3": 0.041667,
+    "zzz-e-749b5efeac": 0.041667,
+    "zzz-e-03f01b584e": 0.041667,
+    "zzz-e-e7a695c319": 0.041667,
+    "zzz-e-ad730648bf": 0.041667,
+    "zzz-e-11aad3194b": 0.041667,
+    "zzz-e-43e184a2b2": 0.041667,
+    "zzz-e-adfd10c091": 0.041667,
+    "zzz-e-d727d7a1a1": 0.041667,
+    "zzz-e-3d17405aef": 0.041667,
+    "zzz-e-1ac300240d": 0.041667,
+    "zzz-e-fd499dd413": 0.041667,
+    "zzz-e-1e99036119": 0.041667,
+    "zzz-e-446418c274": 0.041667,
+    "zzz-e-42dd4c3b80": 0.041667,
+    "zzz-e-d76e94a598": 0.041667,
+    "zzz-e-8479fb1735": 0.041667,
+    "zzz-e-a5228870c4": 0.041667,
+    "zzz-e-1ef339f9c6": 0.041667,
+    "zzz-e-7f099a9c7c": 0.041667,
+    "zzz-e-ea6a3c8fe1": 0.041667
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.094,
+    "3": 0.9
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [],
+   "plugins": [
+    {
+     "id": "zzz-standard-newcomer",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "agentItemIds": [
+       "zzz-a-0da535ab1e",
+       "zzz-a-ce88766224",
+       "zzz-a-7b1f5e0608",
+       "zzz-a-829c934826",
+       "zzz-a-fc87d9c084",
+       "zzz-a-b90e9fa960"
+      ],
+      "rarity": 5,
+      "hardAt": 50
+     }
+    }
+   ],
+   "tenPullDiscount": {
+    "currencyId": "originalTape",
+    "count": 5,
+    "costPerTen": 8,
+    "scope": "banner"
+   },
+   "milestones": [
+    {
+     "id": "zzz-std-300",
+     "at": 300,
+     "scope": "banner",
+     "label": "常驻累计 300 抽自选一名 S 级代理人（永久一次）",
+     "rewardRarity": 5,
+     "rewardCategory": "character"
+    }
+   ],
+   "carryGroup": "zzz-standard",
+   "cost": {
+    "single": {
+     "originalTape": 1
+    },
+    "ten": {
+     "originalTape": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "zzz-b-res",
+     "rarity": 3,
+     "category": "weapon",
+     "give": {
+      "residue": 20
+     },
+     "label": "B级信号：信号残响×20"
+    },
+    {
+     "id": "zzz-a-eng",
+     "rarity": 4,
+     "category": "weapon",
+     "give": {
+      "echo": 8
+     },
+     "label": "A级音擎：信号余波×8"
+    },
+    {
+     "id": "zzz-a-ag-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 8
+     },
+     "label": "第2~7次重复A级代理人：余波×8"
+    },
+    {
+     "id": "zzz-a-ag-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 20
+     },
+     "label": "第8次起重复A级代理人：余波×20"
+    },
+    {
+     "id": "zzz-s-eng",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "echo": 40
+     },
+     "label": "S级音擎：信号余波×40"
+    },
+    {
+     "id": "zzz-s-ag-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "echo": 40
+     },
+     "label": "第2~7次重复S级代理人：余波×40"
+    },
+    {
+     "id": "zzz-s-ag-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "echo": 100
+     },
+     "label": "第8次起重复S级代理人：余波×100"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.094,
+     "consolidated": 0.144
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "polychrome",
+    "perUnit": 160
+   },
+   "notes": [
+    "官方常驻频段公示：第 1–5 次十连享 8 折（每次 8 个原装母带，单抽不折扣）；首个 S 级信号必为代理人、最多 50 次调频内必得（插件 zzz-standard-newcomer 实现：首次出 S 前只会从 6 名常驻 S 代理人中抽取，且第 50 抽强制触发）。",
+    "获得首个 S 后按常规常驻保底执行（S 0.6% 基础，代理人 0.3% / 音擎 0.3%，A 9.4% 基础，保底与其他频段独立）；累计 300 次额外自选一名 S 级代理人（在里程碑卡片下拉选择领取，仅一次）。"
+   ]
+  },
+  {
+   "id": "zzz-bangboo",
+   "name": "卓越搭档（邦布频段 · 自选 UP）",
+   "subtitle": "指定 1 个 S 级邦布 · 出 S 必为指定目标 · 换目标不清保底",
+   "tagline": "100% 指定 S 邦布 · 用邦布券调频",
+   "accent": "#ffd166",
+   "rarityLabels": {
+    "5": "S级",
+    "4": "A级",
+    "3": "B级"
+   },
+   "itemIds": [
+    "zzz-b-b871abebe5",
+    "zzz-b-d4cdb381a6",
+    "zzz-b-ff8f5f30b8",
+    "zzz-b-002c358b19",
+    "zzz-b-f8fdb8d6f9",
+    "zzz-b-4c4f24747c",
+    "zzz-b-4c89116331",
+    "zzz-b-ff62368406",
+    "zzz-b-bf4b913224",
+    "zzz-b-3f61ef92c9",
+    "zzz-b-f8c84bd4c4",
+    "zzz-b-5ea1cb98ec",
+    "zzz-b-b2b90bba1a",
+    "zzz-b-b2dcfeed76",
+    "zzz-b-ab75b773be",
+    "zzz-b-8b1253c0e6",
+    "zzz-b-6c6d63eed5",
+    "zzz-b-b30ea373c5",
+    "zzz-b-c691b4ad14",
+    "zzz-b-9d05376233",
+    "zzz-b-6a17b1f0a6",
+    "zzz-b-b2c29c0f19",
+    "zzz-b-e837e402c9",
+    "zzz-b-0f538f5417",
+    "zzz-b-ca98115c38",
+    "zzz-b-d114099c22",
+    "zzz-b-171c2e2936",
+    "zzz-b-a870928141",
+    "zzz-b-653068e3a9",
+    "zzz-b-9445217897",
+    "zzz-b-0057bcafca",
+    "zzz-b-723e006be2",
+    "zzz-b-231295c36f",
+    "zzz-b-a92383008b",
+    "zzz-e-1506846c2c",
+    "zzz-e-5432e8b676",
+    "zzz-e-6f66794336",
+    "zzz-e-bc9aab9d3a",
+    "zzz-e-b83a8f0818",
+    "zzz-e-839f9a91ff",
+    "zzz-e-0e597638ad",
+    "zzz-e-568b795a8b",
+    "zzz-e-f15ddea032",
+    "zzz-e-a61ce6b70b",
+    "zzz-e-1e207255f4",
+    "zzz-e-0a7131ef0e",
+    "zzz-e-6a677ab8b0",
+    "zzz-e-1a3ee6cd09",
+    "zzz-e-6f18e95878",
+    "zzz-e-1701aae39d"
+   ],
+   "itemWeights": {},
+   "baseRates": {
+    "5": 0.01,
+    "4": 0.15,
+    "3": 0.84
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 80,
+     "softStartAt": 65,
+     "softStep": 0.055
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "zzz-b-b871abebe5",
+      "zzz-b-d4cdb381a6",
+      "zzz-b-ff8f5f30b8",
+      "zzz-b-002c358b19",
+      "zzz-b-f8fdb8d6f9",
+      "zzz-b-4c4f24747c",
+      "zzz-b-4c89116331",
+      "zzz-b-ff62368406",
+      "zzz-b-bf4b913224",
+      "zzz-b-3f61ef92c9",
+      "zzz-b-f8c84bd4c4",
+      "zzz-b-5ea1cb98ec",
+      "zzz-b-b2b90bba1a",
+      "zzz-b-b2dcfeed76",
+      "zzz-b-ab75b773be",
+      "zzz-b-8b1253c0e6",
+      "zzz-b-6c6d63eed5",
+      "zzz-b-b30ea373c5",
+      "zzz-b-c691b4ad14",
+      "zzz-b-9d05376233",
+      "zzz-b-6a17b1f0a6",
+      "zzz-b-b2c29c0f19"
+     ],
+     "chance": 1,
+     "guaranteeEnabled": false,
+     "selectable": true
+    }
+   ],
+   "carryGroup": "zzz-bangboo",
+   "cost": {
+    "single": {
+     "bangbooTicket": 1
+    },
+    "ten": {
+     "bangbooTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "bb-s",
+     "rarity": 5,
+     "give": {
+      "bangbooCoin": 50
+     },
+     "label": "S级信号：邦布币×50"
+    },
+    {
+     "id": "bb-a",
+     "rarity": 4,
+     "give": {
+      "bangbooCoin": 10
+     },
+     "label": "A级信号：邦布币×10"
+    },
+    {
+     "id": "bb-b",
+     "rarity": 3,
+     "give": {
+      "bangbooCoin": 2
+     },
+     "label": "B级信号：邦布币×2"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.01,
+     "consolidated": 0.02
+    },
+    "4": {
+     "base": 0.15,
+     "consolidated": 0.18
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "bangbooTicket",
+    "perUnit": 1
+   },
+   "notes": [
+    "官方邦布频段公示：S 基础 1.0%（综合 2.0%），至多 80 抽必出所指定的 S 级邦布；随时可更换目标且已调频次数与保底继承（本框架自选切换不清抽数保底，因此匹配）。A 级基础 15%（综合 18%），A 级均等；B 级基础 84%。",
+    "邦布币规则：S/A/B 信号分别附赠 50/10/2 邦布币；重复邦布转化核心的细节以游戏内为准（软保底参数为拟合 2.0% 综合率的假设）。"
+   ]
+  }
+ ],
+ "defaultPoolId": "zzz-char-1"
+}

@@ -1,0 +1,2496 @@
+{
+ "id": "game-genshin",
+ "title": "原神 · 官方规则卡包",
+ "shortTitle": "原神",
+ "gameShortName": "原神",
+ "gameLabel": "原神 · 官方公示与当前卡池",
+ "kind": "game",
+ "themeColor": "#63d8ff",
+ "description": "收录当前角色活动祈愿（安娜丝塔夏）、角色活动祈愿-2（达妮卡）、神铸赋形双武器池与奔行世间常驻池，使用官方公示物品列表与头像，含捕获明光、跨池共享保底与神铸定轨。",
+ "assumptionNote": "基础概率、硬保底、UP 比例、命定值与继承规则均核对自 2026-12-24 官方公示 JSON；未公开的软保底线性分段为拟合官方综合率的假设值（已在池说明与黄条中标明）。",
+ "updatedAt": "2026-12-24",
+ "sources": [
+  {
+   "title": "《原神》祈愿概率公示官方入口",
+   "url": "https://ys.mihoyo.com/main/news/public",
+   "kind": "official"
+  },
+  {
+   "title": "当期角色活动祈愿官方公示 JSON（301）",
+   "url": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/cn_gf01/gacha/list.json",
+   "kind": "official",
+   "note": "list.json 实时指向当期 gacha_id；抓取详情含 r5_prob_list 全量物品与头像"
+  },
+  {
+   "title": "「捕获明光」机制 有问有答！",
+   "url": "https://ys.mihoyo.com/main/news/detail/125326",
+   "kind": "official"
+  },
+  {
+   "title": "原神观测枢角色索引（官方头像来源）",
+   "url": "https://baike.mihoyo.com/ys/obc/content/90/detail",
+   "kind": "official"
+  }
+ ],
+ "currencies": [
+  {
+   "id": "primogem",
+   "name": "原石",
+   "symbol": "◆",
+   "color": "#6ee7f9"
+  },
+  {
+   "id": "ticket",
+   "name": "纠缠之缘",
+   "symbol": "✦",
+   "color": "#f6c86e"
+  },
+  {
+   "id": "starlight",
+   "name": "无主的星辉",
+   "symbol": "✧",
+   "color": "#d8b4fe"
+  },
+  {
+   "id": "stardust",
+   "name": "无主的星尘",
+   "symbol": "✺",
+   "color": "#b9c6dc"
+  },
+  {
+   "id": "stella",
+   "name": "命星（统计）",
+   "symbol": "❖",
+   "color": "#ffd166"
+  }
+ ],
+ "initialWallet": {
+  "primogem": 32000,
+  "ticket": 30,
+  "starlight": 0,
+  "stardust": 0,
+  "stella": 0
+ },
+ "exchangeRules": [
+  {
+   "id": "gs-ex-1",
+   "from": "primogem",
+   "to": "ticket",
+   "fromAmount": 160,
+   "toAmount": 1,
+   "label": "160 原石 → 1 纠缠之缘"
+  }
+ ],
+ "pricing": {
+  "currencyId": "primogem",
+  "perPull": 160
+ },
+ "items": [
+  {
+   "id": "gs-1d39546fb11a",
+   "name": "梦见月瑞希",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2025/02/10/50494840/d6aa6797e523529d661616e268e74380_389705375310379015.png"
+  },
+  {
+   "id": "gs-df2eead57217",
+   "name": "迪希雅",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2023/03/21/195563531/3499be9a309249e2ddf1a0533af1f4c7_958475410876966785.png"
+  },
+  {
+   "id": "gs-cc08998709c6",
+   "name": "提纳里",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/08/23/75379475/6953568084aaa02bc7a774430f1f3b56_9172357402103659910.png"
+  },
+  {
+   "id": "gs-68f76f35e27f",
+   "name": "刻晴",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/666155bbd60391341253e4b1daace9d4_2687379046030308520.png"
+  },
+  {
+   "id": "gs-06bb0121f58d",
+   "name": "莫娜",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/02/16/6276411/d7d8e4a15f70e31a16edaa6d7389437f_2242463119371173498.png"
+  },
+  {
+   "id": "gs-79fd5031739a",
+   "name": "七七",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/a08d22cf34d2836519a80a8537fe12c8_7861266877849414180.png"
+  },
+  {
+   "id": "gs-a8b46540f50b",
+   "name": "迪卢克",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/8ae58465155b31a21319522383027436_4999468226785017726.png"
+  },
+  {
+   "id": "gs-bde383b7559d",
+   "name": "琴",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/02/16/6276411/a7608c6a588467440f7685a22ab6547c_3946325001679449884.png"
+  },
+  {
+   "id": "gs-22d01250bd31",
+   "name": "天空之刃",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/b/b3/2urdl9gefzany9q187g5t2gt4lngx3z.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%A4%A9%E7%A9%BA%E4%B9%8B%E5%88%83.png"
+  },
+  {
+   "id": "gs-5dc6bf42d4d9",
+   "name": "风鹰剑",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/d/d4/kclgnsku7a2woxzjbiodqcb3srj62o0.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%A3%8E%E9%B9%B0%E5%89%91.png"
+  },
+  {
+   "id": "gs-682bb1eb9dd0",
+   "name": "狼的末路",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/5/58/mp7xp7pqxp71dzcrrmtpz3lfxw2b77i.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%8B%BC%E7%9A%84%E6%9C%AB%E8%B7%AF.png"
+  },
+  {
+   "id": "gs-5b8bcb1d8345",
+   "name": "天空之傲",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/9/94/boqyj60h2y8dlw63002pwymwpfx4eop.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%A4%A9%E7%A9%BA%E4%B9%8B%E5%82%B2.png"
+  },
+  {
+   "id": "gs-90700e91cb24",
+   "name": "和璞鸢",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/2/2b/0q50id6gus0gfznemks47f1lq5gijas.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%92%8C%E7%92%9E%E9%B8%A2.png"
+  },
+  {
+   "id": "gs-7a67194a724a",
+   "name": "天空之脊",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/5/52/fxe19mciwniywskjswhibsnfic3f1gq.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%A4%A9%E7%A9%BA%E4%B9%8B%E8%84%8A.png"
+  },
+  {
+   "id": "gs-e70cef29374e",
+   "name": "四风原典",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/5/53/t9tdtealvdebzypslwmn3dcnudqc2fw.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%9B%9B%E9%A3%8E%E5%8E%9F%E5%85%B8.png"
+  },
+  {
+   "id": "gs-ab5fbcf5e759",
+   "name": "天空之卷",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/b/b9/ayz9dbucf7dmjattgol38j4xo0y6e7g.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%A4%A9%E7%A9%BA%E4%B9%8B%E5%8D%B7.png"
+  },
+  {
+   "id": "gs-5886668aedaa",
+   "name": "阿莫斯之弓",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/8/8a/bapgymf9c8iryzuiku9yvvk2nh3zd7u.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%98%BF%E8%8E%AB%E6%96%AF%E4%B9%8B%E5%BC%93.png"
+  },
+  {
+   "id": "gs-552d1d7c503b",
+   "name": "天空之翼",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/a/a5/84qmidfxcvdkeqm33xk0r0rndbobk4a.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%A4%A9%E7%A9%BA%E4%B9%8B%E7%BF%BC.png"
+  },
+  {
+   "id": "gs-c141d4c94bd5",
+   "name": "阿罗夏",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/vxvbKMdJBHknkRK18PS6_6uSdttfUtT.png"
+  },
+  {
+   "id": "gs-de8d26dbf5b1",
+   "name": "瓦列里",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2026/10/25/50494840/727179ec9bc250c790a6b7ea63adec89_8535002066688656480.png"
+  },
+  {
+   "id": "gs-969d7d26904a",
+   "name": "布伦妮",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2026/05/14/50494840/74aed1aa8dbcf9161899ec11f9ff7158_4356580513562050351.png"
+  },
+  {
+   "id": "gs-68bfa879f9ba",
+   "name": "叶洛亚",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2026/01/20/50494840/d68586865050e3ed28818a953f72ae91_4127645977428942983.png"
+  },
+  {
+   "id": "gs-0234f83ffa77",
+   "name": "雅珂达",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2025/11/28/50494840/2d8bafcf920d23e6b0307bfbb8287547_1851629366329380334.png"
+  },
+  {
+   "id": "gs-195c29ba991c",
+   "name": "爱诺",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2025/09/02/50494840/b1ee842a84eca650e1bfe380113e02bd_7400282632413554498.png"
+  },
+  {
+   "id": "gs-6381e0bee116",
+   "name": "塔利雅",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2025/06/11/50494840/9508cb49aeb8ab876dc013c5a7e08272_3046493633434450631.png"
+  },
+  {
+   "id": "gs-36fa9aa8f5bb",
+   "name": "伊法",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2025/04/30/50494840/2e3d4c0271c4a08f524c767ba0166c18_3571952643229256603.png"
+  },
+  {
+   "id": "gs-1d1d827b0860",
+   "name": "伊安珊",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2025/03/20/50494840/19d45814816f79b54e2dd3fb5e212615_7586309228486916731.png"
+  },
+  {
+   "id": "gs-83fff4e175d9",
+   "name": "蓝砚",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2024/12/25/4328207/3f06ace813ea5d401cce5088257212ee_1796029922647873700.png"
+  },
+  {
+   "id": "gs-bf9fbae783c2",
+   "name": "欧洛伦",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2024/11/15/6276411/83cabdbf42c9f395ecc6bbe370b6cc86_2387313554830714373.png"
+  },
+  {
+   "id": "gs-2d16f7ee3077",
+   "name": "卡齐娜",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2024/08/23/4328207/915caed11374ed6c80912d334d3acee3_3325609054012637151.png"
+  },
+  {
+   "id": "gs-398b16f58506",
+   "name": "赛索斯",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2024/06/25/195563531/94b2aad4aa86087da3427cfd13223406_1838144106966207925.png"
+  },
+  {
+   "id": "gs-038529182294",
+   "name": "嘉明",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2024/01/27/4328207/2b04443b4a98a07ab7e933399fbd2e6e_8078545953039492000.png"
+  },
+  {
+   "id": "gs-f7fc526bd00c",
+   "name": "夏沃蕾",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2024/01/04/4328207/e77bf4b2d49e3cc50545b83dc071d3a6_7850725164094643458.png"
+  },
+  {
+   "id": "gs-3b9fb798ca7c",
+   "name": "夏洛蒂",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/wiki-user-upload/2023/11/04/4328207/36006d0ad619b747c9df0f40dfd01c10_7459161693395273701.png"
+  },
+  {
+   "id": "gs-7c7bd4a3cc6a",
+   "name": "菲米尼",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/ys-obc/2023/08/25/183046623/89f7db6b71496415c3ddab8d5d2c049c_963653190890281567.png"
+  },
+  {
+   "id": "gs-900bf6c6279d",
+   "name": "琳妮特",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/ys-obc/2023/08/17/24077343/74feea88c304c86a33be3fd191d055dc_2469184593388252358.png"
+  },
+  {
+   "id": "gs-e633745bd158",
+   "name": "卡维",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2023/04/11/4328207/27f90730a0c5c4d6ff4d29ebfb1c5d60_7616208328714055928.png"
+  },
+  {
+   "id": "gs-e5d0da44984b",
+   "name": "米卡",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2023/03/18/4328207/37fed1b2ed047eeea78833328ffb27e4_8054575673536318186.png"
+  },
+  {
+   "id": "gs-ae6ecf8f8261",
+   "name": "瑶瑶",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2023/01/17/4328207/6616c1963d8b8cd12303e683872778d6_5414525268363973241.png"
+  },
+  {
+   "id": "gs-ac9b5a5133c6",
+   "name": "珐露珊",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/12/06/4328207/38a192da1174b705cc6648e854162ab0_6403431489397028121.png"
+  },
+  {
+   "id": "gs-56da94a4c21e",
+   "name": "莱依拉",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/Y7QY5S1PbEqr6s899iaL_sRXyOi0Z28.png"
+  },
+  {
+   "id": "gs-0af02981c33a",
+   "name": "坎蒂丝",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/09/20/4328207/0587df6ac5144c9dd023b0f73ceaf8be_7837788427682725710.png"
+  },
+  {
+   "id": "gs-73f682e2e2f7",
+   "name": "多莉",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/09/07/195563531/844969ce9b8bc5ebf9d1be69d7b6d7b2_4659886404719657655.png"
+  },
+  {
+   "id": "gs-230e9f59acf0",
+   "name": "柯莱",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/08/23/75379475/a0150a8489abc5011a44b4f6419ccec7_2812696932246907984.png"
+  },
+  {
+   "id": "gs-6692b6f23896",
+   "name": "久岐忍",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/05/10/4328207/33c41932d1b5531ac73bca243c761816_9206912725698153960.png"
+  },
+  {
+   "id": "gs-72d76aed1f4e",
+   "name": "云堇",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/01/05/16314655/6f4bbe7d060f72a0c84e868887ac7a32_4711867403945994990.png"
+  },
+  {
+   "id": "gs-4265ec487aba",
+   "name": "绮良良",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://act-upload.mihoyo.com/ys-obc/2023/05/22/4328207/3d3c77af378ae13a284da6ee46e7c8a5_6115762659247939353.png"
+  },
+  {
+   "id": "gs-a32f23fd3f20",
+   "name": "鹿野院平藏",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/07/09/4328207/cc145e6cd2f0dacb39ce36f7ebf257fc_7138351098291917226.png"
+  },
+  {
+   "id": "gs-b44a593cbeb2",
+   "name": "九条裟罗",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/09/01/16314655/5284b4f47bf6d9e9451d79ad5066d744_9148992125502860596.png"
+  },
+  {
+   "id": "gs-c3cdd0b09d21",
+   "name": "五郎",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/12/14/16314655/1535aaa6189d4262445c0a66ead22eb9_8396030312270652951.png"
+  },
+  {
+   "id": "gs-08072d73f6ce",
+   "name": "早柚",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/10/75276545/4f50355892c08017346ea3ab80071b9c_1725343112540399387.png"
+  },
+  {
+   "id": "gs-2a1c3c72056d",
+   "name": "托马",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/11/02/16314655/f4b404cae89b96327a5b87500f7833c9_6577116317420146203.png"
+  },
+  {
+   "id": "gs-da7e31344a44",
+   "name": "烟绯",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/b8952d8a5d2d266126ce370c4eb78438_4209492093986588378.png"
+  },
+  {
+   "id": "gs-129a28d7d638",
+   "name": "罗莎莉亚",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/02/16/6276411/bdec34acae15315368017c1dbc29e106_1767613545250694082.png"
+  },
+  {
+   "id": "gs-16ebbcd59037",
+   "name": "辛焱",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/a4b09e58a0d52ea0808b4cef5725ac93_6743022430414510479.png"
+  },
+  {
+   "id": "gs-079f0497bb57",
+   "name": "砂糖",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/EbUNZ099P8jUY3PTYFq4_iWTCGeP5zJ.png"
+  },
+  {
+   "id": "gs-7d6e757dfed1",
+   "name": "迪奥娜",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/759f0ebba20d33f606c2ecc025b9b586_6011368354846344391.png"
+  },
+  {
+   "id": "gs-d8e31c80b2b6",
+   "name": "重云",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/0bd80f58871b97281be47fcd6e2d7487_1302151446666002486.png"
+  },
+  {
+   "id": "gs-a9f87c8fd948",
+   "name": "诺艾尔",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/5cd5b91e504b2466197796cb26fcb7be_508847912159113655.png"
+  },
+  {
+   "id": "gs-6aa4bbfa3cbf",
+   "name": "班尼特",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/498b43ef0d21c4e2c1d7a1dea0deea3f_2145838239611168396.png"
+  },
+  {
+   "id": "gs-356f7d7ee206",
+   "name": "菲谢尔",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/18a67c8802d7184db1449693908fe6cf_7858478886557060389.png"
+  },
+  {
+   "id": "gs-e54dab77b9d1",
+   "name": "凝光",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/e4e41cdfac3bdc225f0b847f2cc2cd72_5640782607282153058.png"
+  },
+  {
+   "id": "gs-a02a8a191365",
+   "name": "行秋",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/cd48b60376438c60dbaaa8a85e6a480b_2048377578381627282.png"
+  },
+  {
+   "id": "gs-e1ff99d9c299",
+   "name": "北斗",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/0f7406a1ea1b7fb827d7abe14bfe83e8_3108123811393147392.png"
+  },
+  {
+   "id": "gs-0e3063a85d79",
+   "name": "香菱",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/83a69074378a0837ca65d33e9052d729_6648871595979928785.png"
+  },
+  {
+   "id": "gs-b4369dd9943f",
+   "name": "安柏",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2022/02/16/6276411/138132721f21bf60c53a8935a8fb0107_8908120754759624960.png"
+  },
+  {
+   "id": "gs-ce6899bf4485",
+   "name": "雷泽",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/24edfa5586de73329a2b2c5c5d4262a3_3505783202009716970.png"
+  },
+  {
+   "id": "gs-d72a3f16d2ec",
+   "name": "凯亚",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/60d8b985eef1e6e0e959410893a75dc0_6659933186171988912.png"
+  },
+  {
+   "id": "gs-8325c61d34ed",
+   "name": "芭芭拉",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/7f1ac500bafa0526438e4e5b95165991_9116453886373904076.png"
+  },
+  {
+   "id": "gs-3ca67210e965",
+   "name": "丽莎",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://uploadstatic.mihoyo.com/ys-obc/2021/08/23/75276545/014d59ec5b78c3499b90f45fc80c00a4_5392359609224242061.png"
+  },
+  {
+   "id": "gs-6f7545b7ded5",
+   "name": "匣里龙吟",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/nEIrEfOxVNZFQSHIci1t_6PpcFmQSOm.png"
+  },
+  {
+   "id": "gs-7c4b3aa791e1",
+   "name": "祭礼剑",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/1/17/auqiq02ozoeg1o5ovxf69xz7s3ja2bs.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%A5%AD%E7%A4%BC%E5%89%91.png"
+  },
+  {
+   "id": "gs-a68d9ce33e7a",
+   "name": "笛剑",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/2/2f/m2c6vleaqcnz1d9vi9hfksc7vygrazs.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%AC%9B%E5%89%91.png"
+  },
+  {
+   "id": "gs-6944377a710a",
+   "name": "西风剑",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/8/89/kxbioqm7b061y76hk65jarxko79p43i.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E8%A5%BF%E9%A3%8E%E5%89%91.png"
+  },
+  {
+   "id": "gs-afa5b7fb67c1",
+   "name": "雨裁",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/6QlGaL5mm6ArwyDjucX9_QJYW9kuEvJ.png"
+  },
+  {
+   "id": "gs-a06a72ddba6f",
+   "name": "祭礼大剑",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/4/43/0hp1fp5w9mg035q575h9zwlu5vc0yjo.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%A5%AD%E7%A4%BC%E5%A4%A7%E5%89%91.png"
+  },
+  {
+   "id": "gs-d57fd76e04c9",
+   "name": "钟剑",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/6/62/crn9rynb1jkcnbl0ogrvgmhidymygmy.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%92%9F%E5%89%91.png"
+  },
+  {
+   "id": "gs-17cb888992ca",
+   "name": "西风大剑",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/e/e3/t1qivld8jgkegdb89rnaml66n6xdlh6.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E8%A5%BF%E9%A3%8E%E5%A4%A7%E5%89%91.png"
+  },
+  {
+   "id": "gs-5e464714b0be",
+   "name": "西风长枪",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/GlQEkoIB5vbX7FTH6s3y_CJQBsOveof.png"
+  },
+  {
+   "id": "gs-1dc37230e0e7",
+   "name": "匣里灭辰",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/2/21/mdk1blexj41i425fmjlxbgpj740gggq.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%8C%A3%E9%87%8C%E7%81%AD%E8%BE%B0.png"
+  },
+  {
+   "id": "gs-06684c5e8b35",
+   "name": "昭心",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/0/0a/q7o6enmv9njj4r9jng7ykw5ukbbk1im.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E6%98%AD%E5%BF%83.png"
+  },
+  {
+   "id": "gs-6d486b6d9575",
+   "name": "祭礼残章",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/KRb8XoiyZpfAgQLOnTJy_ltVZkqHHRL.png"
+  },
+  {
+   "id": "gs-08c3e98db354",
+   "name": "流浪乐章",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/e/e9/grxns24e1obmjg083ou4pzr5yfj5opq.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E6%B5%81%E6%B5%AA%E4%B9%90%E7%AB%A0.png"
+  },
+  {
+   "id": "gs-708ef1fac58b",
+   "name": "西风秘典",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/e/eb/hgdc3qg3oy0cuthjvyzyi0bsadxkyq0.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E8%A5%BF%E9%A3%8E%E7%A7%98%E5%85%B8.png"
+  },
+  {
+   "id": "gs-2f4c15100584",
+   "name": "弓藏",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/a/a3/as84sap4e2ba94xibh7ggblunbfpgjg.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%BC%93%E8%97%8F.png"
+  },
+  {
+   "id": "gs-46f933379798",
+   "name": "祭礼弓",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/3/36/7ncno1j2z93y9ol8njv6fta8x2qebcy.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%A5%AD%E7%A4%BC%E5%BC%93.png"
+  },
+  {
+   "id": "gs-18d0a1d8b77e",
+   "name": "绝弦",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/c/ca/4kudk4w9rf5h4u7bumf4y05gft0wtng.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%BB%9D%E5%BC%A6.png"
+  },
+  {
+   "id": "gs-2204eba8eb14",
+   "name": "西风猎弓",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/0/0a/0wkj7bmxj83x5vlhyv5t4o4xk26yn70.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E8%A5%BF%E9%A3%8E%E7%8C%8E%E5%BC%93.png"
+  },
+  {
+   "id": "gs-999869d6cc3a",
+   "name": "飞天御剑",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/6/65/k4sk9nnzl0sd815zu8qtyrkbivkfwsd.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%A3%9E%E5%A4%A9%E5%BE%A1%E5%89%91.png"
+  },
+  {
+   "id": "gs-09e432636fb0",
+   "name": "黎明神剑",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/b/b5/5s01b6tfvayezu2paornf6qydctnfmo.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%BB%8E%E6%98%8E%E7%A5%9E%E5%89%91.png"
+  },
+  {
+   "id": "gs-e575651bef0a",
+   "name": "冷刃",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/b/bb/i7xnlupq2obnb0s2itg8ppp4p26rhbf.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%86%B7%E5%88%83.png"
+  },
+  {
+   "id": "gs-edf8b5f1f90c",
+   "name": "以理服人",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/6/6d/d2oksoy0mf6a665wc1vc3mp7ku4q8hw.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E4%BB%A5%E7%90%86%E6%9C%8D%E4%BA%BA.png"
+  },
+  {
+   "id": "gs-4dfe95462784",
+   "name": "沐浴龙血的剑",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/3/34/puimm10h0zweld4fwsihkoab9gaypz8.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E6%B2%90%E6%B5%B4%E9%BE%99%E8%A1%80%E7%9A%84%E5%89%91.png"
+  },
+  {
+   "id": "gs-b7a6019bd265",
+   "name": "铁影阔剑",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/1/18/9ovcgyecnm4sjsokxwns9zyexfnmix7.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%93%81%E5%BD%B1%E9%98%94%E5%89%91.png"
+  },
+  {
+   "id": "gs-dbdcf2adebb6",
+   "name": "黑缨枪",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/d/d7/r0vqks09lu2blo1wngkloboppo4p631.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%BB%91%E7%BC%A8%E6%9E%AA.png"
+  },
+  {
+   "id": "gs-d04a6f0890d1",
+   "name": "翡玉法球",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/c/cc/52mco0ag9igaudsnpxj464w4id0tqju.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%BF%A1%E7%8E%89%E6%B3%95%E7%90%83.png"
+  },
+  {
+   "id": "gs-796476cf82c8",
+   "name": "讨龙英杰谭",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/5/52/bpjp6yffanufnki2ekm35t9y0713f8d.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E8%AE%A8%E9%BE%99%E8%8B%B1%E6%9D%B0%E8%B0%AD.png"
+  },
+  {
+   "id": "gs-0e97e0fba735",
+   "name": "魔导绪论",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/6/6c/agi14scs8jv5thufts08okc0se7hala.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%AD%94%E5%AF%BC%E7%BB%AA%E8%AE%BA.png"
+  },
+  {
+   "id": "gs-4eba02a75c9e",
+   "name": "弹弓",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/1/12/fqkgqsrp3be57ofb0lotfuwygogiw5u.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E5%BC%B9%E5%BC%93.png"
+  },
+  {
+   "id": "gs-e6d582608efb",
+   "name": "神射手之誓",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/9/9a/05oarsagsztx365n1xkbjzib5jaequ6.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E7%A5%9E%E5%B0%84%E6%89%8B%E4%B9%8B%E8%AA%93.png"
+  },
+  {
+   "id": "gs-8ff991c24078",
+   "name": "鸦羽弓",
+   "rarity": 3,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/ys/thumb/b/b5/bk0q6swbl2ybnjetlkuyx0ycvbkhda1.png/220px-%E6%97%A0%E8%83%8C%E6%99%AF-%E6%AD%A6%E5%99%A8-%E9%B8%A6%E7%BE%BD%E5%BC%93.png"
+  },
+  {
+   "id": "gs-dc92a2f03b60",
+   "name": "安娜丝塔夏",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/eyYArnjrRwy7vgUy9DmH_YdO4lCoP0j.png",
+   "accent": "#35AACCFF"
+  },
+  {
+   "id": "gs-e32386449a8b",
+   "name": "银昼",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/Iyck4RGb6qs3T1NzxM3i_E8c4FIk8R5.png"
+  },
+  {
+   "id": "gs-c26f9e8370e6",
+   "name": "春潮",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/0PzHDMMZLKukeFVGitVm_zBBiPjDvr6.png"
+  },
+  {
+   "id": "gs-af3ca8675777",
+   "name": "柔风游弦",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/kenydCtTHr5qyVDZmzYR_EXgAXtcHlS.png"
+  },
+  {
+   "id": "gs-1cb4131af2e7",
+   "name": "达妮卡",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hk4e/_pic_source_/OBFaMLviu7Ee9g851kRt_J3pEkIZhpw.png",
+   "accent": "#6957C2FF"
+  }
+ ],
+ "pools": [
+  {
+   "id": "gs-char-1",
+   "name": "极夜初晓时（UP 安娜丝塔夏）",
+   "subtitle": "5★ UP：安娜丝塔夏 · 角色活动祈愿",
+   "tagline": "官方公示当期卡池",
+   "accent": "#35aacc",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "gs-dc92a2f03b60",
+    "gs-1d39546fb11a",
+    "gs-df2eead57217",
+    "gs-cc08998709c6",
+    "gs-68f76f35e27f",
+    "gs-06bb0121f58d",
+    "gs-79fd5031739a",
+    "gs-a8b46540f50b",
+    "gs-bde383b7559d",
+    "gs-c141d4c94bd5",
+    "gs-56da94a4c21e",
+    "gs-079f0497bb57",
+    "gs-de8d26dbf5b1",
+    "gs-969d7d26904a",
+    "gs-68bfa879f9ba",
+    "gs-0234f83ffa77",
+    "gs-195c29ba991c",
+    "gs-6381e0bee116",
+    "gs-36fa9aa8f5bb",
+    "gs-1d1d827b0860",
+    "gs-83fff4e175d9",
+    "gs-bf9fbae783c2",
+    "gs-2d16f7ee3077",
+    "gs-398b16f58506",
+    "gs-038529182294",
+    "gs-f7fc526bd00c",
+    "gs-3b9fb798ca7c",
+    "gs-7c7bd4a3cc6a",
+    "gs-900bf6c6279d",
+    "gs-e633745bd158",
+    "gs-e5d0da44984b",
+    "gs-ae6ecf8f8261",
+    "gs-ac9b5a5133c6",
+    "gs-0af02981c33a",
+    "gs-73f682e2e2f7",
+    "gs-230e9f59acf0",
+    "gs-6692b6f23896",
+    "gs-72d76aed1f4e",
+    "gs-4265ec487aba",
+    "gs-a32f23fd3f20",
+    "gs-b44a593cbeb2",
+    "gs-c3cdd0b09d21",
+    "gs-08072d73f6ce",
+    "gs-2a1c3c72056d",
+    "gs-da7e31344a44",
+    "gs-129a28d7d638",
+    "gs-16ebbcd59037",
+    "gs-7d6e757dfed1",
+    "gs-d8e31c80b2b6",
+    "gs-a9f87c8fd948",
+    "gs-6aa4bbfa3cbf",
+    "gs-356f7d7ee206",
+    "gs-e54dab77b9d1",
+    "gs-a02a8a191365",
+    "gs-e1ff99d9c299",
+    "gs-0e3063a85d79",
+    "gs-ce6899bf4485",
+    "gs-8325c61d34ed",
+    "gs-6f7545b7ded5",
+    "gs-7c4b3aa791e1",
+    "gs-a68d9ce33e7a",
+    "gs-6944377a710a",
+    "gs-afa5b7fb67c1",
+    "gs-a06a72ddba6f",
+    "gs-d57fd76e04c9",
+    "gs-17cb888992ca",
+    "gs-5e464714b0be",
+    "gs-1dc37230e0e7",
+    "gs-06684c5e8b35",
+    "gs-6d486b6d9575",
+    "gs-08c3e98db354",
+    "gs-708ef1fac58b",
+    "gs-2f4c15100584",
+    "gs-46f933379798",
+    "gs-18d0a1d8b77e",
+    "gs-2204eba8eb14",
+    "gs-999869d6cc3a",
+    "gs-09e432636fb0",
+    "gs-e575651bef0a",
+    "gs-edf8b5f1f90c",
+    "gs-4dfe95462784",
+    "gs-b7a6019bd265",
+    "gs-dbdcf2adebb6",
+    "gs-d04a6f0890d1",
+    "gs-796476cf82c8",
+    "gs-0e97e0fba735",
+    "gs-4eba02a75c9e",
+    "gs-e6d582608efb",
+    "gs-8ff991c24078"
+   ],
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "gs-dc92a2f03b60"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "gs-c141d4c94bd5",
+      "gs-56da94a4c21e",
+      "gs-079f0497bb57"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "itemWeights": {
+    "gs-dc92a2f03b60": 1,
+    "gs-de8d26dbf5b1": 0.021739,
+    "gs-969d7d26904a": 0.021739,
+    "gs-68bfa879f9ba": 0.021739,
+    "gs-0234f83ffa77": 0.021739,
+    "gs-195c29ba991c": 0.021739,
+    "gs-6381e0bee116": 0.021739,
+    "gs-36fa9aa8f5bb": 0.021739,
+    "gs-1d1d827b0860": 0.021739,
+    "gs-83fff4e175d9": 0.021739,
+    "gs-bf9fbae783c2": 0.021739,
+    "gs-2d16f7ee3077": 0.021739,
+    "gs-398b16f58506": 0.021739,
+    "gs-038529182294": 0.021739,
+    "gs-f7fc526bd00c": 0.021739,
+    "gs-3b9fb798ca7c": 0.021739,
+    "gs-7c7bd4a3cc6a": 0.021739,
+    "gs-900bf6c6279d": 0.021739,
+    "gs-e633745bd158": 0.021739,
+    "gs-e5d0da44984b": 0.021739,
+    "gs-ae6ecf8f8261": 0.021739,
+    "gs-ac9b5a5133c6": 0.021739,
+    "gs-0af02981c33a": 0.021739,
+    "gs-73f682e2e2f7": 0.021739,
+    "gs-230e9f59acf0": 0.021739,
+    "gs-6692b6f23896": 0.021739,
+    "gs-72d76aed1f4e": 0.021739,
+    "gs-4265ec487aba": 0.021739,
+    "gs-a32f23fd3f20": 0.021739,
+    "gs-b44a593cbeb2": 0.021739,
+    "gs-c3cdd0b09d21": 0.021739,
+    "gs-08072d73f6ce": 0.021739,
+    "gs-2a1c3c72056d": 0.021739,
+    "gs-da7e31344a44": 0.021739,
+    "gs-129a28d7d638": 0.021739,
+    "gs-16ebbcd59037": 0.021739,
+    "gs-7d6e757dfed1": 0.021739,
+    "gs-d8e31c80b2b6": 0.021739,
+    "gs-a9f87c8fd948": 0.021739,
+    "gs-6aa4bbfa3cbf": 0.021739,
+    "gs-356f7d7ee206": 0.021739,
+    "gs-e54dab77b9d1": 0.021739,
+    "gs-a02a8a191365": 0.021739,
+    "gs-e1ff99d9c299": 0.021739,
+    "gs-0e3063a85d79": 0.021739,
+    "gs-ce6899bf4485": 0.021739,
+    "gs-8325c61d34ed": 0.021739,
+    "gs-6f7545b7ded5": 0.055556,
+    "gs-7c4b3aa791e1": 0.055556,
+    "gs-a68d9ce33e7a": 0.055556,
+    "gs-6944377a710a": 0.055556,
+    "gs-afa5b7fb67c1": 0.055556,
+    "gs-a06a72ddba6f": 0.055556,
+    "gs-d57fd76e04c9": 0.055556,
+    "gs-17cb888992ca": 0.055556,
+    "gs-5e464714b0be": 0.055556,
+    "gs-1dc37230e0e7": 0.055556,
+    "gs-06684c5e8b35": 0.055556,
+    "gs-6d486b6d9575": 0.055556,
+    "gs-08c3e98db354": 0.055556,
+    "gs-708ef1fac58b": 0.055556,
+    "gs-2f4c15100584": 0.055556,
+    "gs-46f933379798": 0.055556,
+    "gs-18d0a1d8b77e": 0.055556,
+    "gs-2204eba8eb14": 0.055556,
+    "gs-c141d4c94bd5": 1,
+    "gs-56da94a4c21e": 1,
+    "gs-079f0497bb57": 1,
+    "gs-999869d6cc3a": 1,
+    "gs-09e432636fb0": 1,
+    "gs-e575651bef0a": 1,
+    "gs-edf8b5f1f90c": 1,
+    "gs-4dfe95462784": 1,
+    "gs-b7a6019bd265": 1,
+    "gs-dbdcf2adebb6": 1,
+    "gs-d04a6f0890d1": 1,
+    "gs-796476cf82c8": 1,
+    "gs-0e97e0fba735": 1,
+    "gs-4eba02a75c9e": 1,
+    "gs-e6d582608efb": 1,
+    "gs-8ff991c24078": 1
+   },
+   "carryGroup": "gs-char-event",
+   "cost": {
+    "single": {
+     "ticket": 1
+    },
+    "ten": {
+     "ticket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "gs-r3",
+     "rarity": 3,
+     "label": "3星武器副产物：星尘×15",
+     "give": {
+      "stardust": 15
+     }
+    },
+    {
+     "id": "gs-w4",
+     "rarity": 4,
+     "category": "weapon",
+     "label": "4星武器副产物：星辉×2",
+     "give": {
+      "starlight": 2
+     }
+    },
+    {
+     "id": "gs-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 2,
+      "stella": 1
+     },
+     "label": "重复4星角色（命星未满）"
+    },
+    {
+     "id": "gs-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 5
+     },
+     "label": "满命后重复4星角色"
+    },
+    {
+     "id": "gs-w5",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "starlight": 10
+     },
+     "label": "5星武器副产物：星辉×10"
+    },
+    {
+     "id": "gs-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 10,
+      "stella": 1
+     },
+     "label": "重复5星角色（命星未满）"
+    },
+    {
+     "id": "gs-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 25
+     },
+     "label": "满命后重复5星角色（折算星辉展示）"
+    }
+   ],
+   "pricingEquivalent": {
+    "currencyId": "primogem",
+    "perUnit": 160
+   },
+   "notes": [
+    "数据核对日期 2026-12-24：直接读取米哈游官方 gacha_info 当期角色活动祈愿公示 JSON（5★ 0.6%、综合 1.6%、90 硬保底；4★ 5.1%、综合 13%、10 抽 4★+ 且保底时 99.4% 4★ / 0.6% 5★；50% UP、歪后下次同档必 UP）。",
+    "「角色活动祈愿」与「角色活动祈愿-2」保底完全共享（同一 carryGroup：gs-char-event），切到另一池垫刀与大保底都保留。",
+    "捕获明光官方披露：基础 0.018%、非必得综合 UP 占比 55%、连续三次在第二次出 5★ 才中 UP 时下次必触发。本配置保留确定性连歪保护，并叠加反解校准的 randomChance≈0.042122，使非必得综合 UP 精确回到 55%（拟合官方 1.103% 单 UP 综合率）。软保底（74 起）为拟合 1.6% 综合率的假设参数，官方未公布线性分段，可在工作台修改。",
+    "4★ 非 UP 候选在角色与武器之间按权重各半分配，与官方“4★ 角色基础 2.55% + 4★ 武器基础 2.55%”对齐。命星/星辉/星尘副产物按官方规则结算；无主的命星折算为星辉展示。"
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "plugins": [
+    {
+     "id": "capturing-radiance",
+     "enabled": true,
+     "scope": "carryGroup",
+     "options": {
+      "rarity": 5,
+      "consecutiveDelayedCycles": 3,
+      "randomChance": 0.04212200316174691
+     }
+    }
+   ]
+  },
+  {
+   "id": "gs-char-2",
+   "name": "奉星执仪（UP 达妮卡）",
+   "subtitle": "5★ UP：达妮卡 · 角色活动祈愿-2（与上池共享保底）",
+   "tagline": "官方公示当期卡池",
+   "accent": "#6957c2",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "gs-1cb4131af2e7",
+    "gs-1d39546fb11a",
+    "gs-df2eead57217",
+    "gs-cc08998709c6",
+    "gs-68f76f35e27f",
+    "gs-06bb0121f58d",
+    "gs-79fd5031739a",
+    "gs-a8b46540f50b",
+    "gs-bde383b7559d",
+    "gs-c141d4c94bd5",
+    "gs-56da94a4c21e",
+    "gs-079f0497bb57",
+    "gs-de8d26dbf5b1",
+    "gs-969d7d26904a",
+    "gs-68bfa879f9ba",
+    "gs-0234f83ffa77",
+    "gs-195c29ba991c",
+    "gs-6381e0bee116",
+    "gs-36fa9aa8f5bb",
+    "gs-1d1d827b0860",
+    "gs-83fff4e175d9",
+    "gs-bf9fbae783c2",
+    "gs-2d16f7ee3077",
+    "gs-398b16f58506",
+    "gs-038529182294",
+    "gs-f7fc526bd00c",
+    "gs-3b9fb798ca7c",
+    "gs-7c7bd4a3cc6a",
+    "gs-900bf6c6279d",
+    "gs-e633745bd158",
+    "gs-e5d0da44984b",
+    "gs-ae6ecf8f8261",
+    "gs-ac9b5a5133c6",
+    "gs-0af02981c33a",
+    "gs-73f682e2e2f7",
+    "gs-230e9f59acf0",
+    "gs-6692b6f23896",
+    "gs-72d76aed1f4e",
+    "gs-4265ec487aba",
+    "gs-a32f23fd3f20",
+    "gs-b44a593cbeb2",
+    "gs-c3cdd0b09d21",
+    "gs-08072d73f6ce",
+    "gs-2a1c3c72056d",
+    "gs-da7e31344a44",
+    "gs-129a28d7d638",
+    "gs-16ebbcd59037",
+    "gs-7d6e757dfed1",
+    "gs-d8e31c80b2b6",
+    "gs-a9f87c8fd948",
+    "gs-6aa4bbfa3cbf",
+    "gs-356f7d7ee206",
+    "gs-e54dab77b9d1",
+    "gs-a02a8a191365",
+    "gs-e1ff99d9c299",
+    "gs-0e3063a85d79",
+    "gs-ce6899bf4485",
+    "gs-8325c61d34ed",
+    "gs-6f7545b7ded5",
+    "gs-7c4b3aa791e1",
+    "gs-a68d9ce33e7a",
+    "gs-6944377a710a",
+    "gs-afa5b7fb67c1",
+    "gs-a06a72ddba6f",
+    "gs-d57fd76e04c9",
+    "gs-17cb888992ca",
+    "gs-5e464714b0be",
+    "gs-1dc37230e0e7",
+    "gs-06684c5e8b35",
+    "gs-6d486b6d9575",
+    "gs-08c3e98db354",
+    "gs-708ef1fac58b",
+    "gs-2f4c15100584",
+    "gs-46f933379798",
+    "gs-18d0a1d8b77e",
+    "gs-2204eba8eb14",
+    "gs-999869d6cc3a",
+    "gs-09e432636fb0",
+    "gs-e575651bef0a",
+    "gs-edf8b5f1f90c",
+    "gs-4dfe95462784",
+    "gs-b7a6019bd265",
+    "gs-dbdcf2adebb6",
+    "gs-d04a6f0890d1",
+    "gs-796476cf82c8",
+    "gs-0e97e0fba735",
+    "gs-4eba02a75c9e",
+    "gs-e6d582608efb",
+    "gs-8ff991c24078"
+   ],
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "gs-1cb4131af2e7"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "gs-c141d4c94bd5",
+      "gs-56da94a4c21e",
+      "gs-079f0497bb57"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "itemWeights": {
+    "gs-1cb4131af2e7": 1,
+    "gs-de8d26dbf5b1": 0.021739,
+    "gs-969d7d26904a": 0.021739,
+    "gs-68bfa879f9ba": 0.021739,
+    "gs-0234f83ffa77": 0.021739,
+    "gs-195c29ba991c": 0.021739,
+    "gs-6381e0bee116": 0.021739,
+    "gs-36fa9aa8f5bb": 0.021739,
+    "gs-1d1d827b0860": 0.021739,
+    "gs-83fff4e175d9": 0.021739,
+    "gs-bf9fbae783c2": 0.021739,
+    "gs-2d16f7ee3077": 0.021739,
+    "gs-398b16f58506": 0.021739,
+    "gs-038529182294": 0.021739,
+    "gs-f7fc526bd00c": 0.021739,
+    "gs-3b9fb798ca7c": 0.021739,
+    "gs-7c7bd4a3cc6a": 0.021739,
+    "gs-900bf6c6279d": 0.021739,
+    "gs-e633745bd158": 0.021739,
+    "gs-e5d0da44984b": 0.021739,
+    "gs-ae6ecf8f8261": 0.021739,
+    "gs-ac9b5a5133c6": 0.021739,
+    "gs-0af02981c33a": 0.021739,
+    "gs-73f682e2e2f7": 0.021739,
+    "gs-230e9f59acf0": 0.021739,
+    "gs-6692b6f23896": 0.021739,
+    "gs-72d76aed1f4e": 0.021739,
+    "gs-4265ec487aba": 0.021739,
+    "gs-a32f23fd3f20": 0.021739,
+    "gs-b44a593cbeb2": 0.021739,
+    "gs-c3cdd0b09d21": 0.021739,
+    "gs-08072d73f6ce": 0.021739,
+    "gs-2a1c3c72056d": 0.021739,
+    "gs-da7e31344a44": 0.021739,
+    "gs-129a28d7d638": 0.021739,
+    "gs-16ebbcd59037": 0.021739,
+    "gs-7d6e757dfed1": 0.021739,
+    "gs-d8e31c80b2b6": 0.021739,
+    "gs-a9f87c8fd948": 0.021739,
+    "gs-6aa4bbfa3cbf": 0.021739,
+    "gs-356f7d7ee206": 0.021739,
+    "gs-e54dab77b9d1": 0.021739,
+    "gs-a02a8a191365": 0.021739,
+    "gs-e1ff99d9c299": 0.021739,
+    "gs-0e3063a85d79": 0.021739,
+    "gs-ce6899bf4485": 0.021739,
+    "gs-8325c61d34ed": 0.021739,
+    "gs-6f7545b7ded5": 0.055556,
+    "gs-7c4b3aa791e1": 0.055556,
+    "gs-a68d9ce33e7a": 0.055556,
+    "gs-6944377a710a": 0.055556,
+    "gs-afa5b7fb67c1": 0.055556,
+    "gs-a06a72ddba6f": 0.055556,
+    "gs-d57fd76e04c9": 0.055556,
+    "gs-17cb888992ca": 0.055556,
+    "gs-5e464714b0be": 0.055556,
+    "gs-1dc37230e0e7": 0.055556,
+    "gs-06684c5e8b35": 0.055556,
+    "gs-6d486b6d9575": 0.055556,
+    "gs-08c3e98db354": 0.055556,
+    "gs-708ef1fac58b": 0.055556,
+    "gs-2f4c15100584": 0.055556,
+    "gs-46f933379798": 0.055556,
+    "gs-18d0a1d8b77e": 0.055556,
+    "gs-2204eba8eb14": 0.055556,
+    "gs-c141d4c94bd5": 1,
+    "gs-56da94a4c21e": 1,
+    "gs-079f0497bb57": 1,
+    "gs-999869d6cc3a": 1,
+    "gs-09e432636fb0": 1,
+    "gs-e575651bef0a": 1,
+    "gs-edf8b5f1f90c": 1,
+    "gs-4dfe95462784": 1,
+    "gs-b7a6019bd265": 1,
+    "gs-dbdcf2adebb6": 1,
+    "gs-d04a6f0890d1": 1,
+    "gs-796476cf82c8": 1,
+    "gs-0e97e0fba735": 1,
+    "gs-4eba02a75c9e": 1,
+    "gs-e6d582608efb": 1,
+    "gs-8ff991c24078": 1
+   },
+   "carryGroup": "gs-char-event",
+   "cost": {
+    "single": {
+     "ticket": 1
+    },
+    "ten": {
+     "ticket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "gs-r3",
+     "rarity": 3,
+     "label": "3星武器副产物：星尘×15",
+     "give": {
+      "stardust": 15
+     }
+    },
+    {
+     "id": "gs-w4",
+     "rarity": 4,
+     "category": "weapon",
+     "label": "4星武器副产物：星辉×2",
+     "give": {
+      "starlight": 2
+     }
+    },
+    {
+     "id": "gs-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 2,
+      "stella": 1
+     },
+     "label": "重复4星角色（命星未满）"
+    },
+    {
+     "id": "gs-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 5
+     },
+     "label": "满命后重复4星角色"
+    },
+    {
+     "id": "gs-w5",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "starlight": 10
+     },
+     "label": "5星武器副产物：星辉×10"
+    },
+    {
+     "id": "gs-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 10,
+      "stella": 1
+     },
+     "label": "重复5星角色（命星未满）"
+    },
+    {
+     "id": "gs-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 25
+     },
+     "label": "满命后重复5星角色（折算星辉展示）"
+    }
+   ],
+   "pricingEquivalent": {
+    "currencyId": "primogem",
+    "perUnit": 160
+   },
+   "notes": [
+    "数据核对日期 2026-12-24：直接读取米哈游官方 gacha_info 当期角色活动祈愿公示 JSON（5★ 0.6%、综合 1.6%、90 硬保底；4★ 5.1%、综合 13%、10 抽 4★+ 且保底时 99.4% 4★ / 0.6% 5★；50% UP、歪后下次同档必 UP）。",
+    "「角色活动祈愿」与「角色活动祈愿-2」保底完全共享（同一 carryGroup：gs-char-event），切到另一池垫刀与大保底都保留。",
+    "捕获明光官方披露：基础 0.018%、非必得综合 UP 占比 55%、连续三次在第二次出 5★ 才中 UP 时下次必触发。本配置保留确定性连歪保护，并叠加反解校准的 randomChance≈0.042122，使非必得综合 UP 精确回到 55%（拟合官方 1.103% 单 UP 综合率）。软保底（74 起）为拟合 1.6% 综合率的假设参数，官方未公布线性分段，可在工作台修改。",
+    "4★ 非 UP 候选在角色与武器之间按权重各半分配，与官方“4★ 角色基础 2.55% + 4★ 武器基础 2.55%”对齐。命星/星辉/星尘副产物按官方规则结算；无主的命星折算为星辉展示。"
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "plugins": [
+    {
+     "id": "capturing-radiance",
+     "enabled": true,
+     "scope": "carryGroup",
+     "options": {
+      "rarity": 5,
+      "consecutiveDelayedCycles": 3,
+      "randomChance": 0.04212200316174691
+     }
+    }
+   ]
+  },
+  {
+   "id": "gs-weapon",
+   "name": "神铸赋形（UP 银昼 / 春潮）",
+   "subtitle": "双 5★ UP 武器 · 神铸定轨（命定值上限 1）",
+   "tagline": "官方公示当期卡池",
+   "accent": "#ef7c1a",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "gs-c26f9e8370e6",
+    "gs-e32386449a8b",
+    "gs-22d01250bd31",
+    "gs-5dc6bf42d4d9",
+    "gs-682bb1eb9dd0",
+    "gs-5b8bcb1d8345",
+    "gs-90700e91cb24",
+    "gs-7a67194a724a",
+    "gs-e70cef29374e",
+    "gs-ab5fbcf5e759",
+    "gs-5886668aedaa",
+    "gs-552d1d7c503b",
+    "gs-6f7545b7ded5",
+    "gs-afa5b7fb67c1",
+    "gs-5e464714b0be",
+    "gs-6d486b6d9575",
+    "gs-af3ca8675777",
+    "gs-c141d4c94bd5",
+    "gs-de8d26dbf5b1",
+    "gs-969d7d26904a",
+    "gs-68bfa879f9ba",
+    "gs-0234f83ffa77",
+    "gs-195c29ba991c",
+    "gs-6381e0bee116",
+    "gs-36fa9aa8f5bb",
+    "gs-1d1d827b0860",
+    "gs-83fff4e175d9",
+    "gs-bf9fbae783c2",
+    "gs-2d16f7ee3077",
+    "gs-398b16f58506",
+    "gs-038529182294",
+    "gs-f7fc526bd00c",
+    "gs-3b9fb798ca7c",
+    "gs-7c7bd4a3cc6a",
+    "gs-900bf6c6279d",
+    "gs-e633745bd158",
+    "gs-e5d0da44984b",
+    "gs-ae6ecf8f8261",
+    "gs-ac9b5a5133c6",
+    "gs-56da94a4c21e",
+    "gs-0af02981c33a",
+    "gs-73f682e2e2f7",
+    "gs-230e9f59acf0",
+    "gs-6692b6f23896",
+    "gs-72d76aed1f4e",
+    "gs-4265ec487aba",
+    "gs-a32f23fd3f20",
+    "gs-b44a593cbeb2",
+    "gs-c3cdd0b09d21",
+    "gs-08072d73f6ce",
+    "gs-2a1c3c72056d",
+    "gs-da7e31344a44",
+    "gs-129a28d7d638",
+    "gs-16ebbcd59037",
+    "gs-079f0497bb57",
+    "gs-7d6e757dfed1",
+    "gs-d8e31c80b2b6",
+    "gs-a9f87c8fd948",
+    "gs-6aa4bbfa3cbf",
+    "gs-356f7d7ee206",
+    "gs-e54dab77b9d1",
+    "gs-a02a8a191365",
+    "gs-e1ff99d9c299",
+    "gs-0e3063a85d79",
+    "gs-ce6899bf4485",
+    "gs-8325c61d34ed",
+    "gs-7c4b3aa791e1",
+    "gs-a68d9ce33e7a",
+    "gs-6944377a710a",
+    "gs-a06a72ddba6f",
+    "gs-d57fd76e04c9",
+    "gs-17cb888992ca",
+    "gs-1dc37230e0e7",
+    "gs-06684c5e8b35",
+    "gs-08c3e98db354",
+    "gs-708ef1fac58b",
+    "gs-2f4c15100584",
+    "gs-46f933379798",
+    "gs-18d0a1d8b77e",
+    "gs-2204eba8eb14",
+    "gs-999869d6cc3a",
+    "gs-09e432636fb0",
+    "gs-e575651bef0a",
+    "gs-edf8b5f1f90c",
+    "gs-4dfe95462784",
+    "gs-b7a6019bd265",
+    "gs-dbdcf2adebb6",
+    "gs-d04a6f0890d1",
+    "gs-796476cf82c8",
+    "gs-0e97e0fba735",
+    "gs-4eba02a75c9e",
+    "gs-e6d582608efb",
+    "gs-8ff991c24078"
+   ],
+   "baseRates": {
+    "5": 0.007,
+    "4": 0.06,
+    "3": 0.933
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 80,
+     "softStartAt": 64,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "gs-e32386449a8b",
+      "gs-c26f9e8370e6"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "gs-af3ca8675777",
+      "gs-6f7545b7ded5",
+      "gs-afa5b7fb67c1",
+      "gs-5e464714b0be",
+      "gs-6d486b6d9575"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "itemWeights": {
+    "gs-e32386449a8b": 1,
+    "gs-c26f9e8370e6": 1,
+    "gs-c141d4c94bd5": 0.020408,
+    "gs-de8d26dbf5b1": 0.020408,
+    "gs-969d7d26904a": 0.020408,
+    "gs-68bfa879f9ba": 0.020408,
+    "gs-0234f83ffa77": 0.020408,
+    "gs-195c29ba991c": 0.020408,
+    "gs-6381e0bee116": 0.020408,
+    "gs-36fa9aa8f5bb": 0.020408,
+    "gs-1d1d827b0860": 0.020408,
+    "gs-83fff4e175d9": 0.020408,
+    "gs-bf9fbae783c2": 0.020408,
+    "gs-2d16f7ee3077": 0.020408,
+    "gs-398b16f58506": 0.020408,
+    "gs-038529182294": 0.020408,
+    "gs-f7fc526bd00c": 0.020408,
+    "gs-3b9fb798ca7c": 0.020408,
+    "gs-7c7bd4a3cc6a": 0.020408,
+    "gs-900bf6c6279d": 0.020408,
+    "gs-e633745bd158": 0.020408,
+    "gs-e5d0da44984b": 0.020408,
+    "gs-ae6ecf8f8261": 0.020408,
+    "gs-ac9b5a5133c6": 0.020408,
+    "gs-56da94a4c21e": 0.020408,
+    "gs-0af02981c33a": 0.020408,
+    "gs-73f682e2e2f7": 0.020408,
+    "gs-230e9f59acf0": 0.020408,
+    "gs-6692b6f23896": 0.020408,
+    "gs-72d76aed1f4e": 0.020408,
+    "gs-4265ec487aba": 0.020408,
+    "gs-a32f23fd3f20": 0.020408,
+    "gs-b44a593cbeb2": 0.020408,
+    "gs-c3cdd0b09d21": 0.020408,
+    "gs-08072d73f6ce": 0.020408,
+    "gs-2a1c3c72056d": 0.020408,
+    "gs-da7e31344a44": 0.020408,
+    "gs-129a28d7d638": 0.020408,
+    "gs-16ebbcd59037": 0.020408,
+    "gs-079f0497bb57": 0.020408,
+    "gs-7d6e757dfed1": 0.020408,
+    "gs-d8e31c80b2b6": 0.020408,
+    "gs-a9f87c8fd948": 0.020408,
+    "gs-6aa4bbfa3cbf": 0.020408,
+    "gs-356f7d7ee206": 0.020408,
+    "gs-e54dab77b9d1": 0.020408,
+    "gs-a02a8a191365": 0.020408,
+    "gs-e1ff99d9c299": 0.020408,
+    "gs-0e3063a85d79": 0.020408,
+    "gs-ce6899bf4485": 0.020408,
+    "gs-8325c61d34ed": 0.020408,
+    "gs-7c4b3aa791e1": 0.071429,
+    "gs-a68d9ce33e7a": 0.071429,
+    "gs-6944377a710a": 0.071429,
+    "gs-a06a72ddba6f": 0.071429,
+    "gs-d57fd76e04c9": 0.071429,
+    "gs-17cb888992ca": 0.071429,
+    "gs-1dc37230e0e7": 0.071429,
+    "gs-06684c5e8b35": 0.071429,
+    "gs-08c3e98db354": 0.071429,
+    "gs-708ef1fac58b": 0.071429,
+    "gs-2f4c15100584": 0.071429,
+    "gs-46f933379798": 0.071429,
+    "gs-18d0a1d8b77e": 0.071429,
+    "gs-2204eba8eb14": 0.071429,
+    "gs-af3ca8675777": 1,
+    "gs-6f7545b7ded5": 1,
+    "gs-afa5b7fb67c1": 1,
+    "gs-5e464714b0be": 1,
+    "gs-6d486b6d9575": 1,
+    "gs-999869d6cc3a": 1,
+    "gs-09e432636fb0": 1,
+    "gs-e575651bef0a": 1,
+    "gs-edf8b5f1f90c": 1,
+    "gs-4dfe95462784": 1,
+    "gs-b7a6019bd265": 1,
+    "gs-dbdcf2adebb6": 1,
+    "gs-d04a6f0890d1": 1,
+    "gs-796476cf82c8": 1,
+    "gs-0e97e0fba735": 1,
+    "gs-4eba02a75c9e": 1,
+    "gs-e6d582608efb": 1,
+    "gs-8ff991c24078": 1
+   },
+   "carryGroup": "gs-weapon-event",
+   "cost": {
+    "single": {
+     "ticket": 1
+    },
+    "ten": {
+     "ticket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "gs-r3",
+     "rarity": 3,
+     "label": "3星武器副产物：星尘×15",
+     "give": {
+      "stardust": 15
+     }
+    },
+    {
+     "id": "gs-w4",
+     "rarity": 4,
+     "category": "weapon",
+     "label": "4星武器副产物：星辉×2",
+     "give": {
+      "starlight": 2
+     }
+    },
+    {
+     "id": "gs-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 2,
+      "stella": 1
+     },
+     "label": "重复4星角色（命星未满）"
+    },
+    {
+     "id": "gs-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 5
+     },
+     "label": "满命后重复4星角色"
+    },
+    {
+     "id": "gs-w5",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "starlight": 10
+     },
+     "label": "5星武器副产物：星辉×10"
+    },
+    {
+     "id": "gs-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 10,
+      "stella": 1
+     },
+     "label": "重复5星角色（命星未满）"
+    },
+    {
+     "id": "gs-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 25
+     },
+     "label": "满命后重复5星角色（折算星辉展示）"
+    }
+   ],
+   "pricingEquivalent": {
+    "currencyId": "primogem",
+    "perUnit": 160
+   },
+   "notes": [
+    "数据核对日期 2026-12-24：官方武器活动祈愿公示 5★ 0.7%（综合 1.85%）、80 硬保底、75% 为两把 UP 之一（均分）且歪后下次 5★ 必为 UP 组；4★ 6.0%（综合 14.5%）、10 抽保底、75% UP 武器组且歪后下次 4★ 必 UP。",
+    "神铸定轨：当前命定值上限 1（官方问答确认由 2 降至 1）。非当前定轨 5★ +1 点，满值后下一金必为定轨；获得定轨武器清零；更换定轨目标清零；仅本池有效、不跨池继承。",
+    "软保底参数（拟合官方 1.85% 综合率）为假设值，非官方公示。武器活动祈愿 5★ 池内全部为武器，4★ 非 UP 按角色/武器各半权重平衡至官方 3.0% / 3.0% 基础占比。"
+   ],
+   "fate": {
+    "rarity": 5,
+    "maxPoints": 1
+   },
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.007,
+     "consolidated": 0.0185
+    },
+    "4": {
+     "base": 0.06,
+     "consolidated": 0.145
+    }
+   },
+   "plugins": []
+  },
+  {
+   "id": "gs-standard",
+   "name": "奔行世间（常驻祈愿）",
+   "subtitle": "常驻角色与武器混合池 · 独立保底计数",
+   "tagline": "官方公示当期卡池",
+   "accent": "#9aa8c7",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "gs-1d39546fb11a",
+    "gs-df2eead57217",
+    "gs-cc08998709c6",
+    "gs-68f76f35e27f",
+    "gs-06bb0121f58d",
+    "gs-79fd5031739a",
+    "gs-a8b46540f50b",
+    "gs-bde383b7559d",
+    "gs-22d01250bd31",
+    "gs-5dc6bf42d4d9",
+    "gs-682bb1eb9dd0",
+    "gs-5b8bcb1d8345",
+    "gs-90700e91cb24",
+    "gs-7a67194a724a",
+    "gs-e70cef29374e",
+    "gs-ab5fbcf5e759",
+    "gs-5886668aedaa",
+    "gs-552d1d7c503b",
+    "gs-c141d4c94bd5",
+    "gs-de8d26dbf5b1",
+    "gs-969d7d26904a",
+    "gs-68bfa879f9ba",
+    "gs-0234f83ffa77",
+    "gs-195c29ba991c",
+    "gs-6381e0bee116",
+    "gs-36fa9aa8f5bb",
+    "gs-1d1d827b0860",
+    "gs-83fff4e175d9",
+    "gs-bf9fbae783c2",
+    "gs-2d16f7ee3077",
+    "gs-398b16f58506",
+    "gs-038529182294",
+    "gs-f7fc526bd00c",
+    "gs-3b9fb798ca7c",
+    "gs-7c7bd4a3cc6a",
+    "gs-900bf6c6279d",
+    "gs-e633745bd158",
+    "gs-e5d0da44984b",
+    "gs-ae6ecf8f8261",
+    "gs-ac9b5a5133c6",
+    "gs-56da94a4c21e",
+    "gs-0af02981c33a",
+    "gs-73f682e2e2f7",
+    "gs-230e9f59acf0",
+    "gs-6692b6f23896",
+    "gs-72d76aed1f4e",
+    "gs-4265ec487aba",
+    "gs-a32f23fd3f20",
+    "gs-b44a593cbeb2",
+    "gs-c3cdd0b09d21",
+    "gs-08072d73f6ce",
+    "gs-2a1c3c72056d",
+    "gs-da7e31344a44",
+    "gs-129a28d7d638",
+    "gs-16ebbcd59037",
+    "gs-079f0497bb57",
+    "gs-7d6e757dfed1",
+    "gs-d8e31c80b2b6",
+    "gs-a9f87c8fd948",
+    "gs-6aa4bbfa3cbf",
+    "gs-356f7d7ee206",
+    "gs-e54dab77b9d1",
+    "gs-a02a8a191365",
+    "gs-e1ff99d9c299",
+    "gs-0e3063a85d79",
+    "gs-b4369dd9943f",
+    "gs-ce6899bf4485",
+    "gs-d72a3f16d2ec",
+    "gs-8325c61d34ed",
+    "gs-3ca67210e965",
+    "gs-6f7545b7ded5",
+    "gs-7c4b3aa791e1",
+    "gs-a68d9ce33e7a",
+    "gs-6944377a710a",
+    "gs-afa5b7fb67c1",
+    "gs-a06a72ddba6f",
+    "gs-d57fd76e04c9",
+    "gs-17cb888992ca",
+    "gs-5e464714b0be",
+    "gs-1dc37230e0e7",
+    "gs-06684c5e8b35",
+    "gs-6d486b6d9575",
+    "gs-08c3e98db354",
+    "gs-708ef1fac58b",
+    "gs-2f4c15100584",
+    "gs-46f933379798",
+    "gs-18d0a1d8b77e",
+    "gs-2204eba8eb14",
+    "gs-999869d6cc3a",
+    "gs-09e432636fb0",
+    "gs-e575651bef0a",
+    "gs-edf8b5f1f90c",
+    "gs-4dfe95462784",
+    "gs-b7a6019bd265",
+    "gs-dbdcf2adebb6",
+    "gs-d04a6f0890d1",
+    "gs-796476cf82c8",
+    "gs-0e97e0fba735",
+    "gs-4eba02a75c9e",
+    "gs-e6d582608efb",
+    "gs-8ff991c24078"
+   ],
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [],
+   "itemWeights": {
+    "gs-1d39546fb11a": 0.125,
+    "gs-df2eead57217": 0.125,
+    "gs-cc08998709c6": 0.125,
+    "gs-68f76f35e27f": 0.125,
+    "gs-06bb0121f58d": 0.125,
+    "gs-79fd5031739a": 0.125,
+    "gs-a8b46540f50b": 0.125,
+    "gs-bde383b7559d": 0.125,
+    "gs-22d01250bd31": 0.1,
+    "gs-5dc6bf42d4d9": 0.1,
+    "gs-682bb1eb9dd0": 0.1,
+    "gs-5b8bcb1d8345": 0.1,
+    "gs-90700e91cb24": 0.1,
+    "gs-7a67194a724a": 0.1,
+    "gs-e70cef29374e": 0.1,
+    "gs-ab5fbcf5e759": 0.1,
+    "gs-5886668aedaa": 0.1,
+    "gs-552d1d7c503b": 0.1,
+    "gs-c141d4c94bd5": 0.019231,
+    "gs-de8d26dbf5b1": 0.019231,
+    "gs-969d7d26904a": 0.019231,
+    "gs-68bfa879f9ba": 0.019231,
+    "gs-0234f83ffa77": 0.019231,
+    "gs-195c29ba991c": 0.019231,
+    "gs-6381e0bee116": 0.019231,
+    "gs-36fa9aa8f5bb": 0.019231,
+    "gs-1d1d827b0860": 0.019231,
+    "gs-83fff4e175d9": 0.019231,
+    "gs-bf9fbae783c2": 0.019231,
+    "gs-2d16f7ee3077": 0.019231,
+    "gs-398b16f58506": 0.019231,
+    "gs-038529182294": 0.019231,
+    "gs-f7fc526bd00c": 0.019231,
+    "gs-3b9fb798ca7c": 0.019231,
+    "gs-7c7bd4a3cc6a": 0.019231,
+    "gs-900bf6c6279d": 0.019231,
+    "gs-e633745bd158": 0.019231,
+    "gs-e5d0da44984b": 0.019231,
+    "gs-ae6ecf8f8261": 0.019231,
+    "gs-ac9b5a5133c6": 0.019231,
+    "gs-56da94a4c21e": 0.019231,
+    "gs-0af02981c33a": 0.019231,
+    "gs-73f682e2e2f7": 0.019231,
+    "gs-230e9f59acf0": 0.019231,
+    "gs-6692b6f23896": 0.019231,
+    "gs-72d76aed1f4e": 0.019231,
+    "gs-4265ec487aba": 0.019231,
+    "gs-a32f23fd3f20": 0.019231,
+    "gs-b44a593cbeb2": 0.019231,
+    "gs-c3cdd0b09d21": 0.019231,
+    "gs-08072d73f6ce": 0.019231,
+    "gs-2a1c3c72056d": 0.019231,
+    "gs-da7e31344a44": 0.019231,
+    "gs-129a28d7d638": 0.019231,
+    "gs-16ebbcd59037": 0.019231,
+    "gs-079f0497bb57": 0.019231,
+    "gs-7d6e757dfed1": 0.019231,
+    "gs-d8e31c80b2b6": 0.019231,
+    "gs-a9f87c8fd948": 0.019231,
+    "gs-6aa4bbfa3cbf": 0.019231,
+    "gs-356f7d7ee206": 0.019231,
+    "gs-e54dab77b9d1": 0.019231,
+    "gs-a02a8a191365": 0.019231,
+    "gs-e1ff99d9c299": 0.019231,
+    "gs-0e3063a85d79": 0.019231,
+    "gs-b4369dd9943f": 0.019231,
+    "gs-ce6899bf4485": 0.019231,
+    "gs-d72a3f16d2ec": 0.019231,
+    "gs-8325c61d34ed": 0.019231,
+    "gs-3ca67210e965": 0.019231,
+    "gs-6f7545b7ded5": 0.055556,
+    "gs-7c4b3aa791e1": 0.055556,
+    "gs-a68d9ce33e7a": 0.055556,
+    "gs-6944377a710a": 0.055556,
+    "gs-afa5b7fb67c1": 0.055556,
+    "gs-a06a72ddba6f": 0.055556,
+    "gs-d57fd76e04c9": 0.055556,
+    "gs-17cb888992ca": 0.055556,
+    "gs-5e464714b0be": 0.055556,
+    "gs-1dc37230e0e7": 0.055556,
+    "gs-06684c5e8b35": 0.055556,
+    "gs-6d486b6d9575": 0.055556,
+    "gs-08c3e98db354": 0.055556,
+    "gs-708ef1fac58b": 0.055556,
+    "gs-2f4c15100584": 0.055556,
+    "gs-46f933379798": 0.055556,
+    "gs-18d0a1d8b77e": 0.055556,
+    "gs-2204eba8eb14": 0.055556,
+    "gs-999869d6cc3a": 1,
+    "gs-09e432636fb0": 1,
+    "gs-e575651bef0a": 1,
+    "gs-edf8b5f1f90c": 1,
+    "gs-4dfe95462784": 1,
+    "gs-b7a6019bd265": 1,
+    "gs-dbdcf2adebb6": 1,
+    "gs-d04a6f0890d1": 1,
+    "gs-796476cf82c8": 1,
+    "gs-0e97e0fba735": 1,
+    "gs-4eba02a75c9e": 1,
+    "gs-e6d582608efb": 1,
+    "gs-8ff991c24078": 1
+   },
+   "carryGroup": "gs-standard",
+   "cost": {
+    "single": {
+     "ticket": 1
+    },
+    "ten": {
+     "ticket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "gs-r3",
+     "rarity": 3,
+     "label": "3星武器副产物：星尘×15",
+     "give": {
+      "stardust": 15
+     }
+    },
+    {
+     "id": "gs-w4",
+     "rarity": 4,
+     "category": "weapon",
+     "label": "4星武器副产物：星辉×2",
+     "give": {
+      "starlight": 2
+     }
+    },
+    {
+     "id": "gs-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 2,
+      "stella": 1
+     },
+     "label": "重复4星角色（命星未满）"
+    },
+    {
+     "id": "gs-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 5
+     },
+     "label": "满命后重复4星角色"
+    },
+    {
+     "id": "gs-w5",
+     "rarity": 5,
+     "category": "weapon",
+     "give": {
+      "starlight": 10
+     },
+     "label": "5星武器副产物：星辉×10"
+    },
+    {
+     "id": "gs-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 10,
+      "stella": 1
+     },
+     "label": "重复5星角色（命星未满）"
+    },
+    {
+     "id": "gs-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 25
+     },
+     "label": "满命后重复5星角色（折算星辉展示）"
+    }
+   ],
+   "pricingEquivalent": {
+    "currencyId": "primogem",
+    "perUnit": 160
+   },
+   "notes": [
+    "常驻祈愿「奔行世间」官方公示：5★ 总基础 0.6%（角色 0.3%、武器各半权重模拟 0.3%），综合 1.6%，90 硬保底；4★ 5.1%（角色 2.55%、武器 2.55%），综合 13%，10 抽 4★+。",
+    "常驻池保底计数独立于角色活动祈愿与武器活动祈愿，也不存在歪后必中的大保底（featuredRules 为空）。物品头像来自官方观测枢与图鉴库。"
+   ],
+   "plugins": []
+  }
+ ],
+ "defaultPoolId": "gs-char-1"
+}

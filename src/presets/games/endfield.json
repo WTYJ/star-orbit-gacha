@@ -1,0 +1,2089 @@
+{
+ "id": "game-endfield",
+ "title": "明日方舟：终末地 · 正式服规则卡包",
+ "shortTitle": "终末地",
+ "gameShortName": "终末地",
+ "gameLabel": "明日方舟：终末地 · 正式服多池族体系",
+ "kind": "game",
+ "themeColor": "#f2cc00",
+ "description": "基于终末地正式服官网研发通讯、当期公告与同步游戏数据，收录正式服核心池族：特许寻访（80/10 跨池共享、120 单期大保底、30 加急免费十连、60 情报书、240 信物）、当前开放的重构寻访「绯红瑰宝·洛茜」及同名继承演示池、独立基础寻访（300 自选）、主线启程寻访（仅十连、40 抽上限 + 自选武器补给）、按“1 次申领 = 10 件武器”结算的普通武库申领与重构申领。",
+ "assumptionNote": "所有概率（角色 6★0.8%/5★8%/4★91.2%、66 抽起 +5%、80 硬保底；武器单件 6★4% UP 25%/5★15%/4★81%）与规则结构均核对自正式服公示与同步游戏数据；加急招募不影响保底等细则来自官方研发通讯与公告原文。同名继承靠 seriesKey 精确区分。",
+ "updatedAt": "2026-12-24",
+ "sources": [
+  {
+   "title": "终末地官网「雪凇幽梦」研发通讯（首次公开重构寻访与重构申领完整规则）",
+   "url": "https://endfield.hypergryph.com/news/4776",
+   "kind": "official"
+  },
+  {
+   "title": "终末地官网「绯红瑰宝」重构寻访1与「赤獠申领」重构申领1开放公告",
+   "url": "https://endfield.hypergryph.com/news/7200",
+   "kind": "official"
+  },
+  {
+   "title": "终末地官网「锻砧、行囊与蜜糖」特许寻访说明",
+   "url": "https://endfield.hypergryph.com/news/8535",
+   "kind": "official"
+  },
+  {
+   "title": "终末地官网《公测前瞻》研发通讯（加急免费十连不影响 120 大保底）",
+   "url": "https://endfield.hypergryph.com/news/8564",
+   "kind": "official"
+  },
+  {
+   "title": "终末地官网干员情报",
+   "url": "https://endfield.hypergryph.com/operator",
+   "kind": "official"
+  },
+  {
+   "title": "fz.wiki 终末地卡池数据库（同步游戏内概率与物品结构）",
+   "url": "https://www.fz.wiki/wiki/%E5%8D%A1%E6%B1%A0",
+   "kind": "reference"
+  }
+ ],
+ "currencies": [
+  {
+   "id": "jade",
+   "name": "嵌晶玉",
+   "symbol": "◆",
+   "color": "#f2cc00"
+  },
+  {
+   "id": "charterTicket",
+   "name": "特许寻访凭证",
+   "symbol": "▰",
+   "color": "#fb923c"
+  },
+  {
+   "id": "baseTicket",
+   "name": "基础寻访凭证",
+   "symbol": "▱",
+   "color": "#cbd5e1"
+  },
+  {
+   "id": "journeyTicket",
+   "name": "启程寻访券（10=1次十连）",
+   "symbol": "▣",
+   "color": "#fde047"
+  },
+  {
+   "id": "arsenalQuota",
+   "name": "武库配额",
+   "symbol": "⚙",
+   "color": "#38bdf8"
+  },
+  {
+   "id": "freePull",
+   "name": "加急招募次数（10=一次十连）",
+   "symbol": "✦",
+   "color": "#4ade80"
+  }
+ ],
+ "initialWallet": {
+  "jade": 60000,
+  "charterTicket": 40,
+  "baseTicket": 40,
+  "journeyTicket": 40,
+  "arsenalQuota": 39600,
+  "freePull": 0
+ },
+ "exchangeRules": [
+  {
+   "id": "ef-ex-1",
+   "from": "jade",
+   "to": "charterTicket",
+   "fromAmount": 500,
+   "toAmount": 1,
+   "label": "500 嵌晶玉 → 1 特许寻访凭证"
+  },
+  {
+   "id": "ef-ex-2",
+   "from": "jade",
+   "to": "baseTicket",
+   "fromAmount": 500,
+   "toAmount": 1,
+   "label": "500 嵌晶玉 → 1 基础寻访凭证"
+  }
+ ],
+ "pricing": {
+  "currencyId": "jade",
+  "perPull": 500
+ },
+ "items": [
+  {
+   "id": "chr_0040_sweetpie",
+   "name": "小刻",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/e177546922a92d38.png",
+   "subtitle": "Kay"
+  },
+  {
+   "id": "chr_0009_azrila",
+   "name": "余烬",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/32d465236bcc2fd8.png",
+   "subtitle": "Ember"
+  },
+  {
+   "id": "chr_0015_lifeng",
+   "name": "黎风",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/73d1062073ecc571.png",
+   "subtitle": "Lifeng"
+  },
+  {
+   "id": "chr_0025_ardelia",
+   "name": "艾尔黛拉",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/dea6fa280bc912a3.png",
+   "subtitle": "Ardelia"
+  },
+  {
+   "id": "chr_0026_lastrite",
+   "name": "别礼",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/5a9d12cd21669122.png",
+   "subtitle": "Last Rite"
+  },
+  {
+   "id": "chr_0029_pograni",
+   "name": "骏卫",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/6dc0c2e0ee0552aa.png",
+   "subtitle": "Pogranichnik"
+  },
+  {
+   "id": "chr_0036_jsspsi",
+   "name": "祀",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/f93b8a8a62124dc3.png",
+   "subtitle": "Si"
+  },
+  {
+   "id": "chr_0037_minghe",
+   "name": "明河",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/dda7e62278bab104.png",
+   "subtitle": "Argent Flow"
+  },
+  {
+   "id": "chr_0004_pelica",
+   "name": "佩丽卡",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/e89aac8686fbba42.png",
+   "subtitle": "Perlica"
+  },
+  {
+   "id": "chr_0005_chen",
+   "name": "陈千语",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/f65e0af07ce32c4a.png",
+   "subtitle": "Chen Qianyu"
+  },
+  {
+   "id": "chr_0006_wolfgd",
+   "name": "狼卫",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/2a15630cd84a1490.png",
+   "subtitle": "Wulfgard"
+  },
+  {
+   "id": "chr_0007_ikut",
+   "name": "弧光",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/59f42302b390f795.png",
+   "subtitle": "Arclight"
+  },
+  {
+   "id": "chr_0011_seraph",
+   "name": "赛希",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/1cc8e9d7ad8abea9.png",
+   "subtitle": "Xaihi"
+  },
+  {
+   "id": "chr_0012_avywen",
+   "name": "艾维文娜",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/2f0e96e134460642.png",
+   "subtitle": "Avywenna"
+  },
+  {
+   "id": "chr_0014_aurora",
+   "name": "昼雪",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/cd4e74d2e53de438.png",
+   "subtitle": "Snowshine"
+  },
+  {
+   "id": "chr_0018_dapan",
+   "name": "大潘",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/f82ad36bc2ef3210.png",
+   "subtitle": "Da Pan"
+  },
+  {
+   "id": "chr_0024_deepfin",
+   "name": "阿列什",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/0d42789c8e226ccb.png",
+   "subtitle": "Alesh"
+  },
+  {
+   "id": "chr_0019_karin",
+   "name": "秋栗",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/f242ed443af3f8c3.png",
+   "subtitle": "Akekuri"
+  },
+  {
+   "id": "chr_0020_meurs",
+   "name": "卡契尔",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/9fe0f7eb775881b5.png",
+   "subtitle": "Catcher"
+  },
+  {
+   "id": "chr_0021_whiten",
+   "name": "埃特拉",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/79cbde90e1b87c3f.png",
+   "subtitle": "Estella"
+  },
+  {
+   "id": "chr_0022_bounda",
+   "name": "萤石",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/894f13b1fee96277.png",
+   "subtitle": "Fluorite"
+  },
+  {
+   "id": "chr_0023_antal",
+   "name": "安塔尔",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/a72ee6fe8ca5a7b0.png",
+   "subtitle": "Antal"
+  },
+  {
+   "id": "chr_0028_wulfa",
+   "name": "洛茜",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/b7beacdc461dfe56.png",
+   "subtitle": "Rossi"
+  },
+  {
+   "id": "chr_0017_yvonne",
+   "name": "伊冯",
+   "rarity": 6,
+   "category": "character",
+   "categoryLabel": "干员",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/ed558e5d74bb2b1d/2326094f4588e1b4.png",
+   "subtitle": "Yvonne"
+  },
+  {
+   "id": "wpn_funnel_0009",
+   "name": "遗忘",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/7d1bca62e8bfd586.png",
+   "subtitle": "Oblivion"
+  },
+  {
+   "id": "wpn_claym_0008",
+   "name": "破碎君王",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/42ca4a8d717aa243.png",
+   "subtitle": "Sundered Prince"
+  },
+  {
+   "id": "wpn_claym_0006",
+   "name": "昔日精品",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/c64d876dc08792b0.png",
+   "subtitle": "Former Finery"
+  },
+  {
+   "id": "wpn_sword_0012",
+   "name": "热熔切割器",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/e218bff6f032665b.png",
+   "subtitle": "Thermite Cutter"
+  },
+  {
+   "id": "wpn_lance_0010",
+   "name": "骁勇",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/f93541b0a7f16dd2.png",
+   "subtitle": "Valiant"
+  },
+  {
+   "id": "wpn_lance_0017",
+   "name": "甜美交易",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/aa72c26e39639b0e.png",
+   "subtitle": "Sweet Deal"
+  },
+  {
+   "id": "wpn_funnel_0008",
+   "name": "爆破单元",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/bd92699baabb9a3c.png",
+   "subtitle": "Detonation Unit"
+  },
+  {
+   "id": "wpn_lance_0011",
+   "name": "J.E.T.",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/37ff4a25911992a5.png",
+   "subtitle": "JET"
+  },
+  {
+   "id": "wpn_pistol_0008",
+   "name": "楔子",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/a431dd9e9a789087.png",
+   "subtitle": "Wedge"
+  },
+  {
+   "id": "wpn_sword_0011",
+   "name": "扶摇",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/e7599dced30a2860.png",
+   "subtitle": "Rapid Ascent"
+  },
+  {
+   "id": "wpn_claym_0011",
+   "name": "探骊",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/1c1d78b12709e7a6.png",
+   "subtitle": "Seeker of Dark Lung"
+  },
+  {
+   "id": "wpn_claym_0012",
+   "name": "终点之声",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/f8303e2acc936cf9.png",
+   "subtitle": "Finishing Call"
+  },
+  {
+   "id": "wpn_claym_0014",
+   "name": "古渠",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/f7c0d51f795eb0c4.png",
+   "subtitle": "Ancient Canal"
+  },
+  {
+   "id": "wpn_claym_0015",
+   "name": "O.B.J.重荷",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/ed6c066dbe38e5fb.png",
+   "subtitle": "OBJ Heavy Burden"
+  },
+  {
+   "id": "wpn_funnel_0004",
+   "name": "迷失荒野",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/820b825493ecc34b.png",
+   "subtitle": "Wild Wanderer"
+  },
+  {
+   "id": "wpn_funnel_0005",
+   "name": "悼亡诗",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/e599b45d05c044a1.png",
+   "subtitle": "Stanza of Memorials"
+  },
+  {
+   "id": "wpn_funnel_0007",
+   "name": "莫奈何",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/9cdb2c157256ecdb.png",
+   "subtitle": "Monaihe"
+  },
+  {
+   "id": "wpn_funnel_0012",
+   "name": "布道自由",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/8e5a9c04957f21fa.png",
+   "subtitle": "Freedom to Proselytize"
+  },
+  {
+   "id": "wpn_funnel_0014",
+   "name": "O.B.J.术识",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/3e1a26bc2ceb1d7b.png",
+   "subtitle": "OBJ Arts Identifier"
+  },
+  {
+   "id": "wpn_lance_0004",
+   "name": "嵌合正义",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/b24d0cdbd9877fb9.png",
+   "subtitle": "Chimeric Justice"
+  },
+  {
+   "id": "wpn_lance_0006",
+   "name": "向心之引",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/efc2903182b89d61.png",
+   "subtitle": "Cohesive Traction"
+  },
+  {
+   "id": "wpn_lance_0013",
+   "name": "O.B.J.尖峰",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/6c5d1e976074f0e4.png",
+   "subtitle": "OBJ Razorhorn"
+  },
+  {
+   "id": "wpn_pistol_0004",
+   "name": "理性告别",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/18caf1fff9dabac8.png",
+   "subtitle": "Rational Farewell"
+  },
+  {
+   "id": "wpn_pistol_0006",
+   "name": "作品：众生",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/f305882177784fcb.png",
+   "subtitle": "Opus: The Living"
+  },
+  {
+   "id": "wpn_pistol_0012",
+   "name": "O.B.J.迅极",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/de8680183f6d32f2.png",
+   "subtitle": "OBJ Velocitous"
+  },
+  {
+   "id": "wpn_sword_0005",
+   "name": "钢铁余音",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/d153b81c48987310.png",
+   "subtitle": "Sundering Steel"
+  },
+  {
+   "id": "wpn_sword_0007",
+   "name": "坚城铸造者",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/76e1e94f9c3e1c8a.png",
+   "subtitle": "Fortmaker"
+  },
+  {
+   "id": "wpn_sword_0015",
+   "name": "仰止",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/6de7c2c66368401a.png",
+   "subtitle": "Aspirant"
+  },
+  {
+   "id": "wpn_sword_0018",
+   "name": "十二问",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/c987ca0214b8fd8b.png",
+   "subtitle": "Twelve Questions"
+  },
+  {
+   "id": "wpn_sword_0019",
+   "name": "O.B.J.轻芒",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/428c709facc48659.png",
+   "subtitle": "OBJ Edge of Lightness"
+  },
+  {
+   "id": "wpn_sword_0020",
+   "name": "逐鳞3.0",
+   "rarity": 5,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/9da2587d1cbf68c0.png",
+   "subtitle": "Finchaser 3.0"
+  },
+  {
+   "id": "wpn_claym_0003",
+   "name": "工业零点一",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/e6b175da5281691e.png",
+   "subtitle": "Industry 0.1"
+  },
+  {
+   "id": "wpn_claym_0009",
+   "name": "淬火者",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/2c5e6d97d068e5a0.png",
+   "subtitle": "Quencher"
+  },
+  {
+   "id": "wpn_funnel_0001",
+   "name": "全自动骇新星",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/00cc88fbddd9d275.png",
+   "subtitle": "Hypernova Auto"
+  },
+  {
+   "id": "wpn_funnel_0003",
+   "name": "荧光雷羽",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/006900eb83036a01.png",
+   "subtitle": "Fluorescent Roc"
+  },
+  {
+   "id": "wpn_lance_0003",
+   "name": "寻路者道标",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/d41f8a6a67fb234d.png",
+   "subtitle": "Pathfinder's Beacon"
+  },
+  {
+   "id": "wpn_lance_0008",
+   "name": "天使杀手",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/3e35772a5d914959.png",
+   "subtitle": "Aggeloslayer"
+  },
+  {
+   "id": "wpn_pistol_0002",
+   "name": "呼啸守卫",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/54324ec2b7f95fc0.png",
+   "subtitle": "Howling Guard"
+  },
+  {
+   "id": "wpn_pistol_0003",
+   "name": "长路",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/2c5e5225400acb5b.png",
+   "subtitle": "Long Road"
+  },
+  {
+   "id": "wpn_sword_0008",
+   "name": "显锋",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/c1c7add2f4ffdc46.png",
+   "subtitle": "Prominent Edge"
+  },
+  {
+   "id": "wpn_sword_0009",
+   "name": "浪潮",
+   "rarity": 4,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/1159928dfa85e821.png",
+   "subtitle": "Wave Tide"
+  },
+  {
+   "id": "wpn_sword_0022",
+   "name": "狼之绯",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/d837a641542a47f2.png",
+   "subtitle": "Lupine Scarlet"
+  },
+  {
+   "id": "wpn_sword_0013",
+   "name": "显赫声名",
+   "rarity": 6,
+   "category": "weapon",
+   "categoryLabel": "武器",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://assets.fz.wiki/c3338b6b5f3d4283/7a3f955f982c76ad.png",
+   "subtitle": "Eminent Repute"
+  }
+ ],
+ "pools": [
+  {
+   "id": "ef-charter-kay",
+   "name": "特许寻访（小刻池结构 · 120 单期井 + 30免费十连 + 60情报书）",
+   "subtitle": "现行特许寻访通用规则演示 · 80/10 保底跨特许寻访继承，120 不跨池",
+   "tagline": "50% UP 无连锁大保底 · 120 单次保底",
+   "accent": "#f59e0b",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "chr_0040_sweetpie",
+    "chr_0009_azrila",
+    "chr_0015_lifeng",
+    "chr_0025_ardelia",
+    "chr_0026_lastrite",
+    "chr_0029_pograni",
+    "chr_0036_jsspsi",
+    "chr_0037_minghe",
+    "chr_0004_pelica",
+    "chr_0005_chen",
+    "chr_0006_wolfgd",
+    "chr_0007_ikut",
+    "chr_0011_seraph",
+    "chr_0012_avywen",
+    "chr_0014_aurora",
+    "chr_0018_dapan",
+    "chr_0024_deepfin",
+    "chr_0019_karin",
+    "chr_0020_meurs",
+    "chr_0021_whiten",
+    "chr_0022_bounda",
+    "chr_0023_antal"
+   ],
+   "itemWeights": {
+    "chr_0040_sweetpie": 1,
+    "chr_0009_azrila": 1,
+    "chr_0015_lifeng": 1,
+    "chr_0025_ardelia": 1,
+    "chr_0026_lastrite": 1,
+    "chr_0029_pograni": 1,
+    "chr_0036_jsspsi": 1,
+    "chr_0037_minghe": 1,
+    "chr_0004_pelica": 1,
+    "chr_0005_chen": 1,
+    "chr_0006_wolfgd": 1,
+    "chr_0007_ikut": 1,
+    "chr_0011_seraph": 1,
+    "chr_0012_avywen": 1,
+    "chr_0014_aurora": 1,
+    "chr_0018_dapan": 1,
+    "chr_0024_deepfin": 1,
+    "chr_0019_karin": 1,
+    "chr_0020_meurs": 1,
+    "chr_0021_whiten": 1,
+    "chr_0022_bounda": 1,
+    "chr_0023_antal": 1
+   },
+   "baseRates": {
+    "6": 0.008,
+    "5": 0.08,
+    "4": 0.912
+   },
+   "pityRules": [
+    {
+     "rarity": 6,
+     "hardLimit": 80,
+     "carryGroup": "ef-pity-char-special",
+     "softStartAt": 66,
+     "softStep": 0.05
+    },
+    {
+     "rarity": 5,
+     "hardLimit": 10,
+     "carryGroup": "ef-pity-char-special"
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 6,
+     "upItemIds": [
+      "chr_0040_sweetpie"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": false
+    }
+   ],
+   "carryGroup": "ef-pity-char-special",
+   "cost": {
+    "single": {
+     "charterTicket": 1
+    },
+    "ten": {
+     "charterTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "ef-wq6",
+     "rarity": 6,
+     "give": {
+      "arsenalQuota": 2000
+     },
+     "label": "获得6星干员：武库配额×2000"
+    },
+    {
+     "id": "ef-wq5",
+     "rarity": 5,
+     "give": {
+      "arsenalQuota": 200
+     },
+     "label": "获得5星干员：武库配额×200"
+    },
+    {
+     "id": "ef-wq4",
+     "rarity": 4,
+     "give": {
+      "arsenalQuota": 20
+     },
+     "label": "获得4星干员：武库配额×20"
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.008
+    },
+    "5": {
+     "base": 0.08
+    },
+    "4": {
+     "base": 0.912
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 500
+   },
+   "plugins": [
+    {
+     "id": "ef-headhunt-guarantees",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "mode": "chartered",
+      "rarity": 6,
+      "seriesKey": "pool:ef-charter-kay",
+      "freeCurrencyId": "freePull",
+      "infoBookCurrencyId": "charterTicket"
+     }
+    }
+   ],
+   "notes": [
+    "「特许寻访」中获取6星干员的基础概率为0.8000%，首次通过寻访获取当期概率提升的6星干员时及之前，获取6星干员（含干员信物）的综合概率为2.0387%；之后，获取6星干员（含干员信物）的综合概率为2.2720%。最多80次寻访必定能通过保底获取6星干员，该保底计数会继承到其他「特许寻访」。",
+    "「特许寻访」中获取5星干员的基础概率为8.0000%，每位干员的获取概率均等。最多10次寻访必定能通过保底获取5星或以上干员，该保底计数会继承到其他「特许寻访」。",
+    "「特许寻访」中获取4星干员的基础概率为91.2000%，每位干员的获取概率均等。",
+    "「特许寻访」中，若连续65次没有获取6星干员，接下来每一次寻访获取6星干员的概率将依次提高5.0000%，获取6星干员后，下一次寻访获取6星干员的基础概率恢复为0.8000%。",
+    "※ 补充说明：本说明中基础概率指每次通过寻访获取相关干员的数学概率。综合概率是在寻访中获得干员（含干员信物）时，结合基础概率、保底机制、信物赠礼相关规则，并经过海量大数据样本测算得出的综合理论数值，实际获取结果可能与理论数值存在偏差。",
+    "加急招募的干员获取概率与本次「特许寻访」的基础概率一致，加急招募所赠送的十连必定能通过保底获取5星或以上干员。",
+    "加急招募所赠送的免费十连，其抽取结果将不计入本次或其他「特许寻访」保底计数，也不会累加至「特许寻访」奖励所需的累计寻访次数中。",
+    "【引擎实现口径】80/10 抽数保底按 pityScope 共享继承；6★ 出货后下一次恢复 0.8% 基础率。6★ 每次均为 50% UP（本游戏没有米式“歪一次下次必中”的连锁大保底，guaranteeEnabled=false）。",
+    "120 大保底：第 120 次正常寻访若仍未通过正常寻访获得当期 UP，则第 120 抽强制为当期 UP 6★；首次通过正常寻访获得 UP 后该规则消耗（仅生效一次）。加急招募免费十连按基础概率抽取，不计入也不重置 80/10 保底、120 进度与累计奖励抽数（官方明确：即使加急招募免费十连出了 UP，也不会消耗 120 大保底！）。",
+    "官方公示“特许寻访”综合口径：首次获取 UP 及之前，6★ 综合概率（含干员信物与加急奖励等）为 2.0387%；获得首个 UP 后长期 6★ 综合率为 2.2720%（因为 120 大保底只生效一次）。注意这是含赠礼的官方大数据综合口径，付费抽本身的直接档位综合率会略低。另有 60 抽寻访情报书（转为下期 10 张专有凭证，本模拟折算为 10 张通用特许寻访凭证发到钱包供后续池使用）。",
+    "时间说明：本示例池「锻砧、行囊与蜜糖」（小刻）公示期为 2026/11/25–2026/12/23，用来精确演示现行“特许寻访”通用机制；截稿时官网公告栏尚未发布下一期新特许寻访细则。当前正在进行的角色池为下方「绯红瑰宝」重构寻访。"
+   ]
+  },
+  {
+   "id": "ef-reforge-luoxi-1",
+   "name": "绯红瑰宝·重构寻访#1（当期 UP 洛茜）",
+   "subtitle": "当前进行中（12/16–2027/01/07） · 120 与 30/60/90 赠礼在“同名绯红瑰宝”间继承",
+   "tagline": "当前开放 · 80 小保底跨重构共享，120 仅同名继承",
+   "accent": "#ef4444",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "chr_0028_wulfa",
+    "chr_0009_azrila",
+    "chr_0015_lifeng",
+    "chr_0025_ardelia",
+    "chr_0026_lastrite",
+    "chr_0029_pograni",
+    "chr_0004_pelica",
+    "chr_0005_chen",
+    "chr_0006_wolfgd",
+    "chr_0007_ikut",
+    "chr_0011_seraph",
+    "chr_0012_avywen",
+    "chr_0014_aurora",
+    "chr_0018_dapan",
+    "chr_0024_deepfin",
+    "chr_0019_karin",
+    "chr_0020_meurs",
+    "chr_0021_whiten",
+    "chr_0022_bounda",
+    "chr_0023_antal"
+   ],
+   "itemWeights": {
+    "chr_0028_wulfa": 1,
+    "chr_0009_azrila": 1,
+    "chr_0015_lifeng": 1,
+    "chr_0025_ardelia": 1,
+    "chr_0026_lastrite": 1,
+    "chr_0029_pograni": 1,
+    "chr_0004_pelica": 1,
+    "chr_0005_chen": 1,
+    "chr_0006_wolfgd": 1,
+    "chr_0007_ikut": 1,
+    "chr_0011_seraph": 1,
+    "chr_0012_avywen": 1,
+    "chr_0014_aurora": 1,
+    "chr_0018_dapan": 1,
+    "chr_0024_deepfin": 1,
+    "chr_0019_karin": 1,
+    "chr_0020_meurs": 1,
+    "chr_0021_whiten": 1,
+    "chr_0022_bounda": 1,
+    "chr_0023_antal": 1
+   },
+   "baseRates": {
+    "6": 0.008,
+    "5": 0.08,
+    "4": 0.912
+   },
+   "pityRules": [
+    {
+     "rarity": 6,
+     "hardLimit": 80,
+     "carryGroup": "ef-pity-char-rerun",
+     "softStartAt": 66,
+     "softStep": 0.05
+    },
+    {
+     "rarity": 5,
+     "hardLimit": 10,
+     "carryGroup": "ef-pity-char-rerun"
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 6,
+     "upItemIds": [
+      "chr_0028_wulfa"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": false
+    }
+   ],
+   "carryGroup": "ef-pity-char-rerun",
+   "cost": {
+    "single": {
+     "charterTicket": 1
+    },
+    "ten": {
+     "charterTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "ef-wq6",
+     "rarity": 6,
+     "give": {
+      "arsenalQuota": 2000
+     },
+     "label": "获得6星干员：武库配额×2000"
+    },
+    {
+     "id": "ef-wq5",
+     "rarity": 5,
+     "give": {
+      "arsenalQuota": 200
+     },
+     "label": "获得5星干员：武库配额×200"
+    },
+    {
+     "id": "ef-wq4",
+     "rarity": 4,
+     "give": {
+      "arsenalQuota": 20
+     },
+     "label": "获得4星干员：武库配额×20"
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.008
+    },
+    "5": {
+     "base": 0.08
+    },
+    "4": {
+     "base": 0.912
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 500
+   },
+   "plugins": [
+    {
+     "id": "ef-headhunt-guarantees",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "mode": "reforge",
+      "rarity": 6,
+      "seriesKey": "series-luoxi-reforge",
+      "freeCurrencyId": "freePull",
+      "infoBookCurrencyId": ""
+     }
+    }
+   ],
+   "notes": [
+    "加急招募的干员获取概率与本次「重构寻访」的基础概率一致，加急招募所赠送的十连必定能通过保底获取5星或以上干员。",
+    "加急招募所赠送的免费十连，其抽取结果将不计入本次或其他「重构寻访」保底计数，也不会累加至「重构寻访」奖励所需的累计寻访次数中。",
+    "「重构寻访」中获取6星干员的基础概率为0.8000%。在所有「绯红瑰宝」重构寻访（例如「绯红瑰宝」重构寻访#1、「绯红瑰宝」重构寻访#2……）中，首次通过寻访获取当期概率提升的6星干员（含干员信物）时及之前，获取6星干员（含干员信物）的综合概率为2.0387%；之后，获取6星干员（含干员信物）的综合概率为2.2720%。最多80次寻访必定能通过保底获取6星干员，所有「重构寻访」类型共享此项保底机制，未获取6星干员时，该保底计数将继承到其他「重构寻访」中，并在获取6星干员后，重新开始计数。",
+    "「重构寻访」中获取5星干员的基础概率为8.0000%，每位干员的获取概率均等。最多10次寻访必定能通过保底获取5星或以上干员，该保底计数会继承到其他「重构寻访」。",
+    "「重构寻访」中获取4星干员的基础概率为91.2000%，每位干员的获取概率均等。",
+    "「重构寻访」中，若连续65次没有获取6星干员，接下来每一次寻访获取6星干员的概率将依次提高5.0000%，获取6星干员后，下一次寻访获取6星干员的基础概率恢复为0.8000%。",
+    "※ 补充说明：本说明中基础概率指每次通过寻访获取相关干员的数学概率。综合概率是在寻访中获得干员（含干员信物）时，结合基础概率、保底机制、信物赠礼等相关规则，并经过海量大数据样本测算得出的综合理论数值，实际获取结果可能与理论数值存在偏差。",
+    "【引擎实现口径】80/10 抽数保底按 pityScope 共享继承；6★ 出货后下一次恢复 0.8% 基础率。6★ 每次均为 50% UP（本游戏没有米式“歪一次下次必中”的连锁大保底，guaranteeEnabled=false）。",
+    "120 大保底：第 120 次正常寻访若仍未通过正常寻访获得当期 UP，则第 120 抽强制为当期 UP 6★；首次通过正常寻访获得 UP 后该规则消耗（仅生效一次）。加急招募免费十连按基础概率抽取，不计入也不重置 80/10 保底、120 进度与累计奖励抽数（官方明确：即使加急招募免费十连出了 UP，也不会消耗 120 大保底！）。",
+    "官方《重构寻访》规则（1.5 版本起）：所有「重构寻访」共享 80 抽 6★ 小保底计数（pityScope=char:rerun），5★ 10 抽保底同享；但 120 首次 UP 大保底只在【同名】重构寻访（例如绯红瑰宝 #1 与绯红瑰宝 #2）之间继承，不与其他系列（如伊冯的「绚丽异彩」）继承！",
+    "切换体验：在 #1 抽若干抽（哪怕提前歪过六星，只要还没通过正常寻访拿到洛茜，120 计数就还在累积），然后切到「绯红瑰宝 #2（同名下期模拟）」——120 进度、30/60/90 免费十连赠礼状态全部保留；再切到「绚丽异彩（伊冯）」对比——80 垫刀保留，但 120 与加急赠礼独立计算！"
+   ]
+  },
+  {
+   "id": "ef-reforge-luoxi-2",
+   "name": "绯红瑰宝·重构寻访#2（同名下期模拟）",
+   "subtitle": "模拟未来的同名复刻实例：继承 #1 的 120 保底计数与 30/60/90 加急赠礼状态",
+   "tagline": "模拟继承演示池（非当前真实排期）",
+   "accent": "#fb7185",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "chr_0028_wulfa",
+    "chr_0009_azrila",
+    "chr_0015_lifeng",
+    "chr_0025_ardelia",
+    "chr_0026_lastrite",
+    "chr_0029_pograni",
+    "chr_0004_pelica",
+    "chr_0005_chen",
+    "chr_0006_wolfgd",
+    "chr_0007_ikut",
+    "chr_0011_seraph",
+    "chr_0012_avywen",
+    "chr_0014_aurora",
+    "chr_0018_dapan",
+    "chr_0024_deepfin",
+    "chr_0019_karin",
+    "chr_0020_meurs",
+    "chr_0021_whiten",
+    "chr_0022_bounda",
+    "chr_0023_antal"
+   ],
+   "itemWeights": {
+    "chr_0028_wulfa": 1,
+    "chr_0009_azrila": 1,
+    "chr_0015_lifeng": 1,
+    "chr_0025_ardelia": 1,
+    "chr_0026_lastrite": 1,
+    "chr_0029_pograni": 1,
+    "chr_0004_pelica": 1,
+    "chr_0005_chen": 1,
+    "chr_0006_wolfgd": 1,
+    "chr_0007_ikut": 1,
+    "chr_0011_seraph": 1,
+    "chr_0012_avywen": 1,
+    "chr_0014_aurora": 1,
+    "chr_0018_dapan": 1,
+    "chr_0024_deepfin": 1,
+    "chr_0019_karin": 1,
+    "chr_0020_meurs": 1,
+    "chr_0021_whiten": 1,
+    "chr_0022_bounda": 1,
+    "chr_0023_antal": 1
+   },
+   "baseRates": {
+    "6": 0.008,
+    "5": 0.08,
+    "4": 0.912
+   },
+   "pityRules": [
+    {
+     "rarity": 6,
+     "hardLimit": 80,
+     "carryGroup": "ef-pity-char-rerun",
+     "softStartAt": 66,
+     "softStep": 0.05
+    },
+    {
+     "rarity": 5,
+     "hardLimit": 10,
+     "carryGroup": "ef-pity-char-rerun"
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 6,
+     "upItemIds": [
+      "chr_0028_wulfa"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": false
+    }
+   ],
+   "carryGroup": "ef-pity-char-rerun",
+   "cost": {
+    "single": {
+     "charterTicket": 1
+    },
+    "ten": {
+     "charterTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "ef-wq6",
+     "rarity": 6,
+     "give": {
+      "arsenalQuota": 2000
+     },
+     "label": "获得6星干员：武库配额×2000"
+    },
+    {
+     "id": "ef-wq5",
+     "rarity": 5,
+     "give": {
+      "arsenalQuota": 200
+     },
+     "label": "获得5星干员：武库配额×200"
+    },
+    {
+     "id": "ef-wq4",
+     "rarity": 4,
+     "give": {
+      "arsenalQuota": 20
+     },
+     "label": "获得4星干员：武库配额×20"
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.008
+    },
+    "5": {
+     "base": 0.08
+    },
+    "4": {
+     "base": 0.912
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 500
+   },
+   "plugins": [
+    {
+     "id": "ef-headhunt-guarantees",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "mode": "reforge",
+      "rarity": 6,
+      "seriesKey": "series-luoxi-reforge",
+      "freeCurrencyId": "freePull",
+      "infoBookCurrencyId": ""
+     }
+    }
+   ],
+   "notes": [
+    "加急招募的干员获取概率与本次「重构寻访」的基础概率一致，加急招募所赠送的十连必定能通过保底获取5星或以上干员。",
+    "加急招募所赠送的免费十连，其抽取结果将不计入本次或其他「重构寻访」保底计数，也不会累加至「重构寻访」奖励所需的累计寻访次数中。",
+    "「重构寻访」中获取6星干员的基础概率为0.8000%。在所有「绯红瑰宝」重构寻访（例如「绯红瑰宝」重构寻访#1、「绯红瑰宝」重构寻访#2……）中，首次通过寻访获取当期概率提升的6星干员（含干员信物）时及之前，获取6星干员（含干员信物）的综合概率为2.0387%；之后，获取6星干员（含干员信物）的综合概率为2.2720%。最多80次寻访必定能通过保底获取6星干员，所有「重构寻访」类型共享此项保底机制，未获取6星干员时，该保底计数将继承到其他「重构寻访」中，并在获取6星干员后，重新开始计数。",
+    "「重构寻访」中获取5星干员的基础概率为8.0000%，每位干员的获取概率均等。最多10次寻访必定能通过保底获取5星或以上干员，该保底计数会继承到其他「重构寻访」。",
+    "「重构寻访」中获取4星干员的基础概率为91.2000%，每位干员的获取概率均等。",
+    "「重构寻访」中，若连续65次没有获取6星干员，接下来每一次寻访获取6星干员的概率将依次提高5.0000%，获取6星干员后，下一次寻访获取6星干员的基础概率恢复为0.8000%。",
+    "※ 补充说明：本说明中基础概率指每次通过寻访获取相关干员的数学概率。综合概率是在寻访中获得干员（含干员信物）时，结合基础概率、保底机制、信物赠礼等相关规则，并经过海量大数据样本测算得出的综合理论数值，实际获取结果可能与理论数值存在偏差。",
+    "【引擎实现口径】80/10 抽数保底按 pityScope 共享继承；6★ 出货后下一次恢复 0.8% 基础率。6★ 每次均为 50% UP（本游戏没有米式“歪一次下次必中”的连锁大保底，guaranteeEnabled=false）。",
+    "120 大保底：第 120 次正常寻访若仍未通过正常寻访获得当期 UP，则第 120 抽强制为当期 UP 6★；首次通过正常寻访获得 UP 后该规则消耗（仅生效一次）。加急招募免费十连按基础概率抽取，不计入也不重置 80/10 保底、120 进度与累计奖励抽数（官方明确：即使加急招募免费十连出了 UP，也不会消耗 120 大保底！）。"
+   ]
+  },
+  {
+   "id": "ef-reforge-yvonne",
+   "name": "绚丽异彩·重构寻访（伊冯系列）",
+   "subtitle": "另一重构系列：共享 80/10 保底，但 120 大保底与加急赠礼独立（同名键=绚丽异彩）",
+   "tagline": "对比演示：80 继承 · 120 不跨系列",
+   "accent": "#ec4899",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "chr_0017_yvonne",
+    "chr_0009_azrila",
+    "chr_0015_lifeng",
+    "chr_0025_ardelia",
+    "chr_0026_lastrite",
+    "chr_0029_pograni",
+    "chr_0004_pelica",
+    "chr_0005_chen",
+    "chr_0006_wolfgd",
+    "chr_0007_ikut",
+    "chr_0011_seraph",
+    "chr_0012_avywen",
+    "chr_0014_aurora",
+    "chr_0018_dapan",
+    "chr_0024_deepfin",
+    "chr_0019_karin",
+    "chr_0020_meurs",
+    "chr_0021_whiten",
+    "chr_0022_bounda",
+    "chr_0023_antal"
+   ],
+   "itemWeights": {
+    "chr_0017_yvonne": 1,
+    "chr_0009_azrila": 1,
+    "chr_0015_lifeng": 1,
+    "chr_0025_ardelia": 1,
+    "chr_0026_lastrite": 1,
+    "chr_0029_pograni": 1,
+    "chr_0004_pelica": 1,
+    "chr_0005_chen": 1,
+    "chr_0006_wolfgd": 1,
+    "chr_0007_ikut": 1,
+    "chr_0011_seraph": 1,
+    "chr_0012_avywen": 1,
+    "chr_0014_aurora": 1,
+    "chr_0018_dapan": 1,
+    "chr_0024_deepfin": 1,
+    "chr_0019_karin": 1,
+    "chr_0020_meurs": 1,
+    "chr_0021_whiten": 1,
+    "chr_0022_bounda": 1,
+    "chr_0023_antal": 1
+   },
+   "baseRates": {
+    "6": 0.008,
+    "5": 0.08,
+    "4": 0.912
+   },
+   "pityRules": [
+    {
+     "rarity": 6,
+     "hardLimit": 80,
+     "carryGroup": "ef-pity-char-rerun",
+     "softStartAt": 66,
+     "softStep": 0.05
+    },
+    {
+     "rarity": 5,
+     "hardLimit": 10,
+     "carryGroup": "ef-pity-char-rerun"
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 6,
+     "upItemIds": [
+      "chr_0017_yvonne"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": false
+    }
+   ],
+   "carryGroup": "ef-pity-char-rerun",
+   "cost": {
+    "single": {
+     "charterTicket": 1
+    },
+    "ten": {
+     "charterTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "ef-wq6",
+     "rarity": 6,
+     "give": {
+      "arsenalQuota": 2000
+     },
+     "label": "获得6星干员：武库配额×2000"
+    },
+    {
+     "id": "ef-wq5",
+     "rarity": 5,
+     "give": {
+      "arsenalQuota": 200
+     },
+     "label": "获得5星干员：武库配额×200"
+    },
+    {
+     "id": "ef-wq4",
+     "rarity": 4,
+     "give": {
+      "arsenalQuota": 20
+     },
+     "label": "获得4星干员：武库配额×20"
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.008
+    },
+    "5": {
+     "base": 0.08
+    },
+    "4": {
+     "base": 0.912
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 500
+   },
+   "plugins": [
+    {
+     "id": "ef-headhunt-guarantees",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "mode": "reforge",
+      "rarity": 6,
+      "seriesKey": "series-yvonne-reforge",
+      "freeCurrencyId": "freePull",
+      "infoBookCurrencyId": ""
+     }
+    }
+   ],
+   "notes": [
+    "加急招募的干员获取概率与本次「重构寻访」的基础概率一致，加急招募所赠送的十连必定能通过保底获取5星或以上干员。",
+    "加急招募所赠送的免费十连，其抽取结果将不计入本次或其他「重构寻访」保底计数，也不会累加至「重构寻访」奖励所需的累计寻访次数中。",
+    "「重构寻访」中获取6星干员的基础概率为0.8000%。在所有「绚丽异彩」重构寻访（例如「绚丽异彩」重构寻访#1、「绚丽异彩」重构寻访#2……）中，首次通过寻访获取当期概率提升的6星干员（含干员信物）时及之前，获取6星干员（含干员信物）的综合概率为2.0387%；之后，获取6星干员（含干员信物）的综合概率为2.2720%。最多80次寻访必定能通过保底获取6星干员，所有「重构寻访」类型共享此项保底机制，未获取6星干员时，该保底计数将继承到其他「重构寻访」中，并在获取6星干员后，重新开始计数。",
+    "「重构寻访」中获取5星干员的基础概率为8.0000%，每位干员的获取概率均等。最多10次寻访必定能通过保底获取5星或以上干员，该保底计数会继承到其他「重构寻访」。",
+    "「重构寻访」中获取4星干员的基础概率为91.2000%，每位干员的获取概率均等。",
+    "「重构寻访」中，若连续65次没有获取6星干员，接下来每一次寻访获取6星干员的概率将依次提高5.0000%，获取6星干员后，下一次寻访获取6星干员的基础概率恢复为0.8000%。",
+    "※ 补充说明：本说明中基础概率指每次通过寻访获取相关干员的数学概率。综合概率是在寻访中获得干员（含干员信物）时，结合基础概率、保底机制、信物赠礼等相关规则，并经过海量大数据样本测算得出的综合理论数值，实际获取结果可能与理论数值存在偏差。",
+    "【引擎实现口径】80/10 抽数保底按 pityScope 共享继承；6★ 出货后下一次恢复 0.8% 基础率。6★ 每次均为 50% UP（本游戏没有米式“歪一次下次必中”的连锁大保底，guaranteeEnabled=false）。",
+    "120 大保底：第 120 次正常寻访若仍未通过正常寻访获得当期 UP，则第 120 抽强制为当期 UP 6★；首次通过正常寻访获得 UP 后该规则消耗（仅生效一次）。加急招募免费十连按基础概率抽取，不计入也不重置 80/10 保底、120 进度与累计奖励抽数（官方明确：即使加急招募免费十连出了 UP，也不会消耗 120 大保底！）。"
+   ]
+  },
+  {
+   "id": "ef-standard",
+   "name": "基础寻访（常驻 · 300 抽自选调用）",
+   "subtitle": "6★ 0.8% · 66 抽起 +5% · 80 硬保底 · 累计 300 次自选常驻 6★",
+   "tagline": "常驻独立保底 · 300 抽自选一次",
+   "accent": "#eab308",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "chr_0009_azrila",
+    "chr_0015_lifeng",
+    "chr_0025_ardelia",
+    "chr_0026_lastrite",
+    "chr_0029_pograni",
+    "chr_0004_pelica",
+    "chr_0005_chen",
+    "chr_0006_wolfgd",
+    "chr_0007_ikut",
+    "chr_0011_seraph",
+    "chr_0012_avywen",
+    "chr_0014_aurora",
+    "chr_0018_dapan",
+    "chr_0024_deepfin",
+    "chr_0019_karin",
+    "chr_0020_meurs",
+    "chr_0021_whiten",
+    "chr_0022_bounda",
+    "chr_0023_antal"
+   ],
+   "itemWeights": {
+    "chr_0009_azrila": 1,
+    "chr_0015_lifeng": 1,
+    "chr_0025_ardelia": 1,
+    "chr_0026_lastrite": 1,
+    "chr_0029_pograni": 1,
+    "chr_0004_pelica": 1,
+    "chr_0005_chen": 1,
+    "chr_0006_wolfgd": 1,
+    "chr_0007_ikut": 1,
+    "chr_0011_seraph": 1,
+    "chr_0012_avywen": 1,
+    "chr_0014_aurora": 1,
+    "chr_0018_dapan": 1,
+    "chr_0024_deepfin": 1,
+    "chr_0019_karin": 1,
+    "chr_0020_meurs": 1,
+    "chr_0021_whiten": 1,
+    "chr_0022_bounda": 1,
+    "chr_0023_antal": 1
+   },
+   "baseRates": {
+    "6": 0.008,
+    "5": 0.08,
+    "4": 0.912
+   },
+   "pityRules": [
+    {
+     "rarity": 6,
+     "hardLimit": 80,
+     "softStartAt": 66,
+     "softStep": 0.05,
+     "carryGroup": "ef-pity-standard"
+    },
+    {
+     "rarity": 5,
+     "hardLimit": 10,
+     "carryGroup": "ef-pity-standard"
+    }
+   ],
+   "featuredRules": [],
+   "milestones": [
+    {
+     "id": "ef-std-300",
+     "at": 300,
+     "scope": "banner",
+     "label": "累计寻访 300 次：自选调用（自选一名常驻 6★ 干员，仅限一次）",
+     "rewardRarity": 6,
+     "rewardCategory": "character"
+    }
+   ],
+   "carryGroup": "ef-pity-standard",
+   "cost": {
+    "single": {
+     "baseTicket": 1
+    },
+    "ten": {
+     "baseTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "ef-s-wq6",
+     "rarity": 6,
+     "give": {
+      "arsenalQuota": 2000
+     }
+    },
+    {
+     "id": "ef-s-wq5",
+     "rarity": 5,
+     "give": {
+      "arsenalQuota": 200
+     }
+    },
+    {
+     "id": "ef-s-wq4",
+     "rarity": 4,
+     "give": {
+      "arsenalQuota": 20
+     }
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.008
+    },
+    "5": {
+     "base": 0.08
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 500
+   },
+   "notes": [
+    "基础寻访官方规则：6★ 基础 0.8%、5★ 8.0%、4★ 91.2%，最多 80 抽必出 6★，10 抽必出 5★+，连续 65 次未出 6★ 后概率递增；保底独立，不与其他寻访共享。",
+    "累计寻访 300 次可额外获得一次【自选调用】机会（从余烬/黎风/艾尔黛拉/别礼/骏卫 5 名常驻 6★ 中任选一名），仅限一次。达到 300 抽后可在里程碑卡片下拉选择并领取。"
+   ]
+  },
+  {
+   "id": "ef-beginner",
+   "name": "启程寻访（主线新手池 · 仅十连 · 40 抽上限）",
+   "subtitle": "仅能用十连启程凭证 · 40 抽内必出 6★（无递增） · 满 40 抽送自选 6★ 武器补给",
+   "tagline": "主线免费票池 · 4 次十连毕业",
+   "accent": "#facc15",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "chr_0009_azrila",
+    "chr_0015_lifeng",
+    "chr_0025_ardelia",
+    "chr_0026_lastrite",
+    "chr_0029_pograni",
+    "chr_0004_pelica",
+    "chr_0005_chen",
+    "chr_0006_wolfgd",
+    "chr_0007_ikut",
+    "chr_0011_seraph",
+    "chr_0012_avywen",
+    "chr_0014_aurora",
+    "chr_0018_dapan",
+    "chr_0024_deepfin",
+    "chr_0019_karin",
+    "chr_0020_meurs",
+    "chr_0021_whiten",
+    "chr_0022_bounda",
+    "chr_0023_antal"
+   ],
+   "itemWeights": {
+    "chr_0009_azrila": 1,
+    "chr_0015_lifeng": 1,
+    "chr_0025_ardelia": 1,
+    "chr_0026_lastrite": 1,
+    "chr_0029_pograni": 1,
+    "chr_0004_pelica": 1,
+    "chr_0005_chen": 1,
+    "chr_0006_wolfgd": 1,
+    "chr_0007_ikut": 1,
+    "chr_0011_seraph": 1,
+    "chr_0012_avywen": 1,
+    "chr_0014_aurora": 1,
+    "chr_0018_dapan": 1,
+    "chr_0024_deepfin": 1,
+    "chr_0019_karin": 1,
+    "chr_0020_meurs": 1,
+    "chr_0021_whiten": 1,
+    "chr_0022_bounda": 1,
+    "chr_0023_antal": 1
+   },
+   "baseRates": {
+    "6": 0.008,
+    "5": 0.08,
+    "4": 0.912
+   },
+   "pityRules": [
+    {
+     "rarity": 6,
+     "hardLimit": 40,
+     "carryGroup": "ef-pity-beginner"
+    },
+    {
+     "rarity": 5,
+     "hardLimit": 10,
+     "carryGroup": "ef-pity-beginner"
+    }
+   ],
+   "featuredRules": [],
+   "lifecycle": {
+    "maxPulls": 40,
+    "allowedBatchSizes": [
+     10
+    ],
+    "finishCurrentBatchOnClose": true
+   },
+   "plugins": [
+    {
+     "id": "ef-beginner-journey",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "atPulls": 40,
+      "weaponItemIds": [
+       "wpn_funnel_0009",
+       "wpn_claym_0008",
+       "wpn_claym_0006",
+       "wpn_sword_0012",
+       "wpn_lance_0010"
+      ]
+     }
+    }
+   ],
+   "carryGroup": "ef-pity-beginner",
+   "cost": {
+    "single": {
+     "journeyTicket": 10
+    },
+    "ten": {
+     "journeyTicket": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "ef-j-wq6",
+     "rarity": 6,
+     "give": {
+      "arsenalQuota": 2000
+     }
+    },
+    {
+     "id": "ef-j-wq5",
+     "rarity": 5,
+     "give": {
+      "arsenalQuota": 200
+     }
+    },
+    {
+     "id": "ef-j-wq4",
+     "rarity": 4,
+     "give": {
+      "arsenalQuota": 20
+     }
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.008
+    },
+    "5": {
+     "base": 0.08
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 500
+   },
+   "notes": [
+    "官方启程寻访规则：仅可使用【十连启程寻访凭证】进行十连（凭证通过推进主线获得，本模拟用 journeyTicket×10 代表一次十连，初始赠送足够 4 次十连的 40 张）；寻访上限 40 次，最多 40 次必出 6★（无软保底递增），10 抽必出 5★+。",
+    "累计寻访满 40 次额外赠送【启程武器补给】，可从 遗忘 / 破碎君王 / 昔日精品 / 热熔切割器 / 骁勇 5 把 6★ 武器中自选一把（下方选择目标后自动发放，仅一次）。完成 40 抽并领奖后关池。"
+   ]
+  },
+  {
+   "id": "ef-weapon-normal",
+   "name": "武库申领（恣游申领 · 普通申领）",
+   "subtitle": "普通武库申领规则 · 4 次与 8 次保底均不跨池继承",
+   "tagline": "1 次申领 = 随机 10 件武器（必含 5★+） · 消耗 1980 武库配额",
+   "accent": "#f97316",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "wpn_lance_0017",
+    "wpn_claym_0006",
+    "wpn_funnel_0008",
+    "wpn_lance_0010",
+    "wpn_lance_0011",
+    "wpn_pistol_0008",
+    "wpn_sword_0011",
+    "wpn_claym_0011",
+    "wpn_claym_0012",
+    "wpn_claym_0014",
+    "wpn_claym_0015",
+    "wpn_funnel_0004",
+    "wpn_funnel_0005",
+    "wpn_funnel_0007",
+    "wpn_funnel_0012",
+    "wpn_funnel_0014",
+    "wpn_lance_0004",
+    "wpn_lance_0006",
+    "wpn_lance_0013",
+    "wpn_pistol_0004",
+    "wpn_pistol_0006",
+    "wpn_pistol_0012",
+    "wpn_sword_0005",
+    "wpn_sword_0007",
+    "wpn_sword_0015",
+    "wpn_sword_0018",
+    "wpn_sword_0019",
+    "wpn_sword_0020",
+    "wpn_claym_0003",
+    "wpn_claym_0009",
+    "wpn_funnel_0001",
+    "wpn_funnel_0003",
+    "wpn_lance_0003",
+    "wpn_lance_0008",
+    "wpn_pistol_0002",
+    "wpn_pistol_0003",
+    "wpn_sword_0008",
+    "wpn_sword_0009"
+   ],
+   "itemWeights": {
+    "wpn_lance_0017": 1,
+    "wpn_claym_0006": 1,
+    "wpn_funnel_0008": 1,
+    "wpn_lance_0010": 1,
+    "wpn_lance_0011": 1,
+    "wpn_pistol_0008": 1,
+    "wpn_sword_0011": 1,
+    "wpn_claym_0011": 1,
+    "wpn_claym_0012": 1,
+    "wpn_claym_0014": 1,
+    "wpn_claym_0015": 1,
+    "wpn_funnel_0004": 1,
+    "wpn_funnel_0005": 1,
+    "wpn_funnel_0007": 1,
+    "wpn_funnel_0012": 1,
+    "wpn_funnel_0014": 1,
+    "wpn_lance_0004": 1,
+    "wpn_lance_0006": 1,
+    "wpn_lance_0013": 1,
+    "wpn_pistol_0004": 1,
+    "wpn_pistol_0006": 1,
+    "wpn_pistol_0012": 1,
+    "wpn_sword_0005": 1,
+    "wpn_sword_0007": 1,
+    "wpn_sword_0015": 1,
+    "wpn_sword_0018": 1,
+    "wpn_sword_0019": 1,
+    "wpn_sword_0020": 1,
+    "wpn_claym_0003": 1,
+    "wpn_claym_0009": 1,
+    "wpn_funnel_0001": 1,
+    "wpn_funnel_0003": 1,
+    "wpn_lance_0003": 1,
+    "wpn_lance_0008": 1,
+    "wpn_pistol_0002": 1,
+    "wpn_pistol_0003": 1,
+    "wpn_sword_0008": 1,
+    "wpn_sword_0009": 1
+   },
+   "baseRates": {
+    "6": 0.04,
+    "5": 0.15,
+    "4": 0.81
+   },
+   "pityRules": [],
+   "featuredRules": [
+    {
+     "rarity": 6,
+     "upItemIds": [
+      "wpn_lance_0017"
+     ],
+     "chance": 0.25,
+     "guaranteeEnabled": false
+    }
+   ],
+   "itemsPerUnit": 10,
+   "unitLabel": "次申领",
+   "lifecycle": {
+    "allowedBatchSizes": [
+     10
+    ],
+    "finishCurrentBatchOnClose": true
+   },
+   "cost": {
+    "single": {
+     "arsenalQuota": 1980
+    },
+    "ten": {
+     "arsenalQuota": 1980
+    }
+   },
+   "plugins": [
+    {
+     "id": "ef-arsenal",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "mode": "normal",
+      "seriesKey": "normal-weaponbox_1_7_1",
+      "upItemId": "wpn_lance_0017"
+     }
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.04
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "arsenalQuota",
+    "perUnit": 1980
+   },
+   "notes": [
+    "在该「武库申领」中，每获取1件武器时，该武器为6星武器的基础概率为4.0000%，首次通过申领获取当期概率提升的6星武器时及之前，获取6星武器的综合概率为5.3546%；之后，获取6星武器（含「武库申领」奖励）的综合概率为6.2212%。当获取6星武器时，有25.0000%概率为概率提升的6星武器【甜美交易】，其余每件非概率提升6星武器的获取概率均等。",
+    "在该「武库申领」中，每获取1件武器时，该武器为5星武器的基础概率为15.0000%，每件5星武器的获取概率均等。",
+    "在该「武库申领」中，每获取1件武器时，该武器为4星武器的基础概率为81.0000%，每件4星武器的获取概率均等。",
+    "在该「武库申领」中，如果连续3次申领均没有获取6星武器，则第4次申领必定能获取6星武器，该保底计数不会继承到其他「武库申领」中。",
+    "· 本说明中基础概率指每次通过申领获取相关武器的数学概率。综合概率是在武库申领中获得武器（含「武库申领」奖励）时，结合基础概率、保底机制、「武库申领」奖励相关规则，并经过海量大数据样本测算得出的综合理论数值，实际获取结果可能与理论数值存在偏差。",
+    "· 【补充武库箱】视为1件6星武器，计入该「武库申领」获取6星武器的综合概率中。在计算单件6星武器的综合概率时，【补充武库箱】对应的综合概率仅在其全部可选择的6星武器之间平均分配。",
+    "【操作与计数说明】官方规定每次申领出 10 件武器且不能只抽单件，本池只开放“十连/申领”操作：点 1 次「申领 10 件武器」代表 1 次申领；自定义「连续抽取 N」中的 N 代表执行 N 次申领（界面单位显示为“次申领”，统计与蒙特卡洛同样按申领次数计）。",
+    "获得 6★ 时 UP 占 25%，其余 6 把非 UP 6★ 各 12.5%（权重均等）。补充武库箱可自选非 UP 6★（下方下拉框指定，默认第一把非 UP 6★）；赠礼不占用保底计数。武库配额可通过干员寻访获得（6★/5★/4★ 干员分别给 2000/200/20）或使用初始预算。"
+   ]
+  },
+  {
+   "id": "ef-weapon-reforge",
+   "name": "赤獠申领·重构申领#1（UP 狼之绯）",
+   "subtitle": "重构申领：4 次 6★ 仅当期实例，8 次 UP 与 10/18/26 赠礼跨同名继承",
+   "tagline": "1 次申领 = 随机 10 件武器（必含 5★+） · 消耗 1980 武库配额",
+   "accent": "#dc2626",
+   "rarityLabels": {
+    "6": "6★",
+    "5": "5★",
+    "4": "4★"
+   },
+   "itemIds": [
+    "wpn_sword_0022",
+    "wpn_claym_0006",
+    "wpn_funnel_0008",
+    "wpn_lance_0010",
+    "wpn_pistol_0008",
+    "wpn_sword_0011",
+    "wpn_sword_0013",
+    "wpn_claym_0011",
+    "wpn_claym_0012",
+    "wpn_claym_0014",
+    "wpn_claym_0015",
+    "wpn_funnel_0004",
+    "wpn_funnel_0005",
+    "wpn_funnel_0007",
+    "wpn_funnel_0012",
+    "wpn_funnel_0014",
+    "wpn_lance_0004",
+    "wpn_lance_0006",
+    "wpn_lance_0013",
+    "wpn_pistol_0004",
+    "wpn_pistol_0006",
+    "wpn_pistol_0012",
+    "wpn_sword_0005",
+    "wpn_sword_0007",
+    "wpn_sword_0015",
+    "wpn_sword_0018",
+    "wpn_sword_0019",
+    "wpn_sword_0020",
+    "wpn_claym_0003",
+    "wpn_claym_0009",
+    "wpn_funnel_0001",
+    "wpn_funnel_0003",
+    "wpn_lance_0003",
+    "wpn_lance_0008",
+    "wpn_pistol_0002",
+    "wpn_pistol_0003",
+    "wpn_sword_0008",
+    "wpn_sword_0009"
+   ],
+   "itemWeights": {
+    "wpn_sword_0022": 1,
+    "wpn_claym_0006": 1,
+    "wpn_funnel_0008": 1,
+    "wpn_lance_0010": 1,
+    "wpn_pistol_0008": 1,
+    "wpn_sword_0011": 1,
+    "wpn_sword_0013": 1,
+    "wpn_claym_0011": 1,
+    "wpn_claym_0012": 1,
+    "wpn_claym_0014": 1,
+    "wpn_claym_0015": 1,
+    "wpn_funnel_0004": 1,
+    "wpn_funnel_0005": 1,
+    "wpn_funnel_0007": 1,
+    "wpn_funnel_0012": 1,
+    "wpn_funnel_0014": 1,
+    "wpn_lance_0004": 1,
+    "wpn_lance_0006": 1,
+    "wpn_lance_0013": 1,
+    "wpn_pistol_0004": 1,
+    "wpn_pistol_0006": 1,
+    "wpn_pistol_0012": 1,
+    "wpn_sword_0005": 1,
+    "wpn_sword_0007": 1,
+    "wpn_sword_0015": 1,
+    "wpn_sword_0018": 1,
+    "wpn_sword_0019": 1,
+    "wpn_sword_0020": 1,
+    "wpn_claym_0003": 1,
+    "wpn_claym_0009": 1,
+    "wpn_funnel_0001": 1,
+    "wpn_funnel_0003": 1,
+    "wpn_lance_0003": 1,
+    "wpn_lance_0008": 1,
+    "wpn_pistol_0002": 1,
+    "wpn_pistol_0003": 1,
+    "wpn_sword_0008": 1,
+    "wpn_sword_0009": 1
+   },
+   "baseRates": {
+    "6": 0.04,
+    "5": 0.15,
+    "4": 0.81
+   },
+   "pityRules": [],
+   "featuredRules": [
+    {
+     "rarity": 6,
+     "upItemIds": [
+      "wpn_sword_0022"
+     ],
+     "chance": 0.25,
+     "guaranteeEnabled": false
+    }
+   ],
+   "itemsPerUnit": 10,
+   "unitLabel": "次申领",
+   "lifecycle": {
+    "allowedBatchSizes": [
+     10
+    ],
+    "finishCurrentBatchOnClose": true
+   },
+   "cost": {
+    "single": {
+     "arsenalQuota": 1980
+    },
+    "ten": {
+     "arsenalQuota": 1980
+    }
+   },
+   "plugins": [
+    {
+     "id": "ef-arsenal",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "mode": "reforge",
+      "seriesKey": "series-chiliao-arsenal",
+      "upItemId": "wpn_sword_0022"
+     }
+    }
+   ],
+   "officialReferenceRates": {
+    "6": {
+     "base": 0.04
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "arsenalQuota",
+    "perUnit": 1980
+   },
+   "notes": [
+    "在「赤獠申领」重构申领中，每获取1件武器时，该武器为6星武器的基础概率为4.0000%。在所有「赤獠申领」重构申领（例如「赤獠申领」重构申领#1、「赤獠申领」重构申领#2……）中，首次通过「赤獠申领」重构申领获取当期概率提升的6星武器时及之前，获取6星武器的综合概率为5.3546%；之后，获取6星武器（含「重构申领」奖励）的综合概率为6.2212%。当获得6星武器时，有25.0000%概率为概率提升的6星武器【狼之绯】，其余每件非概率提升6星武器的获取概率均等。",
+    "在「赤獠申领」重构申领中，每获取1件武器时，该武器为5星武器的基础概率为15.0000%，每件5星武器的获取概率均等。",
+    "在「赤獠申领」重构申领中，每获取1件武器时，该武器为4星武器的基础概率为81.0000%，每件4星武器的获取概率均等。",
+    "在「赤獠申领」重构申领#1中，如果连续3次申领均没有获取6星武器，则第4次申领必定获得6星武器。该保底计数仅在「赤獠申领」重构申领#1中生效，不会继承到其他申领（含后续的「赤獠申领」重构申领）中。",
+    "在「赤獠申领」重构申领中，如果前7次申领均没有获取概率提升的6星武器，则第8次申领必定获得概率提升的6星武器。该规则在所有「赤獠申领」重构申领中仅生效1次。该保底计数将继承到后续的「赤獠申领」重构申领中。",
+    "· 本说明中基础概率指每次通过重构申领获取相关武器的数学概率。综合概率是在重构申领中获得武器（含「重构申领」奖励）时，结合基础概率、保底机制、「重构申领」奖励相关规则，并经过海量大数据样本测算得出的综合理论数值，实际获取结果可能与理论数值存在偏差。",
+    "· 【补充武库箱】视为1件6星武器，计入该「重构申领」获取6星武器的综合概率中。在计算单件6星武器的综合概率时，【补充武库箱】对应的综合概率仅在其全部可选择的6星武器之间平均分配。",
+    "【操作与计数说明】官方规定每次申领出 10 件武器且不能只抽单件，本池只开放“十连/申领”操作：点 1 次「申领 10 件武器」代表 1 次申领；自定义「连续抽取 N」中的 N 代表执行 N 次申领（界面单位显示为“次申领”，统计与蒙特卡洛同样按申领次数计）。",
+    "获得 6★ 时 UP 占 25%，其余 6 把非 UP 6★ 各 12.5%（权重均等）。补充武库箱可自选非 UP 6★（下方下拉框指定，默认第一把非 UP 6★）；赠礼不占用保底计数。武库配额可通过干员寻访获得（6★/5★/4★ 干员分别给 2000/200/20）或使用初始预算。"
+   ]
+  }
+ ],
+ "defaultPoolId": "ef-reforge-luoxi-1"
+}

@@ -1,0 +1,3683 @@
+{
+ "id": "game-hsr",
+ "title": "崩坏：星穹铁道 · 官方规则卡包",
+ "shortTitle": "崩铁",
+ "gameShortName": "崩铁",
+ "gameLabel": "崩坏：星穹铁道 · 官方公示与当前跃迁",
+ "kind": "game",
+ "themeColor": "#f6c453",
+ "description": "基于 2026-12-24 官方当期公示：3 个并行角色活动跃迁（艾莲、耀嘉音、知更鸟·晴歌，共享角色保底）、2 个并行光锥跃迁（共享光锥保底）、群星跃迁常驻池、始发跃迁新手池，以及保底独立的 Fate[UBW] 角色联动跃迁。完整实现「星缘相邀」8 槽抽取与非必得含 UP 光锥槽机制。",
+ "assumptionNote": "概率、保底阈值、继承规则与星缘相邀 56.25% 综合 UP 机制核对自官方公示及官方规则补充说明，精确复现官方 1.113%（角色 UP）与 1.534%（光锥 UP）综合率；未公开软保底线性分段为拟合假设。",
+ "updatedAt": "2026-12-24",
+ "sources": [
+  {
+   "title": "《崩坏：星穹铁道》跃迁概率公示官方列表",
+   "url": "https://sr.mihoyo.com/news?type=notice",
+   "kind": "official"
+  },
+  {
+   "title": "官方 gacha_info 当期跃迁列表（hkrpg）",
+   "url": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/prod_gf_cn/gacha/list.json",
+   "kind": "official"
+  },
+  {
+   "title": "星铁官方角色/光锥头像与图鉴来源（BWiki）",
+   "url": "https://wiki.biligame.com/sr/",
+   "kind": "reference",
+   "note": "UP 物品优先使用官方 image_url；非 UP 物品补自 BWiki 图鉴"
+  }
+ ],
+ "currencies": [
+  {
+   "id": "jade",
+   "name": "星琼",
+   "symbol": "◆",
+   "color": "#6ee7f9"
+  },
+  {
+   "id": "specialPass",
+   "name": "星轨专票",
+   "symbol": "✦",
+   "color": "#f6c86e"
+  },
+  {
+   "id": "standardPass",
+   "name": "星轨通票",
+   "symbol": "✧",
+   "color": "#9cb4ff"
+  },
+  {
+   "id": "starlight",
+   "name": "未熄的星芒",
+   "symbol": "✺",
+   "color": "#ffd166"
+  },
+  {
+   "id": "ember",
+   "name": "未熄的余烬",
+   "symbol": "▪",
+   "color": "#9aa8c7"
+  },
+  {
+   "id": "silverSpirit",
+   "name": "旅伴银灵",
+   "symbol": "❖",
+   "color": "#e5e7eb"
+  }
+ ],
+ "initialWallet": {
+  "jade": 32000,
+  "specialPass": 20,
+  "standardPass": 40,
+  "starlight": 0,
+  "ember": 0,
+  "silverSpirit": 0
+ },
+ "exchangeRules": [
+  {
+   "id": "hsr-ex-1",
+   "from": "jade",
+   "to": "specialPass",
+   "fromAmount": 160,
+   "toAmount": 1,
+   "label": "160 星琼 → 1 星轨专票"
+  },
+  {
+   "id": "hsr-ex-2",
+   "from": "jade",
+   "to": "standardPass",
+   "fromAmount": 160,
+   "toAmount": 1,
+   "label": "160 星琼 → 1 星轨通票"
+  }
+ ],
+ "pricing": {
+  "currencyId": "jade",
+  "perPull": 160
+ },
+ "items": [
+  {
+   "id": "hsr-c-a030f1ae2936",
+   "name": "姬子",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/e/ed/7fihsuzw7se69ls7p341128sbzg2vgj.png/240px-%E5%A7%AC%E5%AD%90%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-a643f872192d",
+   "name": "瓦尔特",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/23/fvhf6r7z5iecu1n0zs1qb6yeuqi2fds.png/240px-%E7%93%A6%E5%B0%94%E7%89%B9%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-03b852a2ac3e",
+   "name": "布洛妮娅",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/f3/o49vxi46vccyusgn9mqqu89qzimf3r7.png/240px-%E5%B8%83%E6%B4%9B%E5%A6%AE%E5%A8%85%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-1c4471d965f5",
+   "name": "杰帕德",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/78/h9tiuv0bwbt6n3c0rk42eer1u2bgajo.png/240px-%E6%9D%B0%E5%B8%95%E5%BE%B7%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-16f2177b87da",
+   "name": "克拉拉",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/3/39/dt3rplvxk077if901sriml8jn6hxgw0.png/240px-%E5%85%8B%E6%8B%89%E6%8B%89%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-670d37e02aad",
+   "name": "彦卿",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/cf/mc7suf6eaqqnp3ndoi59doenffx2yhw.png/240px-%E5%BD%A6%E5%8D%BF%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-2094f0a31a1a",
+   "name": "白露",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/3/32/rzr41b0bxdlovno4qie52rdjrun0y3z.png/240px-%E7%99%BD%E9%9C%B2%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-2bfe1af599f9",
+   "name": "三月七",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/e/ec/0nrtu7s6jqlq00wzcqqoyjl1doukder.png/240px-%E4%B8%89%E6%9C%88%E4%B8%83%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-9184cc5c7043",
+   "name": "丹恒",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/24/mr59xxu5f8bf7ych9p761lw9w3clr48.png/240px-%E4%B8%B9%E6%81%92%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-e17af551a911",
+   "name": "阿兰",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/82/lxww3o60lbg9ttitb2h17ca1r6u3ym2.png/240px-%E9%98%BF%E5%85%B0%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-f8b17cf2c532",
+   "name": "艾丝妲",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/e/e0/btg14pkk2n5ft4slf5n83kyicxt16a9.png/240px-%E8%89%BE%E4%B8%9D%E5%A6%B2%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-07f8428a25c9",
+   "name": "黑塔",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/70/r1e1jyqs1e3kn8qqjdh5s79wribucec.png/240px-%E9%BB%91%E5%A1%94%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-ac765373130f",
+   "name": "娜塔莎",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/e43f0c2feb9f29f923c94bc1dfad21dd_5141192288770444450.png"
+  },
+  {
+   "id": "hsr-c-ec2442a0f10a",
+   "name": "希露瓦",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/cf/rq1jk29rxmp7ko6fk11wi5l1eq43qxh.png/240px-%E5%B8%8C%E9%9C%B2%E7%93%A6%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-48616bc29769",
+   "name": "佩拉",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/92c9290cc947dd2283588361678bc331_6294355192438768073.png"
+  },
+  {
+   "id": "hsr-c-421e37dcd0f2",
+   "name": "桑博",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/fb/j8ddhd1ir3p431tq69vlh60y7z7ex89.png/240px-%E6%A1%91%E5%8D%9A%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-13435d83f2b8",
+   "name": "虎克",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/7b/r9xxridfr6rm7jmcpjcfcrzd8o2e0s4.png/240px-%E8%99%8E%E5%85%8B%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-26cbf696f520",
+   "name": "素裳",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/f1/pa10qs0htdu6eizlhvk4b26ihm6x5tq.png/240px-%E7%B4%A0%E8%A3%B3%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-6c082171e6e5",
+   "name": "青雀",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/7a/owzniqqsb9gqy1hckv3nhuiwye76k6j.png/240px-%E9%9D%92%E9%9B%80%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-65e30799c0c6",
+   "name": "停云",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/a/ac/domw2eh3zhjh5sirotcwszh0z7hfoi8.png/240px-%E5%81%9C%E4%BA%91%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-lc-e2f9d9a912ce",
+   "name": "一场术后对话",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/2e/7j4m4ov44ny78wdvacllk16073z6aoh.png/220px-%E4%B8%80%E5%9C%BA%E6%9C%AF%E5%90%8E%E5%AF%B9%E8%AF%9D.png"
+  },
+  {
+   "id": "hsr-lc-e117d4ed9c86",
+   "name": "晚安与睡颜",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/2e/42qcpkq7qnvaenbq9z7saw4y34w192r.png/220px-%E6%99%9A%E5%AE%89%E4%B8%8E%E7%9D%A1%E9%A2%9C.png"
+  },
+  {
+   "id": "hsr-lc-282dacda79c6",
+   "name": "余生的第一天",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/8c/q4vuvube552usoxpi0y40lsoqllxajd.png/220px-%E4%BD%99%E7%94%9F%E7%9A%84%E7%AC%AC%E4%B8%80%E5%A4%A9.png"
+  },
+  {
+   "id": "hsr-lc-34f288126204",
+   "name": "唯有沉默",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/79/44ade58u6pk7hhn2ailtz0fuggwr7dv.png/220px-%E5%94%AF%E6%9C%89%E6%B2%89%E9%BB%98.png"
+  },
+  {
+   "id": "hsr-lc-343a59f10769",
+   "name": "记忆中的模样",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/22/7cf3wdfujm66yt2c30x8gep1tzlfvb8.png/220px-%E8%AE%B0%E5%BF%86%E4%B8%AD%E7%9A%84%E6%A8%A1%E6%A0%B7.png"
+  },
+  {
+   "id": "hsr-lc-5c00c2588516",
+   "name": "鼹鼠党欢迎你",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/4/4d/2elo3bavve0r9rt85sqysfs4y43amsn.png/220px-%E9%BC%B9%E9%BC%A0%E5%85%9A%E6%AC%A2%E8%BF%8E%E4%BD%A0.png"
+  },
+  {
+   "id": "hsr-lc-36dc5a6e1a9b",
+   "name": "「我」的诞生",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/3/3d/1tn2g6gigtqq1xyt1502xtn0gjz2q9d.png/220px-%E3%80%8C%E6%88%91%E3%80%8D%E7%9A%84%E8%AF%9E%E7%94%9F.png"
+  },
+  {
+   "id": "hsr-lc-072b7b366619",
+   "name": "同一种心情",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/71/55r4yvk6da4az2bfrcdfjpzsphvqijn.png/220px-%E5%90%8C%E4%B8%80%E7%A7%8D%E5%BF%83%E6%83%85.png"
+  },
+  {
+   "id": "hsr-lc-da6cb05bd8d5",
+   "name": "猎物的视线",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/1/14/6vnpk00gk7qdcy3rwdfz852332nsyf2.png/220px-%E7%8C%8E%E7%89%A9%E7%9A%84%E8%A7%86%E7%BA%BF.png"
+  },
+  {
+   "id": "hsr-lc-9b2d37af0611",
+   "name": "朗道的选择",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/9/95/9khxrbqzu1blyg5qntlv2ett8zwv0q7.png/220px-%E6%9C%97%E9%81%93%E7%9A%84%E9%80%89%E6%8B%A9.png"
+  },
+  {
+   "id": "hsr-lc-f6fc28a2a343",
+   "name": "论剑",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/0/01/juy8mbnxkfy1rbcg6nn9l7gyreemhlq.png/220px-%E8%AE%BA%E5%89%91.png"
+  },
+  {
+   "id": "hsr-lc-2e01c36f28ce",
+   "name": "与行星相会",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/0/00/l66yszhlv3n1qhxpow938qguf557tc1.png/220px-%E4%B8%8E%E8%A1%8C%E6%98%9F%E7%9B%B8%E4%BC%9A.png"
+  },
+  {
+   "id": "hsr-lc-8a468e9d21fc",
+   "name": "秘密誓心",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/b/b8/mrk7pmmfisc121nihfx9jdvpvpbrdyv.png/220px-%E7%A7%98%E5%AF%86%E8%AA%93%E5%BF%83.png"
+  },
+  {
+   "id": "hsr-lc-2c18d4ecd6d3",
+   "name": "别让世界静下来",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/2023/01/09/74fc111188b2bbfe536f22df95df9c18_3694186242083625030.png"
+  },
+  {
+   "id": "hsr-lc-4fcdcc1b77bc",
+   "name": "此时恰好",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/6/61/13lzfrkuie9lrmaomci8qmx1og1me90.png/220px-%E6%AD%A4%E6%97%B6%E6%81%B0%E5%A5%BD.png"
+  },
+  {
+   "id": "hsr-lc-22531ccaf1dd",
+   "name": "决心如汗珠般闪耀",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/2023/01/11/4177a5c8d4c8536dcbd89bb39433e616_4475724371680832917.png"
+  },
+  {
+   "id": "hsr-lc-2cc8f5e88ef6",
+   "name": "宇宙市场趋势",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/e/e9/svwdk3yfbv6mvpn7ev4ajj3ew152e52.png/220px-%E5%AE%87%E5%AE%99%E5%B8%82%E5%9C%BA%E8%B6%8B%E5%8A%BF.png"
+  },
+  {
+   "id": "hsr-lc-067762c6af01",
+   "name": "点个关注吧！",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/fd/eseguz788xqbsit1nurs6eclhk7mz5r.png/220px-%E7%82%B9%E4%B8%AA%E5%85%B3%E6%B3%A8%E5%90%A7%EF%BC%81.png"
+  },
+  {
+   "id": "hsr-lc-abc8419155f2",
+   "name": "舞！舞！舞！",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/20/n77c807w9321r1muyp0jf58ljujf48a.png/220px-%E8%88%9E%EF%BC%81%E8%88%9E%EF%BC%81%E8%88%9E%EF%BC%81.png"
+  },
+  {
+   "id": "hsr-lc-755cbd02a424",
+   "name": "在蓝天下",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/ce/arvbljps9qru3k4gcnj5wn39frbt169.png/220px-%E5%9C%A8%E8%93%9D%E5%A4%A9%E4%B8%8B.png"
+  },
+  {
+   "id": "hsr-lc-7569acd57939",
+   "name": "天才们的休憩",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/fc/e6gnq6fn1jtby4oblk9vs4qull8ot0j.png/220px-%E5%A4%A9%E6%89%8D%E4%BB%AC%E7%9A%84%E4%BC%91%E6%86%A9.png"
+  },
+  {
+   "id": "hsr-lc-7929fc2b587c",
+   "name": "锋镝",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/d/df/kur432z955wp7h05cj4dafw66h0vu8e.png/220px-%E9%94%8B%E9%95%9D.png"
+  },
+  {
+   "id": "hsr-lc-1e73857fbd87",
+   "name": "物穰",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/d/d7/dhax71jgbx9b6he4n9ajav7ow54as3s.png/220px-%E7%89%A9%E7%A9%B0.png"
+  },
+  {
+   "id": "hsr-lc-00014044b49c",
+   "name": "天倾",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/a/a3/gr4desp45cts0xp61ouhnicf3ivaabk.png/220px-%E5%A4%A9%E5%80%BE.png"
+  },
+  {
+   "id": "hsr-lc-0ed0cd46de89",
+   "name": "琥珀",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/e/ea/l0kqcpofs64fgxtmxyi1aazdvfa5gdl.png/220px-%E7%90%A5%E7%8F%80.png"
+  },
+  {
+   "id": "hsr-lc-68ee8becd559",
+   "name": "幽邃",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/6/68/03kv56qs2b6q94v8uozgypvfirhzttu.png/220px-%E5%B9%BD%E9%82%83.png"
+  },
+  {
+   "id": "hsr-lc-617626bcdcd1",
+   "name": "齐颂",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/0/07/bfainiuy4cv8avhforycp0eek775ahc.png/220px-%E9%BD%90%E9%A2%82.png"
+  },
+  {
+   "id": "hsr-lc-1ab93a4bf09d",
+   "name": "智库",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/0/02/ehmhoqpi8d7o92zd23wmcxmfyeetaxx.png/220px-%E6%99%BA%E5%BA%93.png"
+  },
+  {
+   "id": "hsr-lc-e2a3806c9eee",
+   "name": "离弦",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/9/95/bsic00luni4jjz9m3gicdwgafyw7z62.png/220px-%E7%A6%BB%E5%BC%A6.png"
+  },
+  {
+   "id": "hsr-lc-0461183a6ddd",
+   "name": "嘉果",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/0/09/dpjray9jzkwnmkb0vzw7cdgyxto9cdi.png/220px-%E5%98%89%E6%9E%9C.png"
+  },
+  {
+   "id": "hsr-lc-e8aa8ec1132f",
+   "name": "乐圮",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/a/a1/f4ml3mrvv7tqr6zjnbu85d3bkbfichd.png/220px-%E4%B9%90%E5%9C%AE.png"
+  },
+  {
+   "id": "hsr-lc-9cd6cf7873b5",
+   "name": "戍御",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/cf/b6iellscr7ibi6rr8ibvl8frw6fvdok.png/220px-%E6%88%8D%E5%BE%A1.png"
+  },
+  {
+   "id": "hsr-lc-7cbb749f4f1d",
+   "name": "渊环",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/d/d6/4pote327ch40m5ho42iuew3iklrtbv7.png/220px-%E6%B8%8A%E7%8E%AF.png"
+  },
+  {
+   "id": "hsr-lc-11df6203d972",
+   "name": "轮契",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/cc/etsz4kmbrsdldldj58rkzxmydgxxtxe.png/220px-%E8%BD%AE%E5%A5%91.png"
+  },
+  {
+   "id": "hsr-lc-de699f01b270",
+   "name": "灵钥",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/8e/1rk9hcpus6v5hktousa4ccmr0x7x4jz.png/220px-%E7%81%B5%E9%92%A5.png"
+  },
+  {
+   "id": "hsr-lc-697a7bd25814",
+   "name": "相抗",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/9/9a/2hbiu0g68hyu6zc5k78senizcmwu8y1.png/220px-%E7%9B%B8%E6%8A%97.png"
+  },
+  {
+   "id": "hsr-lc-439ead1ebd1a",
+   "name": "蕃息",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/e/ef/4q7m6x5ii3fp4x2glckhg4ty9lxmgs4.png/220px-%E8%95%83%E6%81%AF.png"
+  },
+  {
+   "id": "hsr-lc-b5cecf23ecc6",
+   "name": "俱殁",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/a/af/6hi6doqy6yrcympb5jbtwdiwaedbjea.png/220px-%E4%BF%B1%E6%AE%81.png"
+  },
+  {
+   "id": "hsr-lc-85559f77a6e0",
+   "name": "开疆",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/1/15/2tl40eeyt0coc5b4k7v76hxvx7yrgwb.png/220px-%E5%BC%80%E7%96%86.png"
+  },
+  {
+   "id": "hsr-lc-1647f2c2884a",
+   "name": "匿影",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/23/gl48oob7cwub5dlpivxy6redn28yri2.png/220px-%E5%8C%BF%E5%BD%B1.png"
+  },
+  {
+   "id": "hsr-lc-2440de79efc5",
+   "name": "调和",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/cc/ktn27wgartzk7nurrgg03d47h0ibva8.png/220px-%E8%B0%83%E5%92%8C.png"
+  },
+  {
+   "id": "hsr-lc-336807f67e99",
+   "name": "睿见",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/f2/sx23j8ukc1qwxeos7xxj8519iluoq9i.png/220px-%E7%9D%BF%E8%A7%81.png"
+  },
+  {
+   "id": "hsr-c-087213f1e2d7",
+   "name": "驭空",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/8e/6kxm4140x0o7pqvoi6f4welvlj7l72r.png/240px-%E9%A9%AD%E7%A9%BA%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-02f17551edf6",
+   "name": "卢卡",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/5/5f/iz3rzu7mg628rqzz1k44feiw8yp1u8o.png/240px-%E5%8D%A2%E5%8D%A1%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-dbb266f77bc0",
+   "name": "玲可",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/1/1f/18axbzq4ybwe28c2vcj62qqglse8ifr.png/240px-%E7%8E%B2%E5%8F%AF%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-721231a0eac1",
+   "name": "桂乃芬",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/3/31/r1jc4xqpwenjsemnjmfyzclxi9yuy5m.png/240px-%E6%A1%82%E4%B9%83%E8%8A%AC%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-31a216f79fbe",
+   "name": "寒鸦",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/3b2a91f033b76c3bf1047aa947eeeaf5_7461032727924607436.png"
+  },
+  {
+   "id": "hsr-c-68ee4edd139d",
+   "name": "雪衣",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/ff/gi0l22bxcasfirasam36v35sgek9i0s.png/240px-%E9%9B%AA%E8%A1%A3%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-46c3bbe0482d",
+   "name": "米沙",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/5/55/ba2lb5ov56imvzdyeofdkhxd11m711m.png/240px-%E7%B1%B3%E6%B2%99%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-1d00bd69daa6",
+   "name": "加拉赫",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/fb/hv8b1bfbyhlm21glkzl9nl5r5rjsc5h.png/240px-%E5%8A%A0%E6%8B%89%E8%B5%AB%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-a7b65ee0e679",
+   "name": "貊泽",
+   "rarity": 4,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/8d/32jv2f9yr1mpljcb3sugktmajr7dift.png/240px-%E8%B2%8A%E6%B3%BD%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-lc-38cd54b68ae1",
+   "name": "银河铁道之夜",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/c8/960zvxe5n3hq5kjokhf5fhh9n1luh3s.png/220px-%E9%93%B6%E6%B2%B3%E9%93%81%E9%81%93%E4%B9%8B%E5%A4%9C.png"
+  },
+  {
+   "id": "hsr-lc-1c35650ab3d1",
+   "name": "无可取代的东西",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/c8/tcrxqc23yoc3e8eaw1bdk52hhbxg04b.png/220px-%E6%97%A0%E5%8F%AF%E5%8F%96%E4%BB%A3%E7%9A%84%E4%B8%9C%E8%A5%BF.png"
+  },
+  {
+   "id": "hsr-lc-246a17486f3b",
+   "name": "但战斗还未结束",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/f/f3/452lcnniz5g3h7w3yvnhd9it76dpomb.png/220px-%E4%BD%86%E6%88%98%E6%96%97%E8%BF%98%E6%9C%AA%E7%BB%93%E6%9D%9F.png"
+  },
+  {
+   "id": "hsr-lc-2a2b47c47143",
+   "name": "以世界之名",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/7/74/75twqqy107qf3ln9djvzuanzhquklfb.png/220px-%E4%BB%A5%E4%B8%96%E7%95%8C%E4%B9%8B%E5%90%8D.png"
+  },
+  {
+   "id": "hsr-lc-7e31cdd0de28",
+   "name": "制胜的瞬间",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/4/46/jwy6urvk1ywhjvx4yu5vrrtwzkouyu5.png/220px-%E5%88%B6%E8%83%9C%E7%9A%84%E7%9E%AC%E9%97%B4.png"
+  },
+  {
+   "id": "hsr-lc-76bc9d12cee0",
+   "name": "如泥酣眠",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/c/cc/4fvynlwya30iucqi2emybyxnfnzssyv.png/220px-%E5%A6%82%E6%B3%A5%E9%85%A3%E7%9C%A0.png"
+  },
+  {
+   "id": "hsr-lc-7660afe9cfe0",
+   "name": "时节不居",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/4/4d/fsmrjf1pg0qqjlby0unmuhg4rz1rsch.png/220px-%E6%97%B6%E8%8A%82%E4%B8%8D%E5%B1%85.png"
+  },
+  {
+   "id": "hsr-lc-5eefc43676f6",
+   "name": "铭记于心的约定",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/4/4f/pfsscc44ydg3ijhe4b7158sjidqbmy1.png/220px-%E9%93%AD%E8%AE%B0%E4%BA%8E%E5%BF%83%E7%9A%84%E7%BA%A6%E5%AE%9A.png"
+  },
+  {
+   "id": "hsr-lc-2d3af0c48c55",
+   "name": "两个人的演唱会",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/24bb5ec4ca67479ef406cd7f0b434c0c_4444138918056497365.png"
+  },
+  {
+   "id": "hsr-lc-72d8fb075ee5",
+   "name": "无边曼舞",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/a/ad/51fw7qrx03g3f1243rjpdiyswbhlgin.png/220px-%E6%97%A0%E8%BE%B9%E6%9B%BC%E8%88%9E.png"
+  },
+  {
+   "id": "hsr-lc-4cab926adac5",
+   "name": "谐乐静默之后",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/0/0f/j1i577njeg5l5uxvsh18git9hl4cj3k.png/220px-%E8%B0%90%E4%B9%90%E9%9D%99%E9%BB%98%E4%B9%8B%E5%90%8E.png"
+  },
+  {
+   "id": "hsr-lc-fa4c103b376c",
+   "name": "芳华待灼",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/d/d4/b5z3wy0zzas5fnaxbavn88if4r8film.png/220px-%E8%8A%B3%E5%8D%8E%E5%BE%85%E7%81%BC.png"
+  },
+  {
+   "id": "hsr-lc-d6689fb27333",
+   "name": "黑夜如影随行",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/6/62/s0xr2i4njbtkpzbgl16vkg26kb5c47l.png/220px-%E9%BB%91%E5%A4%9C%E5%A6%82%E5%BD%B1%E9%9A%8F%E8%A1%8C.png"
+  },
+  {
+   "id": "hsr-lc-3cc6768eb869",
+   "name": "梦的蒙太奇",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/d/dd/fem95c444i5dl6iknqg29lquwo7kp34.png/220px-%E6%A2%A6%E7%9A%84%E8%92%99%E5%A4%AA%E5%A5%87.png"
+  },
+  {
+   "id": "hsr-lc-a10800a6dc42",
+   "name": "天才们的问候",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/27/85gq1ozd2998q064cek1ylowv3sb17n.png/220px-%E5%A4%A9%E6%89%8D%E4%BB%AC%E7%9A%84%E9%97%AE%E5%80%99.png"
+  },
+  {
+   "id": "hsr-lc-71680bac4060",
+   "name": "故事的下一页",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/85/g0icttfnclt0aek7irr63npsvrlgdl2.png/220px-%E6%95%85%E4%BA%8B%E7%9A%84%E4%B8%8B%E4%B8%80%E9%A1%B5.png"
+  },
+  {
+   "id": "hsr-lc-f4adb197c30e",
+   "name": "放个短假",
+   "rarity": 4,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/25/nayd0pg02qlvqd9tqoe6wmfgjevyifq.png/220px-%E6%94%BE%E4%B8%AA%E7%9F%AD%E5%81%87.png"
+  },
+  {
+   "id": "hsr-lc-73e216db402a",
+   "name": "焚影",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/2/2a/d5x7pvz73phmfqjpzgw372ov6qx05rt.png/220px-%E7%84%9A%E5%BD%B1.png"
+  },
+  {
+   "id": "hsr-lc-8fa799e2e165",
+   "name": "溯忆",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/5/54/cgomhhhivla3vfeaclddw7drvggstlv.png/220px-%E6%BA%AF%E5%BF%86.png"
+  },
+  {
+   "id": "hsr-lc-8a1999fc20e4",
+   "name": "嗤笑",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/4/40/mlzzhysh8raj2qffu6rykjn0eoe2e1m.png/220px-%E5%97%A4%E7%AC%91.png"
+  },
+  {
+   "id": "hsr-lc-5e2b3dba7962",
+   "name": "残泪",
+   "rarity": 3,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/5/51/ryysmqbniyw0a20oosles5naya0f6xg.png/220px-%E6%AE%8B%E6%B3%AA.png"
+  },
+  {
+   "id": "hsr-c-6ad3a52088d0",
+   "name": "艾莲",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/898b3495eff38a8a3725a413173aa637_1329813355573936667.png",
+   "subtitle": "冰·毁灭"
+  },
+  {
+   "id": "hsr-c-d365d8599508",
+   "name": "希儿",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/9/92/b7i5ovzdaunbcdjea29imnamsztldlg.png/240px-%E5%B8%8C%E5%84%BF%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-38b34f7027cd",
+   "name": "刃",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/8/84/kcyozdm1me2or1551z8t2vpxubinjwj.png/240px-%E5%88%83%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-76cf2eef79f0",
+   "name": "符玄",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/6/61/7l1pfiibrkrb7n8snk8m8yqrcplzo60.png/240px-%E7%AC%A6%E7%8E%84%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-86fb273dc23c",
+   "name": "银狼",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/3/3f/oy6o9fm6o0rrcwzs9gvgc4rfhvejcts.png/240px-%E9%93%B6%E7%8B%BC%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-c41f2b5977a3",
+   "name": "银枝",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/a/a4/mtoe12lzwhcgk4ajjpioyv1cshr9j3t.png/240px-%E9%93%B6%E6%9E%9D%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-0dac336c46ce",
+   "name": "云璃",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://patchwiki.biligame.com/images/sr/thumb/9/9b/lbcmqx6m2835kdfygh2q2kdn7fzcmg8.png/240px-%E4%BA%91%E7%92%83%E7%AB%8B%E7%BB%98.png"
+  },
+  {
+   "id": "hsr-c-8f146ed3d89d",
+   "name": "耀嘉音",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/3e06720522582ed051b597fbc4063192_8824881750208630738.png",
+   "subtitle": "量子·同谐"
+  },
+  {
+   "id": "hsr-c-f2071d5e25f5",
+   "name": "知更鸟•晴歌",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/c6f26e0b5fc699abcc518fb92383edc3_6062666128912586933.png",
+   "subtitle": "风·记忆"
+  },
+  {
+   "id": "hsr-c-5c168b7c27f0",
+   "name": "Saber",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/4feb60cc60b0a31528081720b64098af_8497478434997022329.png",
+   "subtitle": "风·毁灭"
+  },
+  {
+   "id": "hsr-c-55429fa01b19",
+   "name": "Archer",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/418cfadfec96e188cf369261908b40f7_655857990867172034.png",
+   "subtitle": "量子·巡猎"
+  },
+  {
+   "id": "hsr-c-01b8557042f3",
+   "name": "远坂凛",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/edd11163e7b2ee7f66f55f7660972612_4168213985014610185.png",
+   "subtitle": "量子·智识"
+  },
+  {
+   "id": "hsr-c-5dc05070664d",
+   "name": "吉尔伽美什",
+   "rarity": 5,
+   "category": "character",
+   "categoryLabel": "角色",
+   "weight": 1,
+   "limited": true,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/25403f69d92209ad43ca1a6f9ed972e9_3819392291795175044.png",
+   "subtitle": "雷·毁灭"
+  },
+  {
+   "id": "hsr-lc-b7c9070ab42a",
+   "name": "雨天请勿排班",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/5b69d14ee32eb2cb0224c747ad7445bd_2266635414176593826.png",
+   "subtitle": "毁灭"
+  },
+  {
+   "id": "hsr-lc-db41ab7ccf46",
+   "name": "闪亮如她",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/584b98a4707fcfcfb915a40f63342c50_822671826707154284.png",
+   "subtitle": "同谐"
+  },
+  {
+   "id": "hsr-lc-79366ce3f59b",
+   "name": "你将起身歌唱",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/0b7e40593ddc0bb2965f00efe7e787dc_8662439412989404593.png",
+   "subtitle": "记忆"
+  },
+  {
+   "id": "hsr-lc-064fecbcffd8",
+   "name": "没有回报的加冕",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/82c016f4f45d942bf321768b26ea7ad7_5509414880801004648.png",
+   "subtitle": "毁灭"
+  },
+  {
+   "id": "hsr-lc-4c518b357739",
+   "name": "理想燃烧的地狱",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/ba36e16c9a4c476af01f6049a6bc24e5_5625754787622416069.png",
+   "subtitle": "巡猎"
+  },
+  {
+   "id": "hsr-lc-e6d554cb1f7b",
+   "name": "星火悄然闪耀",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/708e0a3a0046d04b1f18b9d79c0ada7b_5826052203791277081.png",
+   "subtitle": "智识"
+  },
+  {
+   "id": "hsr-lc-edb014510e9e",
+   "name": "所见即我",
+   "rarity": 5,
+   "category": "lightcone",
+   "categoryLabel": "光锥",
+   "weight": 1,
+   "limited": false,
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/21c7e9508ddfb4fb0d21a1b51e227119_336184564170116061.png",
+   "subtitle": "毁灭"
+  }
+ ],
+ "pools": [
+  {
+   "id": "hsr-char-1",
+   "name": "深海勿扰（UP 艾莲）",
+   "subtitle": "角色活动跃迁 · 5★ UP：艾莲",
+   "tagline": "星缘相邀自定义槽位已启用",
+   "accent": "#63d8ff",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-c-d365d8599508",
+    "hsr-c-38b34f7027cd",
+    "hsr-c-76cf2eef79f0",
+    "hsr-c-86fb273dc23c",
+    "hsr-c-c41f2b5977a3",
+    "hsr-c-0dac336c46ce",
+    "hsr-c-a030f1ae2936",
+    "hsr-c-a643f872192d",
+    "hsr-c-03b852a2ac3e",
+    "hsr-c-1c4471d965f5",
+    "hsr-c-16f2177b87da",
+    "hsr-c-670d37e02aad",
+    "hsr-c-2094f0a31a1a",
+    "hsr-c-6ad3a52088d0",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-ac765373130f",
+    "hsr-c-48616bc29769",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-71680bac4060",
+    "hsr-lc-f4adb197c30e",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165",
+    "hsr-lc-8a1999fc20e4",
+    "hsr-lc-5e2b3dba7962"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.052632,
+    "hsr-c-9184cc5c7043": 0.052632,
+    "hsr-c-e17af551a911": 0.052632,
+    "hsr-c-f8b17cf2c532": 0.052632,
+    "hsr-c-07f8428a25c9": 0.052632,
+    "hsr-c-ec2442a0f10a": 0.052632,
+    "hsr-c-421e37dcd0f2": 0.052632,
+    "hsr-c-13435d83f2b8": 0.052632,
+    "hsr-c-26cbf696f520": 0.052632,
+    "hsr-c-6c082171e6e5": 0.052632,
+    "hsr-c-65e30799c0c6": 0.052632,
+    "hsr-c-087213f1e2d7": 0.052632,
+    "hsr-c-02f17551edf6": 0.052632,
+    "hsr-c-dbb266f77bc0": 0.052632,
+    "hsr-c-721231a0eac1": 0.052632,
+    "hsr-c-68ee4edd139d": 0.052632,
+    "hsr-c-46c3bbe0482d": 0.052632,
+    "hsr-c-1d00bd69daa6": 0.052632,
+    "hsr-c-a7b65ee0e679": 0.052632,
+    "hsr-lc-e2f9d9a912ce": 0.032258,
+    "hsr-lc-e117d4ed9c86": 0.032258,
+    "hsr-lc-282dacda79c6": 0.032258,
+    "hsr-lc-34f288126204": 0.032258,
+    "hsr-lc-343a59f10769": 0.032258,
+    "hsr-lc-5c00c2588516": 0.032258,
+    "hsr-lc-36dc5a6e1a9b": 0.032258,
+    "hsr-lc-072b7b366619": 0.032258,
+    "hsr-lc-da6cb05bd8d5": 0.032258,
+    "hsr-lc-9b2d37af0611": 0.032258,
+    "hsr-lc-f6fc28a2a343": 0.032258,
+    "hsr-lc-2e01c36f28ce": 0.032258,
+    "hsr-lc-8a468e9d21fc": 0.032258,
+    "hsr-lc-2c18d4ecd6d3": 0.032258,
+    "hsr-lc-4fcdcc1b77bc": 0.032258,
+    "hsr-lc-22531ccaf1dd": 0.032258,
+    "hsr-lc-2cc8f5e88ef6": 0.032258,
+    "hsr-lc-067762c6af01": 0.032258,
+    "hsr-lc-abc8419155f2": 0.032258,
+    "hsr-lc-755cbd02a424": 0.032258,
+    "hsr-lc-7569acd57939": 0.032258,
+    "hsr-lc-5eefc43676f6": 0.032258,
+    "hsr-lc-2d3af0c48c55": 0.032258,
+    "hsr-lc-72d8fb075ee5": 0.032258,
+    "hsr-lc-4cab926adac5": 0.032258,
+    "hsr-lc-fa4c103b376c": 0.032258,
+    "hsr-lc-d6689fb27333": 0.032258,
+    "hsr-lc-3cc6768eb869": 0.032258,
+    "hsr-lc-a10800a6dc42": 0.032258,
+    "hsr-lc-71680bac4060": 0.032258,
+    "hsr-lc-f4adb197c30e": 0.032258,
+    "hsr-c-31a216f79fbe": 1,
+    "hsr-c-ac765373130f": 1,
+    "hsr-c-48616bc29769": 1,
+    "hsr-c-d365d8599508": 1,
+    "hsr-c-38b34f7027cd": 1,
+    "hsr-c-76cf2eef79f0": 1,
+    "hsr-c-86fb273dc23c": 1,
+    "hsr-c-c41f2b5977a3": 1,
+    "hsr-c-0dac336c46ce": 1,
+    "hsr-c-a030f1ae2936": 1,
+    "hsr-c-a643f872192d": 1,
+    "hsr-c-03b852a2ac3e": 1,
+    "hsr-c-1c4471d965f5": 1,
+    "hsr-c-16f2177b87da": 1,
+    "hsr-c-670d37e02aad": 1,
+    "hsr-c-2094f0a31a1a": 1,
+    "hsr-c-6ad3a52088d0": 1
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "hsr-c-6ad3a52088d0"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "hsr-c-31a216f79fbe",
+      "hsr-c-ac765373130f",
+      "hsr-c-48616bc29769"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "hsr-char-event",
+   "cost": {
+    "single": {
+     "specialPass": 1
+    },
+    "ten": {
+     "specialPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "plugins": [
+    {
+     "id": "hsr-star-link",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "rarity": 5,
+      "groupKey": "hsr-starlink-main",
+      "selectedIds": [
+       "hsr-c-a030f1ae2936",
+       "hsr-c-a643f872192d",
+       "hsr-c-03b852a2ac3e",
+       "hsr-c-1c4471d965f5",
+       "hsr-c-16f2177b87da",
+       "hsr-c-670d37e02aad",
+       "hsr-c-2094f0a31a1a"
+      ],
+      "upItemId": "hsr-c-6ad3a52088d0"
+     }
+    }
+   ],
+   "notes": [
+    "数据核对日期 2026-12-24：来自官方 hkrpg gacha_info 当期公示 JSON。5★ 0.6%（综合 1.6%）、90 硬保底；4★ 5.1%（综合 13.0%）、10 抽 4★+。",
+    "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
+    "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
+    "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
+   ]
+  },
+  {
+   "id": "hsr-char-2",
+   "name": "芳华绝耀（UP 耀嘉音）",
+   "subtitle": "角色活动跃迁 · 5★ UP：耀嘉音",
+   "tagline": "星缘相邀自定义槽位已启用",
+   "accent": "#f5b8ff",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-c-d365d8599508",
+    "hsr-c-38b34f7027cd",
+    "hsr-c-76cf2eef79f0",
+    "hsr-c-86fb273dc23c",
+    "hsr-c-c41f2b5977a3",
+    "hsr-c-0dac336c46ce",
+    "hsr-c-a030f1ae2936",
+    "hsr-c-a643f872192d",
+    "hsr-c-03b852a2ac3e",
+    "hsr-c-1c4471d965f5",
+    "hsr-c-16f2177b87da",
+    "hsr-c-670d37e02aad",
+    "hsr-c-2094f0a31a1a",
+    "hsr-c-8f146ed3d89d",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-ac765373130f",
+    "hsr-c-48616bc29769",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-71680bac4060",
+    "hsr-lc-f4adb197c30e",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165",
+    "hsr-lc-8a1999fc20e4",
+    "hsr-lc-5e2b3dba7962"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.052632,
+    "hsr-c-9184cc5c7043": 0.052632,
+    "hsr-c-e17af551a911": 0.052632,
+    "hsr-c-f8b17cf2c532": 0.052632,
+    "hsr-c-07f8428a25c9": 0.052632,
+    "hsr-c-ec2442a0f10a": 0.052632,
+    "hsr-c-421e37dcd0f2": 0.052632,
+    "hsr-c-13435d83f2b8": 0.052632,
+    "hsr-c-26cbf696f520": 0.052632,
+    "hsr-c-6c082171e6e5": 0.052632,
+    "hsr-c-65e30799c0c6": 0.052632,
+    "hsr-c-087213f1e2d7": 0.052632,
+    "hsr-c-02f17551edf6": 0.052632,
+    "hsr-c-dbb266f77bc0": 0.052632,
+    "hsr-c-721231a0eac1": 0.052632,
+    "hsr-c-68ee4edd139d": 0.052632,
+    "hsr-c-46c3bbe0482d": 0.052632,
+    "hsr-c-1d00bd69daa6": 0.052632,
+    "hsr-c-a7b65ee0e679": 0.052632,
+    "hsr-lc-e2f9d9a912ce": 0.032258,
+    "hsr-lc-e117d4ed9c86": 0.032258,
+    "hsr-lc-282dacda79c6": 0.032258,
+    "hsr-lc-34f288126204": 0.032258,
+    "hsr-lc-343a59f10769": 0.032258,
+    "hsr-lc-5c00c2588516": 0.032258,
+    "hsr-lc-36dc5a6e1a9b": 0.032258,
+    "hsr-lc-072b7b366619": 0.032258,
+    "hsr-lc-da6cb05bd8d5": 0.032258,
+    "hsr-lc-9b2d37af0611": 0.032258,
+    "hsr-lc-f6fc28a2a343": 0.032258,
+    "hsr-lc-2e01c36f28ce": 0.032258,
+    "hsr-lc-8a468e9d21fc": 0.032258,
+    "hsr-lc-2c18d4ecd6d3": 0.032258,
+    "hsr-lc-4fcdcc1b77bc": 0.032258,
+    "hsr-lc-22531ccaf1dd": 0.032258,
+    "hsr-lc-2cc8f5e88ef6": 0.032258,
+    "hsr-lc-067762c6af01": 0.032258,
+    "hsr-lc-abc8419155f2": 0.032258,
+    "hsr-lc-755cbd02a424": 0.032258,
+    "hsr-lc-7569acd57939": 0.032258,
+    "hsr-lc-5eefc43676f6": 0.032258,
+    "hsr-lc-2d3af0c48c55": 0.032258,
+    "hsr-lc-72d8fb075ee5": 0.032258,
+    "hsr-lc-4cab926adac5": 0.032258,
+    "hsr-lc-fa4c103b376c": 0.032258,
+    "hsr-lc-d6689fb27333": 0.032258,
+    "hsr-lc-3cc6768eb869": 0.032258,
+    "hsr-lc-a10800a6dc42": 0.032258,
+    "hsr-lc-71680bac4060": 0.032258,
+    "hsr-lc-f4adb197c30e": 0.032258,
+    "hsr-c-31a216f79fbe": 1,
+    "hsr-c-ac765373130f": 1,
+    "hsr-c-48616bc29769": 1,
+    "hsr-c-d365d8599508": 1,
+    "hsr-c-38b34f7027cd": 1,
+    "hsr-c-76cf2eef79f0": 1,
+    "hsr-c-86fb273dc23c": 1,
+    "hsr-c-c41f2b5977a3": 1,
+    "hsr-c-0dac336c46ce": 1,
+    "hsr-c-a030f1ae2936": 1,
+    "hsr-c-a643f872192d": 1,
+    "hsr-c-03b852a2ac3e": 1,
+    "hsr-c-1c4471d965f5": 1,
+    "hsr-c-16f2177b87da": 1,
+    "hsr-c-670d37e02aad": 1,
+    "hsr-c-2094f0a31a1a": 1,
+    "hsr-c-8f146ed3d89d": 1
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "hsr-c-8f146ed3d89d"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "hsr-c-31a216f79fbe",
+      "hsr-c-ac765373130f",
+      "hsr-c-48616bc29769"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "hsr-char-event",
+   "cost": {
+    "single": {
+     "specialPass": 1
+    },
+    "ten": {
+     "specialPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "plugins": [
+    {
+     "id": "hsr-star-link",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "rarity": 5,
+      "groupKey": "hsr-starlink-main",
+      "selectedIds": [
+       "hsr-c-a030f1ae2936",
+       "hsr-c-a643f872192d",
+       "hsr-c-03b852a2ac3e",
+       "hsr-c-1c4471d965f5",
+       "hsr-c-16f2177b87da",
+       "hsr-c-670d37e02aad",
+       "hsr-c-2094f0a31a1a"
+      ],
+      "upItemId": "hsr-c-8f146ed3d89d"
+     }
+    }
+   ],
+   "notes": [
+    "数据核对日期 2026-12-24：来自官方 hkrpg gacha_info 当期公示 JSON。5★ 0.6%（综合 1.6%）、90 硬保底；4★ 5.1%（综合 13.0%）、10 抽 4★+。",
+    "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
+    "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
+    "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
+   ]
+  },
+  {
+   "id": "hsr-char-3",
+   "name": "晴音和鸣（UP 知更鸟•晴歌）",
+   "subtitle": "角色活动跃迁 · 5★ UP：知更鸟•晴歌",
+   "tagline": "星缘相邀自定义槽位已启用",
+   "accent": "#9ef0c8",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-c-d365d8599508",
+    "hsr-c-38b34f7027cd",
+    "hsr-c-76cf2eef79f0",
+    "hsr-c-86fb273dc23c",
+    "hsr-c-c41f2b5977a3",
+    "hsr-c-0dac336c46ce",
+    "hsr-c-a030f1ae2936",
+    "hsr-c-a643f872192d",
+    "hsr-c-03b852a2ac3e",
+    "hsr-c-1c4471d965f5",
+    "hsr-c-16f2177b87da",
+    "hsr-c-670d37e02aad",
+    "hsr-c-2094f0a31a1a",
+    "hsr-c-f2071d5e25f5",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-ac765373130f",
+    "hsr-c-48616bc29769",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-71680bac4060",
+    "hsr-lc-f4adb197c30e",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165",
+    "hsr-lc-8a1999fc20e4",
+    "hsr-lc-5e2b3dba7962"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.052632,
+    "hsr-c-9184cc5c7043": 0.052632,
+    "hsr-c-e17af551a911": 0.052632,
+    "hsr-c-f8b17cf2c532": 0.052632,
+    "hsr-c-07f8428a25c9": 0.052632,
+    "hsr-c-ec2442a0f10a": 0.052632,
+    "hsr-c-421e37dcd0f2": 0.052632,
+    "hsr-c-13435d83f2b8": 0.052632,
+    "hsr-c-26cbf696f520": 0.052632,
+    "hsr-c-6c082171e6e5": 0.052632,
+    "hsr-c-65e30799c0c6": 0.052632,
+    "hsr-c-087213f1e2d7": 0.052632,
+    "hsr-c-02f17551edf6": 0.052632,
+    "hsr-c-dbb266f77bc0": 0.052632,
+    "hsr-c-721231a0eac1": 0.052632,
+    "hsr-c-68ee4edd139d": 0.052632,
+    "hsr-c-46c3bbe0482d": 0.052632,
+    "hsr-c-1d00bd69daa6": 0.052632,
+    "hsr-c-a7b65ee0e679": 0.052632,
+    "hsr-lc-e2f9d9a912ce": 0.032258,
+    "hsr-lc-e117d4ed9c86": 0.032258,
+    "hsr-lc-282dacda79c6": 0.032258,
+    "hsr-lc-34f288126204": 0.032258,
+    "hsr-lc-343a59f10769": 0.032258,
+    "hsr-lc-5c00c2588516": 0.032258,
+    "hsr-lc-36dc5a6e1a9b": 0.032258,
+    "hsr-lc-072b7b366619": 0.032258,
+    "hsr-lc-da6cb05bd8d5": 0.032258,
+    "hsr-lc-9b2d37af0611": 0.032258,
+    "hsr-lc-f6fc28a2a343": 0.032258,
+    "hsr-lc-2e01c36f28ce": 0.032258,
+    "hsr-lc-8a468e9d21fc": 0.032258,
+    "hsr-lc-2c18d4ecd6d3": 0.032258,
+    "hsr-lc-4fcdcc1b77bc": 0.032258,
+    "hsr-lc-22531ccaf1dd": 0.032258,
+    "hsr-lc-2cc8f5e88ef6": 0.032258,
+    "hsr-lc-067762c6af01": 0.032258,
+    "hsr-lc-abc8419155f2": 0.032258,
+    "hsr-lc-755cbd02a424": 0.032258,
+    "hsr-lc-7569acd57939": 0.032258,
+    "hsr-lc-5eefc43676f6": 0.032258,
+    "hsr-lc-2d3af0c48c55": 0.032258,
+    "hsr-lc-72d8fb075ee5": 0.032258,
+    "hsr-lc-4cab926adac5": 0.032258,
+    "hsr-lc-fa4c103b376c": 0.032258,
+    "hsr-lc-d6689fb27333": 0.032258,
+    "hsr-lc-3cc6768eb869": 0.032258,
+    "hsr-lc-a10800a6dc42": 0.032258,
+    "hsr-lc-71680bac4060": 0.032258,
+    "hsr-lc-f4adb197c30e": 0.032258,
+    "hsr-c-31a216f79fbe": 1,
+    "hsr-c-ac765373130f": 1,
+    "hsr-c-48616bc29769": 1,
+    "hsr-c-d365d8599508": 1,
+    "hsr-c-38b34f7027cd": 1,
+    "hsr-c-76cf2eef79f0": 1,
+    "hsr-c-86fb273dc23c": 1,
+    "hsr-c-c41f2b5977a3": 1,
+    "hsr-c-0dac336c46ce": 1,
+    "hsr-c-a030f1ae2936": 1,
+    "hsr-c-a643f872192d": 1,
+    "hsr-c-03b852a2ac3e": 1,
+    "hsr-c-1c4471d965f5": 1,
+    "hsr-c-16f2177b87da": 1,
+    "hsr-c-670d37e02aad": 1,
+    "hsr-c-2094f0a31a1a": 1,
+    "hsr-c-f2071d5e25f5": 1
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "hsr-c-f2071d5e25f5"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "hsr-c-31a216f79fbe",
+      "hsr-c-ac765373130f",
+      "hsr-c-48616bc29769"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "hsr-char-event",
+   "cost": {
+    "single": {
+     "specialPass": 1
+    },
+    "ten": {
+     "specialPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "plugins": [
+    {
+     "id": "hsr-star-link",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "rarity": 5,
+      "groupKey": "hsr-starlink-main",
+      "selectedIds": [
+       "hsr-c-a030f1ae2936",
+       "hsr-c-a643f872192d",
+       "hsr-c-03b852a2ac3e",
+       "hsr-c-1c4471d965f5",
+       "hsr-c-16f2177b87da",
+       "hsr-c-670d37e02aad",
+       "hsr-c-2094f0a31a1a"
+      ],
+      "upItemId": "hsr-c-f2071d5e25f5"
+     }
+    }
+   ],
+   "notes": [
+    "数据核对日期 2026-12-24：来自官方 hkrpg gacha_info 当期公示 JSON。5★ 0.6%（综合 1.6%）、90 硬保底；4★ 5.1%（综合 13.0%）、10 抽 4★+。",
+    "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
+    "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
+    "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
+   ]
+  },
+  {
+   "id": "hsr-lc-1",
+   "name": "流光定影（UP 雨天请勿排班）",
+   "subtitle": "光锥活动跃迁 · 75% 单 UP：雨天请勿排班",
+   "tagline": "75% UP + 25% 全 8 光锥均等（非必得含 UP 槽）",
+   "accent": "#ffd166",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-lc-b7c9070ab42a",
+    "hsr-lc-38cd54b68ae1",
+    "hsr-lc-1c35650ab3d1",
+    "hsr-lc-246a17486f3b",
+    "hsr-lc-2a2b47c47143",
+    "hsr-lc-7e31cdd0de28",
+    "hsr-lc-76bc9d12cee0",
+    "hsr-lc-7660afe9cfe0",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-71680bac4060",
+    "hsr-lc-f4adb197c30e",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ac765373130f",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-48616bc29769",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165",
+    "hsr-lc-8a1999fc20e4",
+    "hsr-lc-5e2b3dba7962"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.045455,
+    "hsr-c-9184cc5c7043": 0.045455,
+    "hsr-c-e17af551a911": 0.045455,
+    "hsr-c-f8b17cf2c532": 0.045455,
+    "hsr-c-07f8428a25c9": 0.045455,
+    "hsr-c-ac765373130f": 0.045455,
+    "hsr-c-ec2442a0f10a": 0.045455,
+    "hsr-c-48616bc29769": 0.045455,
+    "hsr-c-421e37dcd0f2": 0.045455,
+    "hsr-c-13435d83f2b8": 0.045455,
+    "hsr-c-26cbf696f520": 0.045455,
+    "hsr-c-6c082171e6e5": 0.045455,
+    "hsr-c-65e30799c0c6": 0.045455,
+    "hsr-c-087213f1e2d7": 0.045455,
+    "hsr-c-02f17551edf6": 0.045455,
+    "hsr-c-dbb266f77bc0": 0.045455,
+    "hsr-c-721231a0eac1": 0.045455,
+    "hsr-c-31a216f79fbe": 0.045455,
+    "hsr-c-68ee4edd139d": 0.045455,
+    "hsr-c-46c3bbe0482d": 0.045455,
+    "hsr-c-1d00bd69daa6": 0.045455,
+    "hsr-c-a7b65ee0e679": 0.045455,
+    "hsr-lc-e2f9d9a912ce": 0.035714,
+    "hsr-lc-e117d4ed9c86": 0.035714,
+    "hsr-lc-282dacda79c6": 0.035714,
+    "hsr-lc-34f288126204": 0.035714,
+    "hsr-lc-343a59f10769": 0.035714,
+    "hsr-lc-5c00c2588516": 0.035714,
+    "hsr-lc-36dc5a6e1a9b": 0.035714,
+    "hsr-lc-072b7b366619": 0.035714,
+    "hsr-lc-da6cb05bd8d5": 0.035714,
+    "hsr-lc-9b2d37af0611": 0.035714,
+    "hsr-lc-f6fc28a2a343": 0.035714,
+    "hsr-lc-2e01c36f28ce": 0.035714,
+    "hsr-lc-8a468e9d21fc": 0.035714,
+    "hsr-lc-4fcdcc1b77bc": 0.035714,
+    "hsr-lc-2cc8f5e88ef6": 0.035714,
+    "hsr-lc-067762c6af01": 0.035714,
+    "hsr-lc-abc8419155f2": 0.035714,
+    "hsr-lc-755cbd02a424": 0.035714,
+    "hsr-lc-7569acd57939": 0.035714,
+    "hsr-lc-5eefc43676f6": 0.035714,
+    "hsr-lc-72d8fb075ee5": 0.035714,
+    "hsr-lc-4cab926adac5": 0.035714,
+    "hsr-lc-fa4c103b376c": 0.035714,
+    "hsr-lc-d6689fb27333": 0.035714,
+    "hsr-lc-3cc6768eb869": 0.035714,
+    "hsr-lc-a10800a6dc42": 0.035714,
+    "hsr-lc-71680bac4060": 0.035714,
+    "hsr-lc-f4adb197c30e": 0.035714
+   },
+   "baseRates": {
+    "5": 0.008,
+    "4": 0.066,
+    "3": 0.926
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 80,
+     "softStartAt": 65,
+     "softStep": 0.045
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "hsr-lc-b7c9070ab42a"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup",
+     "includeUpInOffBranch": true
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "hsr-lc-2d3af0c48c55",
+      "hsr-lc-2c18d4ecd6d3",
+      "hsr-lc-22531ccaf1dd"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "hsr-lc-event",
+   "cost": {
+    "single": {
+     "specialPass": 1
+    },
+    "ten": {
+     "specialPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.008,
+     "consolidated": 0.0187
+    },
+    "4": {
+     "base": 0.066,
+     "consolidated": 0.148
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "notes": [
+    "官方公示：光锥活动跃迁 5★ 基础 0.8%、综合 1.87%、80 硬保底；75% 为当期 UP，另有 25% 为“本期跃迁中所有可获取的 5 星光锥”（官方原文含全部 8 把，因此非触发分支也有 1/8=12.5% 概率出 UP！）。",
+    "由此非必得综合 UP 率 q = 75% + 25%×12.5% = 78.125%，对应 UP 综合概率 = 1.87% ÷ (2−0.78125) ≈ 1.534%（与官方公示 1.534% 完全一致）。框架通过 includeUpInOffBranch=true 精确实现这一分支。",
+    "所有「光锥活动跃迁」共享 80/10 保底与大保底（carryGroup=hsr-lc-event），与角色跃迁相互独立。软保底参数为拟合官方综合 1.87% 的假设。"
+   ]
+  },
+  {
+   "id": "hsr-lc-2",
+   "name": "流光定影（UP 闪亮如她）",
+   "subtitle": "光锥活动跃迁 · 75% 单 UP：闪亮如她",
+   "tagline": "75% UP + 25% 全 8 光锥均等（非必得含 UP 槽）",
+   "accent": "#8cf0d2",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-lc-db41ab7ccf46",
+    "hsr-lc-38cd54b68ae1",
+    "hsr-lc-1c35650ab3d1",
+    "hsr-lc-246a17486f3b",
+    "hsr-lc-2a2b47c47143",
+    "hsr-lc-7e31cdd0de28",
+    "hsr-lc-76bc9d12cee0",
+    "hsr-lc-7660afe9cfe0",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-71680bac4060",
+    "hsr-lc-f4adb197c30e",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ac765373130f",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-48616bc29769",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165",
+    "hsr-lc-8a1999fc20e4",
+    "hsr-lc-5e2b3dba7962"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.045455,
+    "hsr-c-9184cc5c7043": 0.045455,
+    "hsr-c-e17af551a911": 0.045455,
+    "hsr-c-f8b17cf2c532": 0.045455,
+    "hsr-c-07f8428a25c9": 0.045455,
+    "hsr-c-ac765373130f": 0.045455,
+    "hsr-c-ec2442a0f10a": 0.045455,
+    "hsr-c-48616bc29769": 0.045455,
+    "hsr-c-421e37dcd0f2": 0.045455,
+    "hsr-c-13435d83f2b8": 0.045455,
+    "hsr-c-26cbf696f520": 0.045455,
+    "hsr-c-6c082171e6e5": 0.045455,
+    "hsr-c-65e30799c0c6": 0.045455,
+    "hsr-c-087213f1e2d7": 0.045455,
+    "hsr-c-02f17551edf6": 0.045455,
+    "hsr-c-dbb266f77bc0": 0.045455,
+    "hsr-c-721231a0eac1": 0.045455,
+    "hsr-c-31a216f79fbe": 0.045455,
+    "hsr-c-68ee4edd139d": 0.045455,
+    "hsr-c-46c3bbe0482d": 0.045455,
+    "hsr-c-1d00bd69daa6": 0.045455,
+    "hsr-c-a7b65ee0e679": 0.045455,
+    "hsr-lc-e2f9d9a912ce": 0.035714,
+    "hsr-lc-e117d4ed9c86": 0.035714,
+    "hsr-lc-282dacda79c6": 0.035714,
+    "hsr-lc-34f288126204": 0.035714,
+    "hsr-lc-343a59f10769": 0.035714,
+    "hsr-lc-5c00c2588516": 0.035714,
+    "hsr-lc-36dc5a6e1a9b": 0.035714,
+    "hsr-lc-072b7b366619": 0.035714,
+    "hsr-lc-da6cb05bd8d5": 0.035714,
+    "hsr-lc-9b2d37af0611": 0.035714,
+    "hsr-lc-f6fc28a2a343": 0.035714,
+    "hsr-lc-2e01c36f28ce": 0.035714,
+    "hsr-lc-8a468e9d21fc": 0.035714,
+    "hsr-lc-4fcdcc1b77bc": 0.035714,
+    "hsr-lc-2cc8f5e88ef6": 0.035714,
+    "hsr-lc-067762c6af01": 0.035714,
+    "hsr-lc-abc8419155f2": 0.035714,
+    "hsr-lc-755cbd02a424": 0.035714,
+    "hsr-lc-7569acd57939": 0.035714,
+    "hsr-lc-5eefc43676f6": 0.035714,
+    "hsr-lc-72d8fb075ee5": 0.035714,
+    "hsr-lc-4cab926adac5": 0.035714,
+    "hsr-lc-fa4c103b376c": 0.035714,
+    "hsr-lc-d6689fb27333": 0.035714,
+    "hsr-lc-3cc6768eb869": 0.035714,
+    "hsr-lc-a10800a6dc42": 0.035714,
+    "hsr-lc-71680bac4060": 0.035714,
+    "hsr-lc-f4adb197c30e": 0.035714
+   },
+   "baseRates": {
+    "5": 0.008,
+    "4": 0.066,
+    "3": 0.926
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 80,
+     "softStartAt": 65,
+     "softStep": 0.045
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "hsr-lc-db41ab7ccf46"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup",
+     "includeUpInOffBranch": true
+    },
+    {
+     "rarity": 4,
+     "upItemIds": [
+      "hsr-lc-2d3af0c48c55",
+      "hsr-lc-2c18d4ecd6d3",
+      "hsr-lc-22531ccaf1dd"
+     ],
+     "chance": 0.75,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "hsr-lc-event",
+   "cost": {
+    "single": {
+     "specialPass": 1
+    },
+    "ten": {
+     "specialPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.008,
+     "consolidated": 0.0187
+    },
+    "4": {
+     "base": 0.066,
+     "consolidated": 0.148
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "notes": [
+    "官方公示：光锥活动跃迁 5★ 基础 0.8%、综合 1.87%、80 硬保底；75% 为当期 UP，另有 25% 为“本期跃迁中所有可获取的 5 星光锥”（官方原文含全部 8 把，因此非触发分支也有 1/8=12.5% 概率出 UP！）。",
+    "由此非必得综合 UP 率 q = 75% + 25%×12.5% = 78.125%，对应 UP 综合概率 = 1.87% ÷ (2−0.78125) ≈ 1.534%（与官方公示 1.534% 完全一致）。框架通过 includeUpInOffBranch=true 精确实现这一分支。",
+    "所有「光锥活动跃迁」共享 80/10 保底与大保底（carryGroup=hsr-lc-event），与角色跃迁相互独立。软保底参数为拟合官方综合 1.87% 的假设。"
+   ]
+  },
+  {
+   "id": "hsr-standard",
+   "name": "群星跃迁（常驻跃迁）",
+   "subtitle": "常驻角色与光锥 · 300 抽累计自选 5★ 角色",
+   "tagline": "独立常驻保底 · 前 300 抽自选奖励",
+   "accent": "#9aa8c7",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-c-a030f1ae2936",
+    "hsr-c-a643f872192d",
+    "hsr-c-03b852a2ac3e",
+    "hsr-c-1c4471d965f5",
+    "hsr-c-16f2177b87da",
+    "hsr-c-670d37e02aad",
+    "hsr-c-2094f0a31a1a",
+    "hsr-lc-38cd54b68ae1",
+    "hsr-lc-1c35650ab3d1",
+    "hsr-lc-246a17486f3b",
+    "hsr-lc-2a2b47c47143",
+    "hsr-lc-7e31cdd0de28",
+    "hsr-lc-76bc9d12cee0",
+    "hsr-lc-7660afe9cfe0",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ac765373130f",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-48616bc29769",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-71680bac4060",
+    "hsr-lc-f4adb197c30e",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165",
+    "hsr-lc-8a1999fc20e4",
+    "hsr-lc-5e2b3dba7962"
+   ],
+   "itemWeights": {
+    "hsr-c-a030f1ae2936": 0.142857,
+    "hsr-c-a643f872192d": 0.142857,
+    "hsr-c-03b852a2ac3e": 0.142857,
+    "hsr-c-1c4471d965f5": 0.142857,
+    "hsr-c-16f2177b87da": 0.142857,
+    "hsr-c-670d37e02aad": 0.142857,
+    "hsr-c-2094f0a31a1a": 0.142857,
+    "hsr-lc-38cd54b68ae1": 0.142857,
+    "hsr-lc-1c35650ab3d1": 0.142857,
+    "hsr-lc-246a17486f3b": 0.142857,
+    "hsr-lc-2a2b47c47143": 0.142857,
+    "hsr-lc-7e31cdd0de28": 0.142857,
+    "hsr-lc-76bc9d12cee0": 0.142857,
+    "hsr-lc-7660afe9cfe0": 0.142857,
+    "hsr-c-2bfe1af599f9": 0.045455,
+    "hsr-c-9184cc5c7043": 0.045455,
+    "hsr-c-e17af551a911": 0.045455,
+    "hsr-c-f8b17cf2c532": 0.045455,
+    "hsr-c-07f8428a25c9": 0.045455,
+    "hsr-c-ac765373130f": 0.045455,
+    "hsr-c-ec2442a0f10a": 0.045455,
+    "hsr-c-48616bc29769": 0.045455,
+    "hsr-c-421e37dcd0f2": 0.045455,
+    "hsr-c-13435d83f2b8": 0.045455,
+    "hsr-c-26cbf696f520": 0.045455,
+    "hsr-c-6c082171e6e5": 0.045455,
+    "hsr-c-65e30799c0c6": 0.045455,
+    "hsr-c-087213f1e2d7": 0.045455,
+    "hsr-c-02f17551edf6": 0.045455,
+    "hsr-c-dbb266f77bc0": 0.045455,
+    "hsr-c-721231a0eac1": 0.045455,
+    "hsr-c-31a216f79fbe": 0.045455,
+    "hsr-c-68ee4edd139d": 0.045455,
+    "hsr-c-46c3bbe0482d": 0.045455,
+    "hsr-c-1d00bd69daa6": 0.045455,
+    "hsr-c-a7b65ee0e679": 0.045455,
+    "hsr-lc-e2f9d9a912ce": 0.032258,
+    "hsr-lc-e117d4ed9c86": 0.032258,
+    "hsr-lc-282dacda79c6": 0.032258,
+    "hsr-lc-34f288126204": 0.032258,
+    "hsr-lc-343a59f10769": 0.032258,
+    "hsr-lc-5c00c2588516": 0.032258,
+    "hsr-lc-36dc5a6e1a9b": 0.032258,
+    "hsr-lc-072b7b366619": 0.032258,
+    "hsr-lc-da6cb05bd8d5": 0.032258,
+    "hsr-lc-9b2d37af0611": 0.032258,
+    "hsr-lc-f6fc28a2a343": 0.032258,
+    "hsr-lc-2e01c36f28ce": 0.032258,
+    "hsr-lc-8a468e9d21fc": 0.032258,
+    "hsr-lc-2c18d4ecd6d3": 0.032258,
+    "hsr-lc-4fcdcc1b77bc": 0.032258,
+    "hsr-lc-22531ccaf1dd": 0.032258,
+    "hsr-lc-2cc8f5e88ef6": 0.032258,
+    "hsr-lc-067762c6af01": 0.032258,
+    "hsr-lc-abc8419155f2": 0.032258,
+    "hsr-lc-755cbd02a424": 0.032258,
+    "hsr-lc-7569acd57939": 0.032258,
+    "hsr-lc-5eefc43676f6": 0.032258,
+    "hsr-lc-2d3af0c48c55": 0.032258,
+    "hsr-lc-72d8fb075ee5": 0.032258,
+    "hsr-lc-4cab926adac5": 0.032258,
+    "hsr-lc-fa4c103b376c": 0.032258,
+    "hsr-lc-d6689fb27333": 0.032258,
+    "hsr-lc-3cc6768eb869": 0.032258,
+    "hsr-lc-a10800a6dc42": 0.032258,
+    "hsr-lc-71680bac4060": 0.032258,
+    "hsr-lc-f4adb197c30e": 0.032258
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [],
+   "milestones": [
+    {
+     "id": "hsr-std-300",
+     "at": 300,
+     "scope": "banner",
+     "label": "常驻累计 300 次自选一名 5★ 角色（仅限一次）",
+     "rewardRarity": 5,
+     "rewardCategory": "character"
+    }
+   ],
+   "carryGroup": "hsr-standard",
+   "cost": {
+    "single": {
+     "standardPass": 1
+    },
+    "ten": {
+     "standardPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "notes": [
+    "常驻「群星跃迁」官方公示 5★ 总基础 0.6%（角色 0.3%、光锥 0.3%，通过各半权重精确实现），综合 1.6%，90 硬保底；4★ 5.1%，10 抽保底。常驻通票抽取，保底与限定池独立。",
+    "300 抽自选奖励在达到 300 抽后于里程碑卡片中选择任意常驻 5★ 角色领取（仅 1 次）。"
+   ]
+  },
+  {
+   "id": "hsr-newbie",
+   "name": "始发跃迁（新手跃迁 · 十连 8 折）",
+   "subtitle": "仅十连 · 每次十连消耗 8 张星轨通票 · 最多 50 次且 50 次内必出 5★",
+   "tagline": "官方规则：上限 50 次（非首金即关）",
+   "accent": "#8cf0b5",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-c-a030f1ae2936",
+    "hsr-c-a643f872192d",
+    "hsr-c-03b852a2ac3e",
+    "hsr-c-1c4471d965f5",
+    "hsr-c-16f2177b87da",
+    "hsr-c-670d37e02aad",
+    "hsr-c-2094f0a31a1a",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ac765373130f",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-48616bc29769",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.076923,
+    "hsr-c-9184cc5c7043": 0.076923,
+    "hsr-c-e17af551a911": 0.076923,
+    "hsr-c-f8b17cf2c532": 0.076923,
+    "hsr-c-07f8428a25c9": 0.076923,
+    "hsr-c-ac765373130f": 0.076923,
+    "hsr-c-ec2442a0f10a": 0.076923,
+    "hsr-c-48616bc29769": 0.076923,
+    "hsr-c-421e37dcd0f2": 0.076923,
+    "hsr-c-13435d83f2b8": 0.076923,
+    "hsr-c-26cbf696f520": 0.076923,
+    "hsr-c-6c082171e6e5": 0.076923,
+    "hsr-c-65e30799c0c6": 0.076923,
+    "hsr-lc-e2f9d9a912ce": 0.047619,
+    "hsr-lc-e117d4ed9c86": 0.047619,
+    "hsr-lc-282dacda79c6": 0.047619,
+    "hsr-lc-34f288126204": 0.047619,
+    "hsr-lc-343a59f10769": 0.047619,
+    "hsr-lc-5c00c2588516": 0.047619,
+    "hsr-lc-36dc5a6e1a9b": 0.047619,
+    "hsr-lc-072b7b366619": 0.047619,
+    "hsr-lc-da6cb05bd8d5": 0.047619,
+    "hsr-lc-9b2d37af0611": 0.047619,
+    "hsr-lc-f6fc28a2a343": 0.047619,
+    "hsr-lc-2e01c36f28ce": 0.047619,
+    "hsr-lc-8a468e9d21fc": 0.047619,
+    "hsr-lc-2c18d4ecd6d3": 0.047619,
+    "hsr-lc-4fcdcc1b77bc": 0.047619,
+    "hsr-lc-22531ccaf1dd": 0.047619,
+    "hsr-lc-2cc8f5e88ef6": 0.047619,
+    "hsr-lc-067762c6af01": 0.047619,
+    "hsr-lc-abc8419155f2": 0.047619,
+    "hsr-lc-755cbd02a424": 0.047619,
+    "hsr-lc-7569acd57939": 0.047619
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 50
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [],
+   "tenPullDiscount": {
+    "currencyId": "standardPass",
+    "count": 50,
+    "costPerTen": 8,
+    "scope": "banner"
+   },
+   "lifecycle": {
+    "maxPulls": 50,
+    "allowedBatchSizes": [
+     10
+    ],
+    "finishCurrentBatchOnClose": true
+   },
+   "carryGroup": "hsr-newbie",
+   "cost": {
+    "single": {
+     "standardPass": 1
+    },
+    "ten": {
+     "standardPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.0208
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.1216
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "notes": [
+    "官方始发跃迁公示：仅可十连，每十连 8 张星轨通票（8 折）；最高 50 次跃迁且 50 次内必定获取 5★（5★ 综合率 2.08%）；池内 5★ 均为常驻 5★ 角色（无 5★ 光锥）。",
+    "官方正文写的是“参与次数上限最高 50 次”而非“出 5★ 即关池”，因此本池到达 50 抽后关闭，中途出 5★ 不会提前关池——这点与鸣潮万象新声不同。"
+   ]
+  },
+  {
+   "id": "hsr-fate-char",
+   "name": "圣剑辉烈之誓（联动 UP Saber）",
+   "subtitle": "角色活动跃迁 · 5★ UP：Saber",
+   "tagline": "星缘相邀自定义槽位已启用",
+   "accent": "#d8c27a",
+   "rarityLabels": {
+    "5": "5★",
+    "4": "4★",
+    "3": "3★"
+   },
+   "itemIds": [
+    "hsr-c-d365d8599508",
+    "hsr-c-38b34f7027cd",
+    "hsr-c-76cf2eef79f0",
+    "hsr-c-86fb273dc23c",
+    "hsr-c-c41f2b5977a3",
+    "hsr-c-0dac336c46ce",
+    "hsr-c-a030f1ae2936",
+    "hsr-c-a643f872192d",
+    "hsr-c-03b852a2ac3e",
+    "hsr-c-1c4471d965f5",
+    "hsr-c-16f2177b87da",
+    "hsr-c-670d37e02aad",
+    "hsr-c-2094f0a31a1a",
+    "hsr-c-5c168b7c27f0",
+    "hsr-c-2bfe1af599f9",
+    "hsr-c-9184cc5c7043",
+    "hsr-c-e17af551a911",
+    "hsr-c-f8b17cf2c532",
+    "hsr-c-07f8428a25c9",
+    "hsr-c-ac765373130f",
+    "hsr-c-ec2442a0f10a",
+    "hsr-c-48616bc29769",
+    "hsr-c-421e37dcd0f2",
+    "hsr-c-13435d83f2b8",
+    "hsr-c-26cbf696f520",
+    "hsr-c-6c082171e6e5",
+    "hsr-c-65e30799c0c6",
+    "hsr-c-087213f1e2d7",
+    "hsr-c-02f17551edf6",
+    "hsr-c-dbb266f77bc0",
+    "hsr-c-721231a0eac1",
+    "hsr-c-31a216f79fbe",
+    "hsr-c-68ee4edd139d",
+    "hsr-c-46c3bbe0482d",
+    "hsr-c-1d00bd69daa6",
+    "hsr-c-a7b65ee0e679",
+    "hsr-lc-e2f9d9a912ce",
+    "hsr-lc-e117d4ed9c86",
+    "hsr-lc-282dacda79c6",
+    "hsr-lc-34f288126204",
+    "hsr-lc-343a59f10769",
+    "hsr-lc-5c00c2588516",
+    "hsr-lc-36dc5a6e1a9b",
+    "hsr-lc-072b7b366619",
+    "hsr-lc-da6cb05bd8d5",
+    "hsr-lc-9b2d37af0611",
+    "hsr-lc-f6fc28a2a343",
+    "hsr-lc-2e01c36f28ce",
+    "hsr-lc-8a468e9d21fc",
+    "hsr-lc-2c18d4ecd6d3",
+    "hsr-lc-4fcdcc1b77bc",
+    "hsr-lc-22531ccaf1dd",
+    "hsr-lc-2cc8f5e88ef6",
+    "hsr-lc-067762c6af01",
+    "hsr-lc-abc8419155f2",
+    "hsr-lc-755cbd02a424",
+    "hsr-lc-7569acd57939",
+    "hsr-lc-5eefc43676f6",
+    "hsr-lc-2d3af0c48c55",
+    "hsr-lc-72d8fb075ee5",
+    "hsr-lc-4cab926adac5",
+    "hsr-lc-fa4c103b376c",
+    "hsr-lc-d6689fb27333",
+    "hsr-lc-3cc6768eb869",
+    "hsr-lc-a10800a6dc42",
+    "hsr-lc-7929fc2b587c",
+    "hsr-lc-1e73857fbd87",
+    "hsr-lc-00014044b49c",
+    "hsr-lc-0ed0cd46de89",
+    "hsr-lc-68ee8becd559",
+    "hsr-lc-617626bcdcd1",
+    "hsr-lc-1ab93a4bf09d",
+    "hsr-lc-e2a3806c9eee",
+    "hsr-lc-0461183a6ddd",
+    "hsr-lc-e8aa8ec1132f",
+    "hsr-lc-9cd6cf7873b5",
+    "hsr-lc-7cbb749f4f1d",
+    "hsr-lc-11df6203d972",
+    "hsr-lc-de699f01b270",
+    "hsr-lc-697a7bd25814",
+    "hsr-lc-439ead1ebd1a",
+    "hsr-lc-b5cecf23ecc6",
+    "hsr-lc-85559f77a6e0",
+    "hsr-lc-1647f2c2884a",
+    "hsr-lc-2440de79efc5",
+    "hsr-lc-336807f67e99",
+    "hsr-lc-73e216db402a",
+    "hsr-lc-8fa799e2e165"
+   ],
+   "itemWeights": {
+    "hsr-c-2bfe1af599f9": 0.045455,
+    "hsr-c-9184cc5c7043": 0.045455,
+    "hsr-c-e17af551a911": 0.045455,
+    "hsr-c-f8b17cf2c532": 0.045455,
+    "hsr-c-07f8428a25c9": 0.045455,
+    "hsr-c-ac765373130f": 0.045455,
+    "hsr-c-ec2442a0f10a": 0.045455,
+    "hsr-c-48616bc29769": 0.045455,
+    "hsr-c-421e37dcd0f2": 0.045455,
+    "hsr-c-13435d83f2b8": 0.045455,
+    "hsr-c-26cbf696f520": 0.045455,
+    "hsr-c-6c082171e6e5": 0.045455,
+    "hsr-c-65e30799c0c6": 0.045455,
+    "hsr-c-087213f1e2d7": 0.045455,
+    "hsr-c-02f17551edf6": 0.045455,
+    "hsr-c-dbb266f77bc0": 0.045455,
+    "hsr-c-721231a0eac1": 0.045455,
+    "hsr-c-31a216f79fbe": 0.045455,
+    "hsr-c-68ee4edd139d": 0.045455,
+    "hsr-c-46c3bbe0482d": 0.045455,
+    "hsr-c-1d00bd69daa6": 0.045455,
+    "hsr-c-a7b65ee0e679": 0.045455,
+    "hsr-lc-e2f9d9a912ce": 0.034483,
+    "hsr-lc-e117d4ed9c86": 0.034483,
+    "hsr-lc-282dacda79c6": 0.034483,
+    "hsr-lc-34f288126204": 0.034483,
+    "hsr-lc-343a59f10769": 0.034483,
+    "hsr-lc-5c00c2588516": 0.034483,
+    "hsr-lc-36dc5a6e1a9b": 0.034483,
+    "hsr-lc-072b7b366619": 0.034483,
+    "hsr-lc-da6cb05bd8d5": 0.034483,
+    "hsr-lc-9b2d37af0611": 0.034483,
+    "hsr-lc-f6fc28a2a343": 0.034483,
+    "hsr-lc-2e01c36f28ce": 0.034483,
+    "hsr-lc-8a468e9d21fc": 0.034483,
+    "hsr-lc-2c18d4ecd6d3": 0.034483,
+    "hsr-lc-4fcdcc1b77bc": 0.034483,
+    "hsr-lc-22531ccaf1dd": 0.034483,
+    "hsr-lc-2cc8f5e88ef6": 0.034483,
+    "hsr-lc-067762c6af01": 0.034483,
+    "hsr-lc-abc8419155f2": 0.034483,
+    "hsr-lc-755cbd02a424": 0.034483,
+    "hsr-lc-7569acd57939": 0.034483,
+    "hsr-lc-5eefc43676f6": 0.034483,
+    "hsr-lc-2d3af0c48c55": 0.034483,
+    "hsr-lc-72d8fb075ee5": 0.034483,
+    "hsr-lc-4cab926adac5": 0.034483,
+    "hsr-lc-fa4c103b376c": 0.034483,
+    "hsr-lc-d6689fb27333": 0.034483,
+    "hsr-lc-3cc6768eb869": 0.034483,
+    "hsr-lc-a10800a6dc42": 0.034483,
+    "hsr-c-d365d8599508": 1,
+    "hsr-c-38b34f7027cd": 1,
+    "hsr-c-76cf2eef79f0": 1,
+    "hsr-c-86fb273dc23c": 1,
+    "hsr-c-c41f2b5977a3": 1,
+    "hsr-c-0dac336c46ce": 1,
+    "hsr-c-a030f1ae2936": 1,
+    "hsr-c-a643f872192d": 1,
+    "hsr-c-03b852a2ac3e": 1,
+    "hsr-c-1c4471d965f5": 1,
+    "hsr-c-16f2177b87da": 1,
+    "hsr-c-670d37e02aad": 1,
+    "hsr-c-2094f0a31a1a": 1,
+    "hsr-c-5c168b7c27f0": 1
+   },
+   "baseRates": {
+    "5": 0.006,
+    "4": 0.051,
+    "3": 0.943
+   },
+   "pityRules": [
+    {
+     "rarity": 5,
+     "hardLimit": 90,
+     "softStartAt": 74,
+     "softStep": 0.06
+    },
+    {
+     "rarity": 4,
+     "hardLimit": 10
+    }
+   ],
+   "featuredRules": [
+    {
+     "rarity": 5,
+     "upItemIds": [
+      "hsr-c-5c168b7c27f0"
+     ],
+     "chance": 0.5,
+     "guaranteeEnabled": true,
+     "guaranteeScope": "carryGroup"
+    }
+   ],
+   "carryGroup": "hsr-fate-char",
+   "cost": {
+    "single": {
+     "specialPass": 1
+    },
+    "ten": {
+     "specialPass": 10
+    }
+   },
+   "rewardRules": [
+    {
+     "id": "hsr-lc3",
+     "rarity": 3,
+     "give": {
+      "ember": 20
+     },
+     "label": "3星光锥：未熄的余烬×20"
+    },
+    {
+     "id": "hsr-lc4",
+     "rarity": 4,
+     "category": "lightcone",
+     "give": {
+      "starlight": 8
+     },
+     "label": "4星光锥：未熄的星芒×8"
+    },
+    {
+     "id": "hsr-c4-dup",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 8
+     },
+     "label": "第2~7次重复4星角色：星芒×8"
+    },
+    {
+     "id": "hsr-c4-max",
+     "rarity": 4,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 20
+     },
+     "label": "第8次起重复4星角色：星芒×20"
+    },
+    {
+     "id": "hsr-lc5",
+     "rarity": 5,
+     "category": "lightcone",
+     "give": {
+      "starlight": 40
+     },
+     "label": "5星光锥：未熄的星芒×40"
+    },
+    {
+     "id": "hsr-c5-dup",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 6,
+     "give": {
+      "starlight": 40
+     },
+     "label": "第2~7次重复5星角色：星芒×40"
+    },
+    {
+     "id": "hsr-c5-max",
+     "rarity": 5,
+     "category": "character",
+     "ownedBeforeMin": 7,
+     "give": {
+      "starlight": 100,
+      "silverSpirit": 1
+     },
+     "label": "第8次起重复5星角色：星芒×100+旅伴银灵×1"
+    }
+   ],
+   "officialReferenceRates": {
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
+    },
+    "4": {
+     "base": 0.051,
+     "consolidated": 0.13
+    }
+   },
+   "pricingEquivalent": {
+    "currencyId": "jade",
+    "perUnit": 160
+   },
+   "plugins": [
+    {
+     "id": "hsr-star-link",
+     "enabled": true,
+     "scope": "banner",
+     "options": {
+      "rarity": 5,
+      "groupKey": "hsr-starlink-main",
+      "selectedIds": [
+       "hsr-c-a030f1ae2936",
+       "hsr-c-a643f872192d",
+       "hsr-c-03b852a2ac3e",
+       "hsr-c-1c4471d965f5",
+       "hsr-c-16f2177b87da",
+       "hsr-c-670d37e02aad",
+       "hsr-c-2094f0a31a1a"
+      ],
+      "upItemId": "hsr-c-5c168b7c27f0"
+     }
+    }
+   ],
+   "notes": [
+    "数据核对日期 2026-12-24：来自官方 hkrpg gacha_info 当期公示 JSON。5★ 0.6%（综合 1.6%）、90 硬保底；4★ 5.1%（综合 13.0%）、10 抽 4★+。",
+    "官方公示：本池属于「Fate[UBW] 角色联动跃迁」，仅在相同联动跃迁内部共享 5★ 保底计数，与常规「角色活动跃迁」相互独立（本框架使用独立 carryGroup）。",
+    "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
+    "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
+    "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
+   ]
+  }
+ ],
+ "defaultPoolId": "hsr-char-1"
+}

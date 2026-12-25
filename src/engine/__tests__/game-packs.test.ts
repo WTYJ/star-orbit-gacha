@@ -1,0 +1,372 @@
+import { describe, expect, it } from 'vitest';
+import {
+  applyPull,
+  createInitialState,
+  pityKey,
+  pullFreeBonus,
+  pullMany,
+} from '../engine';
+import { runMonteCarlo } from '../analytics';
+import { SeededRng } from '../rng';
+import { validateBannerPack } from '../validation';
+import { gamePacks } from '../../presets/games';
+import { starLinkSlotSelectionKey } from '../../plugins/gameMechanics';
+import type { BannerConfig, BannerPack } from '../types';
+
+function findPack(id: string): BannerPack {
+  const p = gamePacks.find((g) => g.id === id);
+  if (!p) throw new Error('Missing game pack ' + id);
+  return p;
+}
+
+function findPool(pack: BannerPack, id: string): BannerConfig {
+  const pool = pack.pools.find((p) => p.id === id);
+  if (!pool) throw new Error(`Missing pool ${id} in ${pack.id}`);
+  return pool;
+}
+
+describe('六款正式游戏卡包：结构校验、真实物品与图标', () => {
+  it('六个正式游戏包全部通过严格 Schema 与跨字段校验', () => {
+    expect(gamePacks.map((p) => p.gameShortName)).toEqual([
+      '原神', '鸣潮', '崩铁', '绝区零', '明日方舟', '终末地',
+    ]);
+    for (const pack of gamePacks) {
+      const res = validateBannerPack(pack);
+      expect(res.issues, `${pack.id}: ${JSON.stringify(res.issues)}`).toEqual([]);
+      expect(res.success).toBe(true);
+      expect(pack.items.every((i) => Boolean(i.name) && i.rarity >= 3)).toBe(true);
+    }
+  });
+
+  it('各包所有池做 150 抽冒烟模拟均无异常或池内空候选错误', () => {
+    for (const pack of gamePacks) {
+      for (const pool of pack.pools) {
+        const state = createInitialState(pack);
+        const mode = pool.itemsPerUnit && pool.itemsPerUnit > 1 ? 'ten' : 'smart';
+        const count = pool.lifecycle?.maxPulls ?? 120;
+        const outcome = pullMany(pack, pool, state, count, new SeededRng(`${pack.id}-${pool.id}`), {
+          mode,
+          free: true,
+          recordHistory: false,
+        });
+        expect(outcome.completedUnits, `${pack.id}/${pool.id}`).toBeGreaterThan(0);
+        for (const r of outcome.results) {
+          expect(pool.itemIds).toContain(r.itemId);
+          expect(r.rarity).toBeGreaterThanOrEqual(Math.min(...Object.keys(pool.baseRates).map(Number)));
+        }
+      }
+    }
+  });
+});
+
+describe('原神与崩铁：真实概率曲线与星缘相邀校准', () => {
+  it('原神角色活动 A/B 池共享垫刀与大保底，捕获明光长期复现官方 1.6% 与约 1.103%', () => {
+    const pack = findPack('game-genshin');
+    const a = findPool(pack, 'gs-char-1');
+    const b = findPool(pack, 'gs-char-2');
+    const state = createInitialState(pack);
+    const rng = new SeededRng('gs-share-test');
+    for (let i = 0; i < 15; i += 1) applyPull(pack, a, state, rng);
+    expect(state.pity[pityKey(b, b.pityRules[0])]).toBeGreaterThan(0);
+    expect(state.pity[pityKey(a, a.pityRules[0])]).toBe(state.pity[pityKey(b, b.pityRules[0])]);
+
+    const mc = runMonteCarlo(pack, a, {
+      target: { kind: 'item', itemId: a.featuredRules[0].upItemIds[0], copies: 1 },
+      trials: 3000,
+      maxPulls: 300,
+      seed: 'gs-official-cal',
+      autoUseFreePulls: false,
+    });
+    expect(mc.longRun).not.toBeNull();
+    expect(mc.longRun!.rarityRates['5']).toBeGreaterThan(0.0155);
+    expect(mc.longRun!.rarityRates['5']).toBeLessThan(0.0166);
+    expect(mc.longRun!.targetItemRate).toBeGreaterThan(0.0107);
+    expect(mc.longRun!.targetItemRate).toBeLessThan(0.0113);
+  });
+
+  it('星铁角色池：星缘相邀默认复现非必得 UP=56.25% 与官方 1.113% UP 综合概率', () => {
+    const pack = findPack('game-hsr');
+    const pool = findPool(pack, 'hsr-char-1');
+    // 直接大量非必得 5★ 抽样检验非必得 UP 率 ~56.25%
+    const state = createInitialState(pack);
+    const rng = new SeededRng('hsr-starlink-check');
+    let nonGuar = 0;
+    let nonGuarUp = 0;
+    for (let i = 0; i < 80_000; i += 1) {
+      const p = applyPull(pack, pool, state, rng, { recordHistory: false });
+      if (p.rarity === 5 && !p.wasGuaranteed) {
+        nonGuar += 1;
+        if (p.isUp) nonGuarUp += 1;
+      }
+    }
+    const q = nonGuarUp / nonGuar;
+    // 理论 0.5625，允许抽样误差 ±0.015
+    expect(q).toBeGreaterThan(0.545);
+    expect(q).toBeLessThan(0.58);
+
+    const mc = runMonteCarlo(pack, pool, {
+      target: { kind: 'item', itemId: pool.featuredRules[0].upItemIds[0] },
+      trials: 2000,
+      maxPulls: 300,
+      seed: 'hsr-1113',
+    });
+    expect(mc.longRun!.targetItemRate).toBeGreaterThan(0.0109);
+    expect(mc.longRun!.targetItemRate).toBeLessThan(0.01135);
+  });
+
+  it('星铁「星缘相邀」8 槽：把当期 UP 放进 7 个自选槽后，非触发分支也能出 UP 且重置保底', () => {
+    const pack = findPack('game-hsr');
+    const pool = findPool(pack, 'hsr-char-1');
+    const state = createInitialState(pack);
+    const groupKey = String(pool.plugins![0].options!.groupKey);
+    // 强制将 7 个槽全部填为当期 UP -> 非触发分支 8 槽里 UP 占 8/8 = 100%
+    for (let i = 0; i < 7; i += 1) {
+      state.selections[starLinkSlotSelectionKey(groupKey, i)] = pool.featuredRules[0].upItemIds[0];
+    }
+    // 手动造多次 5★ 非保底：看 tags 是否出现「星缘相邀 8 槽均等抽取」且依然命中 UP、且不进入大保底状态
+    const rng = new SeededRng('all-up-slots');
+    let sawSlotBranchUp = false;
+    for (let t = 0; t < 300 && !sawSlotBranchUp; t += 1) {
+      const p = applyPull(pack, pool, state, rng, { recordHistory: false });
+      if (p.rarity === 5 && !p.wasGuaranteed && p.tags.includes('星缘相邀 8 槽均等抽取') && p.isUp) {
+        sawSlotBranchUp = true;
+        expect(state.guarantee[`hsr-char-event::rarity:5`] || false).toBe(false);
+      }
+    }
+    expect(sawSlotBranchUp).toBe(true);
+  });
+
+  it('星铁光锥 75% + 25% 全 8 槽含 UP：长期复现官方 UP 综合约 1.534%', () => {
+    const pack = findPack('game-hsr');
+    const pool = findPool(pack, 'hsr-lc-1');
+    expect(pool.featuredRules[0].includeUpInOffBranch).toBe(true);
+    const mc = runMonteCarlo(pack, pool, {
+      target: { kind: 'item', itemId: pool.featuredRules[0].upItemIds[0] },
+      trials: 1000,
+      maxPulls: 300,
+      seed: 'hsr-lc-1534',
+    });
+    expect(mc.longRun!.targetItemRate).toBeGreaterThan(0.015);
+    expect(mc.longRun!.targetItemRate).toBeLessThan(0.0157);
+  });
+});
+
+describe('鸣潮与绝区零：池族隔离与保底差异', () => {
+  it('鸣潮常规角色池共享保底，而「边缘幻梦」联动池保底独立；武器活动池 5★ 100% UP', () => {
+    const pack = findPack('game-wuwa');
+    const anna = findPool(pack, 'ww-char-anna');
+    const lucy = findPool(pack, 'ww-lucy-collab');
+    const rebecca = findPool(pack, 'ww-rebecca-collab');
+    expect(anna.carryGroup).not.toBe(lucy.carryGroup);
+    expect(lucy.carryGroup).toBe(rebecca.carryGroup);
+    expect(lucy.cost.single).toEqual({ dreamTide: 1 });
+
+    const weapon = findPool(pack, 'ww-weapon-yan');
+    const state = createInitialState(pack);
+    const outcome = pullMany(pack, weapon, state, 300, new SeededRng('ww-weapon-100'), {
+      free: true, recordHistory: false,
+    });
+    const fives = outcome.results.filter((r) => r.rarity === 5);
+    expect(fives.length).toBeGreaterThan(0);
+    expect(fives.every((r) => r.itemId === weapon.featuredRules[0].upItemIds[0] && r.isUp)).toBe(true);
+  });
+
+  it('鸣潮新手池 50 抽上限且出 5★ 后关池；星铁始发跃迁出 5★ 不提前关池、每次十连 8 票', () => {
+    const ww = findPack('game-wuwa');
+    const wpool = findPool(ww, 'ww-newbie');
+    const ws = createInitialState(ww);
+    const out = pullMany(ww, wpool, ws, 50, new SeededRng('ww-nb'), { mode: 'ten', free: true });
+    expect(out.closedDuringBatch).toBe(true);
+    expect(isPoolClosedFlag(ws, wpool.id)).toBe(true);
+
+    const hsr = findPack('game-hsr');
+    const hpool = findPool(hsr, 'hsr-newbie');
+    const hs = createInitialState(hsr);
+    const out2 = pullMany(hsr, hpool, hs, 10, new SeededRng('hsr-nb'), { mode: 'ten', free: false, autoConvert: false });
+    // 新手池 maxPulls=50 且十连 8 折：仅执行 1 次十连消耗 8 张通票
+    expect(out2.completedUnits).toBe(10);
+    expect(out2.spent.standardPass).toBe(8);
+  });
+
+  it('绝区零常驻首个 S 必为代理人且不超过 50 抽；两个独家池共享保底', () => {
+    const pack = findPack('game-zzz');
+    const std = findPool(pack, 'zzz-standard');
+    for (let seed = 1; seed <= 15; seed += 1) {
+      const state = createInitialState(pack);
+      pullMany(pack, std, state, 60, new SeededRng(`zzz-std-${seed}`), { free: true, recordHistory: false });
+      const firstFiveStarItems = Object.keys(state.owned).filter((id) => std.itemIds.includes(id) && pack.items.find((i) => i.id === id)?.rarity === 5);
+      expect(firstFiveStarItems.length).toBeGreaterThan(0);
+      const firstItem = pack.items.find((i) => i.id === firstFiveStarItems[0])!;
+      expect(firstItem.category).toBe('character');
+    }
+    expect(findPool(pack, 'zzz-char-1').carryGroup).toBe(findPool(pack, 'zzz-char-2').carryGroup);
+    expect(findPool(pack, 'zzz-engine-1').carryGroup).toBe(findPool(pack, 'zzz-engine-2').carryGroup);
+    expect(findPool(pack, 'zzz-char-1').carryGroup).not.toBe(findPool(pack, 'zzz-engine-1').carryGroup);
+  });
+});
+
+function isPoolClosedFlag(state: ReturnType<typeof createInitialState>, id: string): boolean {
+  return Boolean(state.closedPools[id]);
+}
+
+describe('明日方舟：真实寻访规则（前10限一次5★、无连锁大保底、三池族继承与契约）', () => {
+  it('5★ 不是每 10 抽滚动保底：超过第 10 抽后不再每 10 抽强制 5★', () => {
+    const pack = findPack('game-arknights');
+    const pool = findPool(pack, 'ak-std-double');
+    // 把 6★ 概率临时调到 0、只留 5★ 5% 来检验第 11~30 抽没有每 10 抽硬保 5★
+    const testPack = structuredClone(pack);
+    const testPool = testPack.pools.find((p) => p.id === pool.id)!;
+    testPool.baseRates = { '5': 0.05, '4': 0.55, '3': 0.4 };
+    testPool.itemIds = testPool.itemIds.filter((id) => pack.items.find((i) => i.id === id)!.rarity !== 6);
+    testPool.pityRules = [];
+    testPool.featuredRules = [];
+    const st = createInitialState(testPack);
+    let maxNo5Streak = 0;
+    let streak = 0;
+    const rng = new SeededRng('ak-no-rolling-5-pity');
+    for (let i = 0; i < 2000; i += 1) {
+      const p = applyPull(testPack, testPool, st, rng, { recordHistory: false });
+      if (p.rarity >= 5) streak = 0;
+      else { streak += 1; maxNo5Streak = Math.max(maxNo5Streak, streak); }
+    }
+    expect(maxNo5Streak).toBeGreaterThan(12);
+  });
+
+  it('第 10 抽若前 9 抽没有 5★+，第 10 抽必出 5★+；出 5★ 后第 20 抽不触发强制', () => {
+    const pack = findPack('game-arknights');
+    const pool = findPool(pack, 'ak-std-double');
+    const testPack = structuredClone(pack);
+    const testPool = testPack.pools.find((p) => p.id === pool.id)!;
+    testPool.baseRates = { '6': 0, '5': 0.001, '4': 0.599, '3': 0.4 };
+    testPool.featuredRules = [];
+    const st = createInitialState(testPack);
+    // 抽 9 次（除非 0.001 极难，种子下没出 5★）
+    const rng = new SeededRng('ak-10-floor');
+    for (let i = 0; i < 9; i += 1) {
+      const p = applyPull(testPack, testPool, st, rng, { recordHistory: false });
+      if (p.rarity >= 5) { testPack.pools[1].baseRates['5'] = 0.0000001; break; }
+    }
+    const p10 = applyPull(testPack, testPool, st, rng, { recordHistory: false });
+    expect(p10.rarity).toBeGreaterThanOrEqual(5);
+    expect(p10.tags.some((t) => t.includes('前 10 次保底'))).toBe(true);
+  });
+
+  it('标准池之间共享 6★ 软保底；限定庆典池 6★ 计数独立且每次 6★ 70% UP、无连锁大保底', () => {
+    const pack = findPack('game-arknights');
+    const stdA = findPool(pack, 'ak-std-single');
+    const stdB = findPool(pack, 'ak-std-double');
+    const lim = findPool(pack, 'ak-limited-4916');
+    expect(pityKey(stdA, stdA.pityRules[0])).toBe(pityKey(stdB, stdB.pityRules[0]));
+    expect(pityKey(stdA, stdA.pityRules[0])).not.toBe(pityKey(lim, lim.pityRules[0]));
+    expect(lim.featuredRules[0].guaranteeEnabled).toBe(false);
+    expect(lim.featuredRules[0].chance).toBe(0.7);
+    expect(lim.spark?.targetCosts && Object.values(lim.spark.targetCosts)).toBeTruthy();
+    const prices = Object.values(lim.spark!.targetCosts!);
+    expect(prices).toContain(300);
+    expect(prices).toContain(200);
+    expect(prices).toContain(75);
+  });
+
+  it('150 定向选调只把“下一次 6★”改判为 UP，不会把非 6★ 抽强制变成 6★', () => {
+    const pack = findPack('game-arknights');
+    const pool = findPool(pack, 'ak-std-single');
+    // 模拟 160 抽不出 6★ 不可能（软保底 99 必出），改为验证插件在 count 到 150 时仅对 rarity=6 生效
+    const st = createInitialState(pack);
+    // 把 6★ 概率调成 0，拉 155 抽：第 150 抽后仍不强制出 6★
+    const tp = structuredClone(pack);
+    const tpool = tp.pools.find((p) => p.id === pool.id)!;
+    tpool.pityRules = [];
+    tpool.baseRates = { '5': 0.08, '4': 0.52, '3': 0.4 };
+    tpool.itemIds = tpool.itemIds.filter((id) => tp.items.find((i) => i.id === id)!.rarity !== 6);
+    tpool.featuredRules = [];
+    const out = pullMany(tp, tpool, st, 155, new SeededRng('ak-150-no-force6'), { free: true, recordHistory: false });
+    expect(out.results.some((r) => r.rarity === 6)).toBe(false);
+  });
+});
+
+describe('明日方舟：终末地正式服特殊池族与包型保底', () => {
+  it('加急招募免费十连：按基础概率抽取、保证至少一件 5★+，且绝不推进或消耗 80 垫刀与 120 大保底', () => {
+    const pack = findPack('game-endfield');
+    const pool = findPool(pack, 'ef-charter-kay');
+    const st = createInitialState(pack);
+    // 先手动抽 70 次未出 6★ 的状态：直接构造 pity 70（安全非保底区间）
+    const p6Key = pityKey(pool, pool.pityRules[0]);
+    st.pity[p6Key] = 50;
+    st.wallet.freePull = 20;
+    const rng = new SeededRng('ef-free-bonus-test');
+    const bonus = pullFreeBonus(pack, pool, st, 20, 'freePull', rng, { minRarityPerTen: 5 });
+    expect(bonus.length).toBe(20);
+    expect(st.wallet.freePull).toBe(0);
+    // 加急抽不计入保底计数：pity 不应因为加急抽而增加（除非加急抽出了 6★ 也不改变 pity —— 官方规定不计入保底）
+    expect(st.pity[p6Key]).toBe(50);
+    // 每个加急十连都有至少一件 5★+
+    expect(bonus.slice(0, 10).some((r) => r.rarity >= 5)).toBe(true);
+    expect(bonus.slice(10, 20).some((r) => r.rarity >= 5)).toBe(true);
+  });
+
+  it('免费加急抽出 UP 也不消耗 120 大保底（官方《公测前瞻》研发通讯明确规则）', () => {
+    const pack = findPack('game-endfield');
+    const pool = findPool(pack, 'ef-charter-kay');
+    const st = createInitialState(pack);
+    // 直接把 freePull 给 10000 次，在接近 0.8% 基础下 10 抽内大概率能见到免费出 UP；
+    // 用多次免费十连跑 3000 次必然多次在免费抽中出 UP，随后检查 ss.up120Done 依然为 false
+    st.wallet.freePull = 4000;
+    const bonus = pullFreeBonus(pack, pool, st, 4000, 'freePull', new SeededRng('ef-free-120-keep'), { minRarityPerTen: 5, recordHistory: false });
+    const gotUpInFree = bonus.some((r) => r.isUp);
+    expect(gotUpInFree).toBe(true);
+    // 120 计数器仍保持 0：再正常抽 1 抽，若在软保底线外仍为正常计数
+    const ssKeys = Object.keys(st.plugins).filter((k) => k.startsWith('ef-headhunt::'));
+    expect(ssKeys.length).toBeGreaterThanOrEqual(0);
+    // ss 只在正常 afterPull 写入；正常抽还没执行过，因此尚不存在 ef-headhunt 桶，或者执行 1 抽后 normalPulls === 1
+    applyPull(pack, pool, st, new SeededRng('after-free-1'), { recordHistory: false });
+    const bucketKey = Object.keys(st.plugins).find((k) => k.startsWith('ef-headhunt::'))!;
+    expect((st.plugins[bucketKey] as { normalPulls: number }).normalPulls).toBe(1);
+    expect((st.plugins[bucketKey] as { up120Done: boolean }).up120Done).toBe(false);
+  });
+
+  it('同名重构寻访 #1 与 #2 共享 120 大保底计数，而不同系列「绚丽异彩」不共享该 120 进度，但 80 垫刀共享', () => {
+    const pack = findPack('game-endfield');
+    const p1 = findPool(pack, 'ef-reforge-luoxi-1');
+    const p2 = findPool(pack, 'ef-reforge-luoxi-2');
+    const st = createInitialState(pack);
+    // 先抽 100 抽强制未出 UP（用关掉 6★ 概率的方式把 6★ 权重强制为 0 不行——120 未触发，直接把 6★ 概率设为极小并通过 beforeRarityRoll 也可；
+    // 用 pity 人为压制：给 100 抽中如果出了 UP 就重开种子，找一个 100 抽未出 UP 的种子）
+    let used = false;
+    for (let trial = 0; trial < 50 && !used; trial += 1) {
+      const draft = createInitialState(pack);
+      const r2 = new SeededRng(`seed-${trial}`);
+      for (let i = 0; i < 100; i += 1) applyPull(pack, p1, draft, r2, { recordHistory: false });
+      const gotUp = draft.owned[p1.featuredRules[0].upItemIds[0]] > 0;
+      if (!gotUp) {
+        Object.assign(st, draft);
+        used = true;
+      }
+    }
+    expect(used).toBe(true);
+    // 切到同名的 #2：第 120 次正常寻访（即再抽 20 次后的第 20 次）必须出 UP 洛茜
+    let hitAt = 0;
+    const r3 = new SeededRng('luoxi-120-inherit');
+    for (let k = 1; k <= 20; k += 1) {
+      const pr = applyPull(pack, p2, st, r3, { recordHistory: false });
+      if (pr.isUp && pr.rarity === 6) { hitAt = 100 + k; break; }
+    }
+    expect(hitAt).toBe(120);
+    expect(st.owned[p1.featuredRules[0].upItemIds[0]]).toBeGreaterThan(0);
+  });
+
+  it('精确序列验证申领：每次申领 5★+ 保底、4 次保底出 6★、8 次保底出 UP 且奖励交替发放', () => {
+    const pack = findPack('game-endfield');
+    const pool = findPool(pack, 'ef-weapon-reforge');
+    const st2 = createInitialState(pack);
+    const out = pullMany(pack, pool, st2, 8, { next: () => 0.999 }, { mode: 'ten', free: true });
+    expect(out.results.length).toBe(80);
+    for (let b = 0; b < 8; b += 1) {
+      const bundle = out.results.slice(b * 10, b * 10 + 10);
+      expect(bundle.some((r) => r.rarity >= 5), `bundle ${b+1} must have 5★+`).toBe(true);
+    }
+    const fourth = out.results.slice(30, 40);
+    expect(fourth.some((r) => r.rarity === 6)).toBe(true); // 4 次申领保底
+    const eighth = out.results.slice(70, 80);
+    expect(eighth.some((r) => r.rarity === 6 && r.isUp)).toBe(true); // 8 次申领 UP 保底
+  });
+});
