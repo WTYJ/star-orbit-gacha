@@ -10,25 +10,25 @@ import silverPalaceData from './silverpalace.json';
 import nteData from './nte.json';
 
 export const gamePacks: BannerPack[] = [
-  genshinData as unknown as BannerPack,
-  wuwaData as unknown as BannerPack,
-  hsrData as unknown as BannerPack,
-  zzzData as unknown as BannerPack,
   arknightsData as unknown as BannerPack,
+  genshinData as unknown as BannerPack,
+  hsrData as unknown as BannerPack,
+  wuwaData as unknown as BannerPack,
+  zzzData as unknown as BannerPack,
   endfieldData as unknown as BannerPack,
-  silverPalaceData as unknown as BannerPack,
   nteData as unknown as BannerPack,
+  silverPalaceData as unknown as BannerPack,
 ];
 
 export const GAME_ORDER_IDS = [
-  'game-genshin',
-  'game-wuwa',
-  'game-hsr',
-  'game-zzz',
   'game-arknights',
+  'game-genshin',
+  'game-hsr',
+  'game-wuwa',
+  'game-zzz',
   'game-endfield',
-  'game-silverpalace',
   'game-nte',
+  'game-silverpalace',
 ] as const;
 
 export function isOfficialGamePack(pack: BannerPack): boolean {

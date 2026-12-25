@@ -30,9 +30,9 @@ function findPool(pack: BannerPack, id: string): BannerConfig {
 }
 
 describe('八款正式游戏卡包：结构校验、真实物品与图标', () => {
-  it('八个正式游戏包全部通过严格 Schema 与跨字段校验', () => {
+  it('八个正式游戏包全部通过严格 Schema 与跨字段校验（按公测发布时间排序）', () => {
     expect(gamePacks.map((p) => p.gameShortName)).toEqual([
-      '原神', '鸣潮', '崩铁', '绝区零', '明日方舟', '终末地', '白银之城', '异环',
+      '明日方舟', '原神', '崩铁', '鸣潮', '绝区零', '终末地', '异环', '白银之城',
     ]);
     for (const pack of gamePacks) {
       const res = validateBannerPack(pack);

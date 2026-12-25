@@ -108,7 +108,7 @@ export function GameSwitcherPopover() {
                   </span>
                   <span className="game-tile-text">
                     <strong>{gp.gameShortName || gp.shortTitle}</strong>
-                    <small>{gp.poolCount} 个卡池</small>
+                    <small>{gp.releaseDate ? `${gp.releaseDate.slice(0, 4)} · ` : ''}{gp.poolCount} 池</small>
                   </span>
                 </button>
               );
