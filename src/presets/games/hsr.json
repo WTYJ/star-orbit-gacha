@@ -224,7 +224,8 @@
    "categoryLabel": "角色",
    "weight": 1,
    "limited": false,
-   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/e43f0c2feb9f29f923c94bc1dfad21dd_5141192288770444450.png"
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/e43f0c2feb9f29f923c94bc1dfad21dd_5141192288770444450.png",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-ec2442a0f10a",
@@ -244,7 +245,8 @@
    "categoryLabel": "角色",
    "weight": 1,
    "limited": false,
-   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/92c9290cc947dd2283588361678bc331_6294355192438768073.png"
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/92c9290cc947dd2283588361678bc331_6294355192438768073.png",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-421e37dcd0f2",
@@ -434,7 +436,8 @@
    "categoryLabel": "光锥",
    "weight": 1,
    "limited": false,
-   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/2023/01/09/74fc111188b2bbfe536f22df95df9c18_3694186242083625030.png"
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/2023/01/09/74fc111188b2bbfe536f22df95df9c18_3694186242083625030.png",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-4fcdcc1b77bc",
@@ -454,7 +457,8 @@
    "categoryLabel": "光锥",
    "weight": 1,
    "limited": false,
-   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/2023/01/11/4177a5c8d4c8536dcbd89bb39433e616_4475724371680832917.png"
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/2023/01/11/4177a5c8d4c8536dcbd89bb39433e616_4475724371680832917.png",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-2cc8f5e88ef6",
@@ -764,7 +768,8 @@
    "categoryLabel": "角色",
    "weight": 1,
    "limited": false,
-   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/3b2a91f033b76c3bf1047aa947eeeaf5_7461032727924607436.png"
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/3b2a91f033b76c3bf1047aa947eeeaf5_7461032727924607436.png",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-68ee4edd139d",
@@ -894,7 +899,8 @@
    "categoryLabel": "光锥",
    "weight": 1,
    "limited": false,
-   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/24bb5ec4ca67479ef406cd7f0b434c0c_4444138918056497365.png"
+   "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/24bb5ec4ca67479ef406cd7f0b434c0c_4444138918056497365.png",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-72d8fb075ee5",
@@ -1025,7 +1031,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/898b3495eff38a8a3725a413173aa637_1329813355573936667.png",
-   "subtitle": "冰·毁灭"
+   "subtitle": "冰·毁灭",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-d365d8599508",
@@ -1096,7 +1103,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/3e06720522582ed051b597fbc4063192_8824881750208630738.png",
-   "subtitle": "量子·同谐"
+   "subtitle": "量子·同谐",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-f2071d5e25f5",
@@ -1107,7 +1115,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/c6f26e0b5fc699abcc518fb92383edc3_6062666128912586933.png",
-   "subtitle": "风·记忆"
+   "subtitle": "风·记忆",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-5c168b7c27f0",
@@ -1118,7 +1127,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/4feb60cc60b0a31528081720b64098af_8497478434997022329.png",
-   "subtitle": "风·毁灭"
+   "subtitle": "风·毁灭",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-55429fa01b19",
@@ -1129,7 +1139,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/418cfadfec96e188cf369261908b40f7_655857990867172034.png",
-   "subtitle": "量子·巡猎"
+   "subtitle": "量子·巡猎",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-01b8557042f3",
@@ -1140,7 +1151,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/edd11163e7b2ee7f66f55f7660972612_4168213985014610185.png",
-   "subtitle": "量子·智识"
+   "subtitle": "量子·智识",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-c-5dc05070664d",
@@ -1151,7 +1163,8 @@
    "weight": 1,
    "limited": true,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/25403f69d92209ad43ca1a6f9ed972e9_3819392291795175044.png",
-   "subtitle": "雷·毁灭"
+   "subtitle": "雷·毁灭",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-b7c9070ab42a",
@@ -1162,7 +1175,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/5b69d14ee32eb2cb0224c747ad7445bd_2266635414176593826.png",
-   "subtitle": "毁灭"
+   "subtitle": "毁灭",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-db41ab7ccf46",
@@ -1173,7 +1187,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/584b98a4707fcfcfb915a40f63342c50_822671826707154284.png",
-   "subtitle": "同谐"
+   "subtitle": "同谐",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-79366ce3f59b",
@@ -1184,7 +1199,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/0b7e40593ddc0bb2965f00efe7e787dc_8662439412989404593.png",
-   "subtitle": "记忆"
+   "subtitle": "记忆",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-064fecbcffd8",
@@ -1195,7 +1211,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/82c016f4f45d942bf321768b26ea7ad7_5509414880801004648.png",
-   "subtitle": "毁灭"
+   "subtitle": "毁灭",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-4c518b357739",
@@ -1206,7 +1223,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/ba36e16c9a4c476af01f6049a6bc24e5_5625754787622416069.png",
-   "subtitle": "巡猎"
+   "subtitle": "巡猎",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-e6d554cb1f7b",
@@ -1217,7 +1235,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/708e0a3a0046d04b1f18b9d79c0ada7b_5826052203791277081.png",
-   "subtitle": "智识"
+   "subtitle": "智识",
+   "imageFit": "cover-right"
   },
   {
    "id": "hsr-lc-edb014510e9e",
@@ -1228,7 +1247,8 @@
    "weight": 1,
    "limited": false,
    "imageUrl": "https://operation-webstatic.mihoyo.com/gacha_info/hkrpg/21c7e9508ddfb4fb0d21a1b51e227119_336184564170116061.png",
-   "subtitle": "毁灭"
+   "subtitle": "毁灭",
+   "imageFit": "cover-right"
   }
  ],
  "pools": [
@@ -1239,9 +1259,9 @@
    "tagline": "星缘相邀自定义槽位已启用",
    "accent": "#63d8ff",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-c-d365d8599508",
@@ -1407,9 +1427,9 @@
     "hsr-c-6ad3a52088d0": 1
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -1526,13 +1546,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -1565,7 +1585,9 @@
     "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
     "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
     "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-char-2",
@@ -1574,9 +1596,9 @@
    "tagline": "星缘相邀自定义槽位已启用",
    "accent": "#f5b8ff",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-c-d365d8599508",
@@ -1742,9 +1764,9 @@
     "hsr-c-8f146ed3d89d": 1
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -1861,13 +1883,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -1900,7 +1922,9 @@
     "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
     "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
     "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-char-3",
@@ -1909,9 +1933,9 @@
    "tagline": "星缘相邀自定义槽位已启用",
    "accent": "#9ef0c8",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-c-d365d8599508",
@@ -2077,9 +2101,9 @@
     "hsr-c-f2071d5e25f5": 1
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -2196,13 +2220,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -2235,7 +2259,9 @@
     "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
     "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
     "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-lc-1",
@@ -2244,9 +2270,9 @@
    "tagline": "75% UP + 25% 全 8 光锥均等（非必得含 UP 槽）",
    "accent": "#ffd166",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-lc-b7c9070ab42a",
@@ -2389,9 +2415,9 @@
     "hsr-lc-f4adb197c30e": 0.035714
    },
    "baseRates": {
-    "5": 0.008,
+    "3": 0.926,
     "4": 0.066,
-    "3": 0.926
+    "5": 0.008
    },
    "pityRules": [
     {
@@ -2509,13 +2535,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.008,
-     "consolidated": 0.0187
-    },
     "4": {
      "base": 0.066,
      "consolidated": 0.148
+    },
+    "5": {
+     "base": 0.008,
+     "consolidated": 0.0187
     }
    },
    "pricingEquivalent": {
@@ -2526,7 +2552,9 @@
     "官方公示：光锥活动跃迁 5★ 基础 0.8%、综合 1.87%、80 硬保底；75% 为当期 UP，另有 25% 为“本期跃迁中所有可获取的 5 星光锥”（官方原文含全部 8 把，因此非触发分支也有 1/8=12.5% 概率出 UP！）。",
     "由此非必得综合 UP 率 q = 75% + 25%×12.5% = 78.125%，对应 UP 综合概率 = 1.87% ÷ (2−0.78125) ≈ 1.534%（与官方公示 1.534% 完全一致）。框架通过 includeUpInOffBranch=true 精确实现这一分支。",
     "所有「光锥活动跃迁」共享 80/10 保底与大保底（carryGroup=hsr-lc-event），与角色跃迁相互独立。软保底参数为拟合官方综合 1.87% 的假设。"
-   ]
+   ],
+   "poolCategory": "weapon",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-lc-2",
@@ -2535,9 +2563,9 @@
    "tagline": "75% UP + 25% 全 8 光锥均等（非必得含 UP 槽）",
    "accent": "#8cf0d2",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-lc-db41ab7ccf46",
@@ -2680,9 +2708,9 @@
     "hsr-lc-f4adb197c30e": 0.035714
    },
    "baseRates": {
-    "5": 0.008,
+    "3": 0.926,
     "4": 0.066,
-    "3": 0.926
+    "5": 0.008
    },
    "pityRules": [
     {
@@ -2800,13 +2828,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.008,
-     "consolidated": 0.0187
-    },
     "4": {
      "base": 0.066,
      "consolidated": 0.148
+    },
+    "5": {
+     "base": 0.008,
+     "consolidated": 0.0187
     }
    },
    "pricingEquivalent": {
@@ -2817,7 +2845,9 @@
     "官方公示：光锥活动跃迁 5★ 基础 0.8%、综合 1.87%、80 硬保底；75% 为当期 UP，另有 25% 为“本期跃迁中所有可获取的 5 星光锥”（官方原文含全部 8 把，因此非触发分支也有 1/8=12.5% 概率出 UP！）。",
     "由此非必得综合 UP 率 q = 75% + 25%×12.5% = 78.125%，对应 UP 综合概率 = 1.87% ÷ (2−0.78125) ≈ 1.534%（与官方公示 1.534% 完全一致）。框架通过 includeUpInOffBranch=true 精确实现这一分支。",
     "所有「光锥活动跃迁」共享 80/10 保底与大保底（carryGroup=hsr-lc-event），与角色跃迁相互独立。软保底参数为拟合官方综合 1.87% 的假设。"
-   ]
+   ],
+   "poolCategory": "weapon",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-standard",
@@ -2826,9 +2856,9 @@
    "tagline": "独立常驻保底 · 前 300 抽自选奖励",
    "accent": "#9aa8c7",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-c-a030f1ae2936",
@@ -2994,9 +3024,9 @@
     "hsr-lc-f4adb197c30e": 0.032258
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -3102,13 +3132,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -3118,7 +3148,9 @@
    "notes": [
     "常驻「群星跃迁」官方公示 5★ 总基础 0.6%（角色 0.3%、光锥 0.3%，通过各半权重精确实现），综合 1.6%，90 硬保底；4★ 5.1%，10 抽保底。常驻通票抽取，保底与限定池独立。",
     "300 抽自选奖励在达到 300 抽后于里程碑卡片中选择任意常驻 5★ 角色领取（仅 1 次）。"
-   ]
+   ],
+   "poolCategory": "standard",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-newbie",
@@ -3127,9 +3159,9 @@
    "tagline": "官方规则：上限 50 次（非首金即关）",
    "accent": "#8cf0b5",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-c-a030f1ae2936",
@@ -3232,9 +3264,9 @@
     "hsr-lc-7569acd57939": 0.047619
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -3341,13 +3373,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.0208
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.1216
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.0208
     }
    },
    "pricingEquivalent": {
@@ -3357,7 +3389,9 @@
    "notes": [
     "官方始发跃迁公示：仅可十连，每十连 8 张星轨通票（8 折）；最高 50 次跃迁且 50 次内必定获取 5★（5★ 综合率 2.08%）；池内 5★ 均为常驻 5★ 角色（无 5★ 光锥）。",
     "官方正文写的是“参与次数上限最高 50 次”而非“出 5★ 即关池”，因此本池到达 50 抽后关闭，中途出 5★ 不会提前关池——这点与鸣潮万象新声不同。"
-   ]
+   ],
+   "poolCategory": "newbie",
+   "pullActionLabel": "跃迁"
   },
   {
    "id": "hsr-fate-char",
@@ -3366,9 +3400,9 @@
    "tagline": "星缘相邀自定义槽位已启用",
    "accent": "#d8c27a",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "hsr-c-d365d8599508",
@@ -3528,9 +3562,9 @@
     "hsr-c-5c168b7c27f0": 1
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -3636,13 +3670,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -3676,7 +3710,9 @@
     "「星缘相邀」按官方完整规则模拟：50% 触发当期 UP；未触发分支在“7 个自选槽 + UP 槽”共 8 个等权槽位中抽取（默认 7 槽为标准 7 角色，此时非触发分支 UP 占 1/8=12.5%，合计非必得 UP 率 q=56.25%，UP 综合率=1.6%/(2-0.5625)=1.113%，与官方公示完全一致）。若在下方「星缘相邀自定义」把当期 UP 也选进 7 槽，UP 在 8 槽中占 2/8=25%，理论 UP 综合率升至约 1.164%。",
     "无论哪个分支获得 UP，都会重置 5★ 计数并清除大保底（官方说明：不论是否触发 UP，当获得 UP 角色时保底将重置）。",
     "软保底参数为拟合官方 1.6% 综合率的演示假设（官方未公布线性分段）；非 UP 4★ 在角色与光锥间按各半权重平衡至官方 2.55%/2.55% 基础占比。"
-   ]
+   ],
+   "poolCategory": "collab",
+   "pullActionLabel": "跃迁"
   }
  ],
  "defaultPoolId": "hsr-char-1"

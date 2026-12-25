@@ -1,4 +1,4 @@
-import { getMechanicPlugin, pluginStateKey } from './plugins';
+import { getMechanicPlugin, pluginStateKey, resetPoolPluginStates } from './plugins';
 import { type RandomSource, weightedIndex } from './rng';
 import type {
   BannerConfig,
@@ -18,30 +18,100 @@ import type {
 } from './types';
 
 const MAX_HISTORY = 3000;
-const itemMapCache = new WeakMap<BannerPack, Map<string, ItemDef>>();
-const poolItemsCache = new WeakMap<BannerConfig, ItemDef[]>();
+
+interface CachedItemMap {
+  length: number;
+  firstId?: string;
+  lastId?: string;
+  map: Map<string, ItemDef>;
+}
+
+interface CachedPoolItems {
+  length: number;
+  firstId?: string;
+  lastId?: string;
+  packItemCount: number;
+  items: ItemDef[];
+}
+
+const itemMapCache = new WeakMap<BannerPack, CachedItemMap>();
+const poolItemsCache = new WeakMap<BannerConfig, CachedPoolItems>();
 
 export function getItemMap(pack: BannerPack): Map<string, ItemDef> {
+  const len = pack.items.length;
+  const firstId = pack.items[0]?.id;
+  const lastId = pack.items[len - 1]?.id;
   const cached = itemMapCache.get(pack);
-  if (cached) return cached;
+  if (cached && cached.length === len && cached.firstId === firstId && cached.lastId === lastId) {
+    return cached.map;
+  }
   const map = new Map(pack.items.map((item) => [item.id, item]));
-  itemMapCache.set(pack, map);
+  itemMapCache.set(pack, { length: len, firstId, lastId, map });
   return map;
 }
 
 export function getPoolItems(pack: BannerPack, pool: BannerConfig): ItemDef[] {
+  const len = pool.itemIds.length;
+  const firstId = pool.itemIds[0];
+  const lastId = pool.itemIds[len - 1];
   const cached = poolItemsCache.get(pool);
-  if (cached) return cached;
+  if (
+    cached &&
+    cached.length === len &&
+    cached.firstId === firstId &&
+    cached.lastId === lastId &&
+    cached.packItemCount === pack.items.length
+  ) {
+    return cached.items;
+  }
   const map = getItemMap(pack);
   const items = pool.itemIds
     .map((id) => map.get(id))
     .filter((item): item is ItemDef => Boolean(item));
-  poolItemsCache.set(pool, items);
+  poolItemsCache.set(pool, { length: len, firstId, lastId, packItemCount: pack.items.length, items });
   return items;
 }
 
 export function cloneState(state: EngineState): EngineState {
   return structuredClone(state);
+}
+
+/** 轻量级状态克隆：跳过庞大的 history 数组，供蒙特卡洛与加急拒绝采样复用。 */
+export function lightCloneState(base: EngineState): EngineState {
+  const plugins: EngineState['plugins'] = {};
+  for (const [key, value] of Object.entries(base.plugins)) {
+    plugins[key] = structuredClone(value);
+  }
+  const distanceStats: Record<string, DistanceStat> = {};
+  for (const [key, value] of Object.entries(base.distanceStats)) {
+    distanceStats[key] = { ...value };
+  }
+  return {
+    ...base,
+    pity: { ...base.pity },
+    guarantee: { ...base.guarantee },
+    sparkPoints: { ...base.sparkPoints },
+    scopePulls: { ...base.scopePulls },
+    poolPulls: { ...base.poolPulls },
+    scopeDrawSeq: { ...base.scopeDrawSeq },
+    lastTierHitSeq: { ...base.lastTierHitSeq },
+    distanceStats,
+    fatePoints: { ...base.fatePoints },
+    selections: { ...base.selections },
+    tenPullsCompleted: { ...base.tenPullsCompleted },
+    claimedMilestones: { ...base.claimedMilestones },
+    floorMet: { ...(base.floorMet || {}) },
+    bonusPullsTotal: base.bonusPullsTotal || 0,
+    closedPools: { ...base.closedPools },
+    owned: { ...base.owned },
+    wallet: { ...base.wallet },
+    plugins,
+    history: [],
+    rarityCounts: { ...base.rarityCounts },
+    upCounts: { ...base.upCounts },
+    offBannerCounts: { ...base.offBannerCounts },
+    totalSpent: { ...base.totalSpent },
+  };
 }
 
 export function carryGroupOf(pool: BannerConfig): string {
@@ -143,17 +213,36 @@ export function createInitialState(pack: BannerPack): EngineState {
   return state;
 }
 
+export function resetPoolCounters(pool: BannerConfig, state: EngineState): void {
+  for (const rule of pool.pityRules) state.pity[pityKey(pool, rule)] = 0;
+  for (const rule of pool.featuredRules) state.guarantee[guaranteeKey(pool, rule)] = false;
+  if (pool.fate) delete state.fatePoints[fateKey(pool, pool.fate.rarity)];
+  if (state.floorMet) delete state.floorMet[pool.id];
+  if (pool.spark) setSparkPoints(state, pool, 0);
+  state.closedPools[pool.id] = false;
+  resetPoolPluginStates(pool, state);
+}
+
 export function isPoolClosed(state: EngineState, pool: BannerConfig): boolean {
   if (state.closedPools[pool.id]) return true;
   const max = pool.lifecycle?.maxPulls;
   return max !== undefined && (state.poolPulls[pool.id] || 0) >= max;
 }
 
+/** 剩余可产出物品数（对普通池等于剩余抽数；对包型池等于剩余件数）。 */
 export function remainingPoolPulls(state: EngineState, pool: BannerConfig): number {
   if (isPoolClosed(state, pool)) return 0;
   const max = pool.lifecycle?.maxPulls;
   if (max === undefined) return Number.POSITIVE_INFINITY;
   return Math.max(0, max - (state.poolPulls[pool.id] || 0));
+}
+
+/** 剩余可执行操作单位数（普通池等于抽数，包型池等于申领次数）。 */
+export function remainingPoolUnits(state: EngineState, pool: BannerConfig): number {
+  const remItems = remainingPoolPulls(state, pool);
+  if (!Number.isFinite(remItems)) return Number.POSITIVE_INFINITY;
+  const itemsPerUnit = Math.max(1, pool.itemsPerUnit ?? 1);
+  return Math.floor(remItems / itemsPerUnit);
 }
 
 export interface TierProbabilityDetail {
@@ -240,9 +329,14 @@ function scaleCost(cost: CurrencyMap, factor: number): CurrencyMap {
   return out;
 }
 
-function baseOperationCost(pool: BannerConfig, size: 1 | 10): CurrencyMap {
+function baseOperationCost(pool: BannerConfig, size: number): CurrencyMap {
+  const itemsPerUnit = Math.max(1, pool.itemsPerUnit ?? 1);
+  if (itemsPerUnit > 1 && size === itemsPerUnit) {
+    return pool.cost.ten ? { ...pool.cost.ten } : { ...pool.cost.single };
+  }
   if (size === 1) return { ...pool.cost.single };
-  return pool.cost.ten ? { ...pool.cost.ten } : scaleCost(pool.cost.single, 10);
+  if (size === 10) return pool.cost.ten ? { ...pool.cost.ten } : scaleCost(pool.cost.single, 10);
+  return scaleCost(pool.cost.single, size);
 }
 
 export function planOperations(
@@ -251,27 +345,31 @@ export function planOperations(
   requested: number,
   mode: 'single' | 'ten' | 'smart' = 'smart',
 ): PlannedOperation[] {
-  const unitsPerOpDefault = Math.max(1, pool.itemsPerUnit ?? 1);
+  const itemsPerUnit = Math.max(1, pool.itemsPerUnit ?? 1);
   const safeRequestedUnits = Math.max(0, Math.floor(requested));
-  const remainingItems = remainingPoolPulls(state, pool);
-  let remainingUnits = Math.min(safeRequestedUnits, Number.isFinite(remainingItems) ? Math.floor(remainingItems / unitsPerOpDefault) : safeRequestedUnits);
+  let remainingUnits = Math.min(safeRequestedUnits, remainingPoolUnits(state, pool));
   const allowed = pool.lifecycle?.allowedBatchSizes;
-  const order = mode === 'single' ? [1] : mode === 'ten' ? [10] : [10, 1];
-  const candidates = order.filter((size) => !allowed || allowed.includes(size));
   let tenDone = state.tenPullsCompleted[tenDiscountKey(pool)] || 0;
   const ops: PlannedOperation[] = [];
 
+  if (itemsPerUnit > 1) {
+    // 包型卡池（如 1 次申领 = 10 件武器）不可单件抽取。
+    if (mode === 'single') return [];
+    if (allowed && !allowed.includes(itemsPerUnit)) return [];
+    const cost = baseOperationCost(pool, itemsPerUnit);
+    while (remainingUnits > 0) {
+      ops.push({ size: itemsPerUnit, units: 1, cost: { ...cost }, discounted: false });
+      remainingUnits -= 1;
+    }
+    return ops;
+  }
+
+  const order = mode === 'single' ? [1] : mode === 'ten' ? [10] : [10, 1];
+  const candidates = order.filter((size) => !allowed || allowed.includes(size));
+
   while (remainingUnits > 0) {
-    // 对 itemsPerUnit>1 的包型卡池（如一次申领 10 件），批量大小优先选 10，其次 itemsPerUnit 本身。
-    const preferredOrder = unitsPerOpDefault === 1 ? candidates : (mode === 'single' ? [unitsPerOpDefault] : [unitsPerOpDefault, 1]);
-    const rawSize = preferredOrder.find((size) => {
-      if (unitsPerOpDefault !== 1) return size === unitsPerOpDefault;
-      return size <= remainingUnits && (!allowed || allowed.includes(size));
-    });
-    if (!rawSize) break;
-    const size = (rawSize === unitsPerOpDefault && unitsPerOpDefault !== 1 ? unitsPerOpDefault : rawSize) as 1 | 10;
-    const opUnits = unitsPerOpDefault !== 1 ? 1 : size;
-    if (opUnits > remainingUnits) break;
+    const size = candidates.find((s) => s <= remainingUnits);
+    if (!size) break;
     let cost = baseOperationCost(pool, size);
     let discounted = false;
     const discount = pool.tenPullDiscount;
@@ -279,9 +377,9 @@ export function planOperations(
       cost = { ...cost, [discount.currencyId]: discount.costPerTen };
       discounted = true;
     }
-    ops.push({ size, units: opUnits, cost, discounted });
+    ops.push({ size, units: size, cost, discounted });
     if (size === 10) tenDone += 1;
-    remainingUnits -= opUnits;
+    remainingUnits -= size;
   }
   return ops;
 }
@@ -292,7 +390,9 @@ function tryPayCost(
   cost: CurrencyMap,
   autoConvert: boolean,
   convertedAccumulator: CurrencyMap,
+  paidAccumulator: CurrencyMap,
 ): boolean {
+  const walletBeforePay = { ...state.wallet };
   const draftWallet = { ...state.wallet };
   const draftConverted: CurrencyMap = {};
   const costs = Object.entries(cost).sort((a, b) => b[1] - a[1]);
@@ -316,6 +416,11 @@ function tryPayCost(
     draftWallet[currencyId] -= amount;
   }
 
+  // 在发放本次抽卡任何副产物/返还之前，精确计算钱包本次净流出。
+  for (const key of Object.keys(walletBeforePay)) {
+    const outflow = (walletBeforePay[key] || 0) - (draftWallet[key] || 0);
+    if (outflow > 0) paidAccumulator[key] = (paidAccumulator[key] || 0) + outflow;
+  }
   state.wallet = draftWallet;
   addMap(convertedAccumulator, draftConverted);
   return true;
@@ -328,6 +433,18 @@ export function freeBonusCurrencyId(pool: BannerConfig): string | undefined {
     if (typeof cid === 'string' && cid) return cid;
   }
   return undefined;
+}
+
+export function freeBonusMinRarity(pool: BannerConfig): number {
+  for (const entry of pool.plugins || []) {
+    if (entry.enabled === false) continue;
+    if (typeof entry.options?.freeMinRarity === 'number' && Number.isFinite(entry.options.freeMinRarity)) {
+      return entry.options.freeMinRarity;
+    }
+  }
+  const rarities = Object.keys(pool.baseRates).map(Number);
+  const maxR = rarities.length ? Math.max(...rarities) : 5;
+  return Math.min(5, maxR);
 }
 
 export function getFreeBonusCount(state: EngineState, pool: BannerConfig): number {
@@ -350,16 +467,19 @@ export function applyPull(
   const itemMap = getItemMap(pack);
   const poolItems = getPoolItems(pack, pool);
   const details = isFreeBonus
-    ? Object.keys(pool.baseRates).map(Number).sort((a, b) => b - a).map((r) => ({
-        rarity: r,
-        baseRate: pool.baseRates[String(r)] ?? 0,
-        targetRate: pool.baseRates[String(r)] ?? 0,
-        marginalProbability: pool.baseRates[String(r)] ?? 0,
-        pityCounter: 0,
-        drawNumber: 1,
-        isHard: false,
-        isSoft: false,
-      }))
+    ? Object.keys(pool.baseRates)
+        .map(Number)
+        .sort((a, b) => b - a)
+        .map((r) => ({
+          rarity: r,
+          baseRate: pool.baseRates[String(r)] ?? 0,
+          targetRate: pool.baseRates[String(r)] ?? 0,
+          marginalProbability: pool.baseRates[String(r)] ?? 0,
+          pityCounter: 0,
+          drawNumber: 1,
+          isHard: false,
+          isSoft: false,
+        }))
     : resolveTierDetails(pool, state);
 
   const rarities = details.map((d) => d.rarity);
@@ -372,7 +492,6 @@ export function applyPull(
   const itemsPerUnit = Math.max(1, pool.itemsPerUnit || 1);
   const itemIndexInBundle = itemsPerUnit > 1 ? (pullsInPoolBefore % itemsPerUnit) + 1 : null;
 
-  // 取出当前池启用插件的数据对象（插件通过引用写入自己的状态）。
   const activePlugins = (pool.plugins || [])
     .filter((entry) => entry.enabled !== false && getMechanicPlugin(entry.id))
     .map((entry) => {
@@ -412,6 +531,35 @@ export function applyPull(
     if (decision.reason) tags.push(decision.reason);
   }
 
+  // 方舟等“每池前 N 次内必出 rarity 及以上一次”：在档位抽取前就将低档概率并入保底档，
+  // 从而保持更高档（如 6★ 2%）的原始比例不变，并完整走后续 UP 规则结算！
+  const floorCfg = pool.firstTenFloor;
+  const floorWindowActive =
+    !isFreeBonus &&
+    Boolean(floorCfg) &&
+    pullsInPoolBefore < floorCfg!.withinPulls &&
+    !state.floorMet?.[pool.id];
+  const floorMustTrigger = Boolean(
+    floorWindowActive && floorCfg && pullsInPoolBefore === floorCfg.withinPulls - 1,
+  );
+  if (floorMustTrigger && floorCfg && forcedRarity === null) {
+    let lowMass = 0;
+    for (const r of rarities) {
+      if (r < floorCfg.rarity) {
+        lowMass += marginalMap[r] || 0;
+        marginalMap[r] = 0;
+      }
+    }
+    const receiver =
+      rarities.includes(floorCfg.rarity)
+        ? floorCfg.rarity
+        : [...rarities].reverse().find((r) => r >= floorCfg.rarity);
+    if (receiver !== undefined) {
+      marginalMap[receiver] = (marginalMap[receiver] || 0) + lowMass;
+    }
+    tags.push(`前 ${floorCfg.withinPulls} 次保底`);
+  }
+
   let rarity: number;
   let tierIndex: number;
   if (forcedRarity !== null && rarities.includes(forcedRarity)) {
@@ -419,11 +567,17 @@ export function applyPull(
     tierIndex = rarities.indexOf(forcedRarity);
     for (const r of rarities) marginalMap[r] = r === rarity ? 1 : 0;
   } else {
-    // 归一化边际权重后抽取档位
     const weights = rarities.map((r) => marginalMap[r] || 0);
     const sumWeights = weights.reduce((a, b) => a + b, 0) || 1;
-    tierIndex = weightedIndex(weights.map((w) => w / sumWeights), rng);
+    const normalized = weights.map((w) => w / sumWeights);
+    tierIndex = weightedIndex(normalized, rng);
     rarity = rarities[tierIndex];
+    for (let i = 0; i < rarities.length; i += 1) marginalMap[rarities[i]] = normalized[i];
+  }
+
+  if (floorWindowActive && floorCfg && rarity >= floorCfg.rarity) {
+    state.floorMet = state.floorMet || {};
+    state.floorMet[pool.id] = true;
   }
 
   const baseTierDetail = details[tierIndex];
@@ -452,7 +606,10 @@ export function applyPull(
 
   const pickWeighted = (items: ItemDef[]): ItemDef => {
     if (!items.length) throw new Error(`卡池「${pool.name}」的 ${rarity} 档没有可分配物品`);
-    const idx = weightedIndex(items.map((i) => pool.itemWeights?.[i.id] ?? i.weight ?? 1), rng);
+    const idx = weightedIndex(
+      items.map((i) => pool.itemWeights?.[i.id] ?? i.weight ?? 1),
+      rng,
+    );
     return items[idx];
   };
 
@@ -583,7 +740,6 @@ export function applyPull(
     }
 
     if (!item) throw new Error(`未能为稀有度 ${rarity} 选择物品`);
-    // isUp 统一按所选物品是否属于当前卡池该档 UP 列表判定（兼容“星缘相邀”未触发分支也出 UP 且重置保底的规则）。
     isUp = upIds.includes(item.id);
 
     if (fateActive && item && pool.fate) {
@@ -600,25 +756,6 @@ export function applyPull(
   }
 
   if (!item) throw new Error(`未能为稀有度 ${rarity} 选择物品`);
-
-  // 方舟等“前 N 次寻访内必得某档”保底：在第 withinPulls 抽若此前窗口内尚未达成，则强制从该档及以上选物。
-  const floorCfg = pool.firstTenFloor;
-  if (!isFreeBonus && floorCfg) {
-    const inWindow = pullsInPoolBefore < floorCfg.withinPulls;
-    if (inWindow && item.rarity >= floorCfg.rarity) {
-      state.floorMet = state.floorMet || {};
-      state.floorMet[pool.id] = true;
-    } else if (inWindow && pullsInPoolBefore === floorCfg.withinPulls - 1 && !state.floorMet?.[pool.id]) {
-      const floorCandidates = poolItems.filter((i) => i.rarity >= floorCfg.rarity);
-      if (floorCandidates.length) {
-        item = pickWeighted(floorCandidates);
-        isUp = featured ? upIds.includes(item.id) : false;
-        tags.push(`前 ${floorCfg.withinPulls} 次保底`);
-        state.floorMet = state.floorMet || {};
-        state.floorMet[pool.id] = true;
-      }
-    }
-  }
 
   // UP 保底状态只在“获得同档物品”时更新；免费赠送抽不消耗也不改变 UP 保底状态。
   if (!isFreeBonus) {
@@ -767,14 +904,18 @@ export function pullFreeBonus(
   if (totalCount === 0) return [];
   if (currencyId && (state.wallet[currencyId] || 0) < totalCount) return [];
   const results: PullResult[] = [];
-  const minRarity = options.minRarityPerTen;
+  const minRarity = options.minRarityPerTen ?? freeBonusMinRarity(pool);
   let done = 0;
+
   while (done < totalCount) {
     const blockSize = Math.min(10, totalCount - done);
     let accepted: EngineState | null = null;
     let acceptedResults: PullResult[] = [];
+    let fallbackDraft: EngineState | null = null;
+    let fallbackResults: PullResult[] = [];
+
     for (let attempt = 0; attempt < 500; attempt += 1) {
-      const draft = cloneState(state);
+      const draft = lightCloneState(state);
       if (currencyId) {
         draft.wallet[currencyId] = (draft.wallet[currencyId] || 0) - blockSize;
       }
@@ -782,19 +923,26 @@ export function pullFreeBonus(
       for (let i = 0; i < blockSize; i += 1) {
         block.push(applyPull(pack, pool, draft, rng, { recordHistory: false, isFreeBonus: true }));
       }
+      fallbackDraft = draft;
+      fallbackResults = block;
       if (!minRarity || block.some((r) => r.rarity >= minRarity)) {
         accepted = draft;
         acceptedResults = block;
         break;
       }
     }
-    if (!accepted) break;
-    Object.assign(state, accepted);
+
+    const chosen = accepted || fallbackDraft;
+    const chosenResults = accepted ? acceptedResults : fallbackResults;
+    if (!chosen) break;
+
+    const existingHistory = state.history;
+    Object.assign(state, chosen, { history: existingHistory });
     if (options.recordHistory !== false) {
-      state.history.push(...acceptedResults);
+      state.history.push(...chosenResults);
       if (state.history.length > MAX_HISTORY) state.history.splice(0, state.history.length - MAX_HISTORY);
     }
-    results.push(...acceptedResults);
+    results.push(...chosenResults);
     done += blockSize;
   }
   return results;
@@ -821,7 +969,7 @@ export function pullMany(
   const results: PullResult[] = [];
   const converted: CurrencyMap = {};
   const hypotheticalSpent: CurrencyMap = {};
-  const actualBefore = { ...state.wallet };
+  const actualPaidSpent: CurrencyMap = {};
   let partial = false;
   let closedDuringBatch = false;
   let maxPullsReached = false;
@@ -836,7 +984,7 @@ export function pullMany(
 
     if (!free) {
       const walletSnapshot = { ...state.wallet };
-      if (!tryPayCost(pack, state, op.cost, autoConvert, converted)) {
+      if (!tryPayCost(pack, state, op.cost, autoConvert, converted, actualPaidSpent)) {
         state.wallet = walletSnapshot;
         partial = true;
         break;
@@ -845,7 +993,7 @@ export function pullMany(
       addMap(hypotheticalSpent, op.cost);
     }
 
-    if (op.size === 10) {
+    if (itemsPerUnit === 1 && op.size === 10) {
       const tKey = tenDiscountKey(pool);
       state.tenPullsCompleted[tKey] = (state.tenPullsCompleted[tKey] || 0) + 1;
     }
@@ -889,18 +1037,9 @@ export function pullMany(
 
   if (completedUnits < requested) partial = true;
 
-  let spent: CurrencyMap;
-  if (free) {
-    spent = hypotheticalSpent;
-  } else {
-    spent = {};
-    for (const key of Object.keys(actualBefore)) {
-      const delta = (actualBefore[key] || 0) - (state.wallet[key] || 0);
-      if (delta > 0) {
-        spent[key] = delta;
-        state.totalSpent[key] = (state.totalSpent[key] || 0) + delta;
-      }
-    }
+  const spent = free ? hypotheticalSpent : actualPaidSpent;
+  if (!free) {
+    addMap(state.totalSpent, actualPaidSpent);
   }
 
   return {
@@ -961,10 +1100,11 @@ export function milestoneCandidates(pack: BannerPack, pool: BannerConfig, milest
   const map = getItemMap(pack);
   return pool.itemIds
     .map((id) => map.get(id))
-    .filter((item): item is ItemDef =>
-      item !== undefined &&
-      (m.rewardRarity === undefined || item.rarity === m.rewardRarity) &&
-      (!m.rewardCategory || item.category === m.rewardCategory),
+    .filter(
+      (item): item is ItemDef =>
+        item !== undefined &&
+        (m.rewardRarity === undefined || item.rarity === m.rewardRarity) &&
+        (!m.rewardCategory || item.category === m.rewardCategory),
     );
 }
 
@@ -1034,7 +1174,6 @@ export function setPoolSelection(
   if (!f) throw new Error('所选物品不属于该档 UP 候选');
   state.selections[selectionKey(pool, rarity)] = itemId;
   if (pool.fate?.rarity === rarity) {
-    // 官方武器定轨切换/取消定轨会清空命定值；自选池无 fate 不受影响。
     state.fatePoints[fateKey(pool, rarity)] = 0;
   }
 }

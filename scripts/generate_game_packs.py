@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-六款正式游戏卡包（ZZZ / 鸣潮 / 明日方舟 / 终末地）离线构建脚本。
-输入为 research 阶段缓存的官方公示 JSON / 库街区图鉴 / ArkGameData / fz.wiki 数据（位于 /tmp）。
-仓库内最终产物为 src/presets/games/*.json，应用运行时不依赖本脚本或外部网络。
+历史数据抓取阶段使用的离线构建参考脚本（ZZZ / 鸣潮 / 明日方舟 / 终末地）。
+说明：本脚本依赖当初抓取缓存（/tmp），仓库内正式卡包位于 src/presets/games/*.json，
+日常数据校验请运行 `node scripts/validate_packs.mjs`（零外部缓存依赖）。
 """
 import json, os, re, hashlib
 
@@ -197,7 +197,7 @@ bb_d = zzz_types[5001]
 bb_s = list(dict.fromkeys(z_item(it['item_name'], 5, 'bangboo') for it in bb_d['items_pet_star_5']))
 bb_a = list(dict.fromkeys(z_item(it['item_name'], 4, 'bangboo') for it in bb_d['items_pet_star_4']))
 bb_b = list(dict.fromkeys(z_item(it['item_name'], 3, 'engine') for it in bb_d['items_light_cone_star_3']))
-for i in bb_b: zzz_items[i]['categoryLabel'] = 'B级信号'
+# 保留 B 级音擎原本的 categoryLabel='音擎'，避免污染角色/音擎频段显示
 
 zzz_pools.append({
     'id': 'zzz-bangboo', 'name': '卓越搭档（邦布频段 · 自选 UP）', 'subtitle': '指定 1 个 S 级邦布 · 出 S 必为指定目标 · 换目标不清保底',
@@ -308,7 +308,8 @@ def ww_rewards(kind, coral_key):
             {'id': 'ww-c5-max', 'rarity': 5, 'category': 'character', 'ownedBeforeMin': 7, 'give': {coral_key: 40}, 'label': '第8次起5星角色：珊瑚×40'},
         ]
     if kind == 'char-event':
-        r.append({'id': 'ww-off5-bonus', 'rarity': 5, 'isUp': False, 'give': {'afterglowCoral': 30}, 'label': '非UP 5星角色额外赠礼：余波珊瑚×30'})
+        coral_label = '幻梦珊瑚' if coral_key == 'dreamCoral' else '余波珊瑚'
+        r.append({'id': 'ww-off5-bonus', 'rarity': 5, 'isUp': False, 'give': {coral_key: 30}, 'label': f'非UP 5星角色额外赠礼：{coral_label}×30'})
     return r
 
 def ww_char_pool_config(pid, name, up5_name, up4_names, accent, subtitle, tagline, is_collab=False, preconfig=False):

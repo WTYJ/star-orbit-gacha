@@ -66,6 +66,20 @@
    "name": "寻访参数模型",
    "symbol": "⬡",
    "color": "#a5b4fc"
+  },
+  {
+   "id": "yellowCert",
+   "name": "高级凭证",
+   "symbol": "★",
+   "color": "#f6c453",
+   "description": "俗称黄票：首次获得4~6★+1，重复5★+5/+13，重复6★+10/+25"
+  },
+  {
+   "id": "greenCert",
+   "name": "资质凭证",
+   "symbol": "✦",
+   "color": "#67e3ad",
+   "description": "俗称绿票：获得3★+5，重复4★+30"
   }
  ],
  "initialWallet": {
@@ -73,7 +87,9 @@
   "permit": 20,
   "classicPermit": 20,
   "contract": 0,
-  "model": 0
+  "model": 0,
+  "yellowCert": 0,
+  "greenCert": 0
  },
  "exchangeRules": [
   {
@@ -3347,10 +3363,10 @@
    "tagline": "当前开放（12/16–12/30）· 标准保底共享 + 150 定向选调",
    "accent": "#67e3ad",
    "rarityLabels": {
-    "6": "6★",
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★",
+    "6": "6★"
    },
    "itemIds": [
     "ak-char_4212_nasti",
@@ -3600,10 +3616,10 @@
     "ak-char_283_midn"
    ],
    "baseRates": {
-    "6": 0.02,
-    "5": 0.08,
+    "3": 0.4,
     "4": 0.5,
-    "3": 0.4
+    "5": 0.08,
+    "6": 0.02
    },
    "pityRules": [
     {
@@ -3659,11 +3675,11 @@
     }
    },
    "officialReferenceRates": {
-    "6": {
-     "base": 0.02
-    },
     "5": {
      "base": 0.08
+    },
+    "6": {
+     "base": 0.02
     }
    },
    "pricingEquivalent": {
@@ -3674,6 +3690,92 @@
     "官方 2026-12-11 公告（ak.hypergryph.com/news/4912）确认：本池为【标准寻访】，UP 6★ 娜斯提占 6★ 出率 50%，5★ 响石 / 嘉辛塔占 5★ 出率 50%；卡池范围与最新常驻标准寻访一致。",
     "官方定向选调规则：如果连续 150 次没有获得该限时寻访 UP 的 6★，则下一次招募到的 6★ 必定为该 UP（是“下一次 6★ 改判归属”，不是第 151 抽强制变 6★！）；该计数在当期池结束清零、不继承到其他标准池，仅生效一次。6★ 基础概率仍由全体标准寻访共享的软保底控制（连续 50 次未出后，第 51 抽起每次 +2%）。",
     "重要方舟差异：方舟没有米系“歪后必中”大保底；5★ 也没有每 10 抽滚动保底，只有“每个新池前 10 次寻访内必定获得一名 5★ 或以上干员，每池限一次”（引擎 firstTenFloor 实现）。"
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "寻访",
+   "rewardRules": [
+    {
+     "id": "ak-r3-green",
+     "rarity": 3,
+     "give": {
+      "greenCert": 5
+     },
+     "label": "3★ 干员：资质凭证×5"
+    },
+    {
+     "id": "ak-r4-new",
+     "rarity": 4,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 4★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r4-dup",
+     "rarity": 4,
+     "ownedBeforeMin": 1,
+     "give": {
+      "greenCert": 30
+     },
+     "label": "重复获得 4★ 干员：资质凭证×30"
+    },
+    {
+     "id": "ak-r5-new",
+     "rarity": 5,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 5★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r5-dup",
+     "rarity": 5,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 5
+     },
+     "label": "第 2~6 次获得 5★ 干员：高级凭证×5"
+    },
+    {
+     "id": "ak-r5-max",
+     "rarity": 5,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 13
+     },
+     "label": "满潜后重复 5★ 干员：高级凭证×13（含信物折算）"
+    },
+    {
+     "id": "ak-r6-new",
+     "rarity": 6,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 6★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r6-dup",
+     "rarity": 6,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 10
+     },
+     "label": "第 2~6 次获得 6★ 干员：高级凭证×10"
+    },
+    {
+     "id": "ak-r6-max",
+     "rarity": 6,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 25
+     },
+     "label": "满潜后重复 6★ 干员：高级凭证×25（含信物折算）"
+    }
    ]
   },
   {
@@ -3683,10 +3785,10 @@
    "tagline": "当前轮换（12/17–12/31）· 共享标准 6★ 保底",
    "accent": "#9eb6ff",
    "rarityLabels": {
-    "6": "6★",
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★",
+    "6": "6★"
    },
    "itemIds": [
     "ak-char_4132_ascln",
@@ -3936,10 +4038,10 @@
     "ak-char_283_midn"
    ],
    "baseRates": {
-    "6": 0.02,
-    "5": 0.08,
+    "3": 0.4,
     "4": 0.5,
-    "3": 0.4
+    "5": 0.08,
+    "6": 0.02
    },
    "pityRules": [
     {
@@ -3985,11 +4087,11 @@
     }
    },
    "officialReferenceRates": {
-    "6": {
-     "base": 0.02
-    },
     "5": {
      "base": 0.08
+    },
+    "6": {
+     "base": 0.02
     }
    },
    "pricingEquivalent": {
@@ -3999,6 +4101,92 @@
    "notes": [
     "当期常驻标准轮换官方发布（2026-12-17 至 12-31）：6★ 阿斯卡纶 / 维娜·维多利亚 合占 6★ 出率 50%，5★ 晓歌 / 火哨 / 子月 合占 5★ 出率 50%。",
     "与上方「现实之上六百米」同属标准寻访，carryGroup=ak-standard 完全共享 6★ 垫刀与软保底。非米系大小保底池，无歪后必中。"
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "寻访",
+   "rewardRules": [
+    {
+     "id": "ak-r3-green",
+     "rarity": 3,
+     "give": {
+      "greenCert": 5
+     },
+     "label": "3★ 干员：资质凭证×5"
+    },
+    {
+     "id": "ak-r4-new",
+     "rarity": 4,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 4★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r4-dup",
+     "rarity": 4,
+     "ownedBeforeMin": 1,
+     "give": {
+      "greenCert": 30
+     },
+     "label": "重复获得 4★ 干员：资质凭证×30"
+    },
+    {
+     "id": "ak-r5-new",
+     "rarity": 5,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 5★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r5-dup",
+     "rarity": 5,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 5
+     },
+     "label": "第 2~6 次获得 5★ 干员：高级凭证×5"
+    },
+    {
+     "id": "ak-r5-max",
+     "rarity": 5,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 13
+     },
+     "label": "满潜后重复 5★ 干员：高级凭证×13（含信物折算）"
+    },
+    {
+     "id": "ak-r6-new",
+     "rarity": 6,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 6★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r6-dup",
+     "rarity": 6,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 10
+     },
+     "label": "第 2~6 次获得 6★ 干员：高级凭证×10"
+    },
+    {
+     "id": "ak-r6-max",
+     "rarity": 6,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 25
+     },
+     "label": "满潜后重复 6★ 干员：高级凭证×25（含信物折算）"
+    }
    ]
   },
   {
@@ -4008,10 +4196,10 @@
    "tagline": "官方庆典限定完整结构（不跨期继承保底）",
    "accent": "#ff8a68",
    "rarityLabels": {
-    "6": "6★",
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★",
+    "6": "6★"
    },
    "itemIds": [
     "ak-char_4247_oxi",
@@ -4321,10 +4509,10 @@
     "ak-char_4231_clemnt": 1
    },
    "baseRates": {
-    "6": 0.02,
-    "5": 0.08,
+    "3": 0.4,
     "4": 0.5,
-    "3": 0.4
+    "5": 0.08,
+    "6": 0.02
    },
    "pityRules": [
     {
@@ -4419,11 +4607,11 @@
     }
    },
    "officialReferenceRates": {
-    "6": {
-     "base": 0.02
-    },
     "5": {
      "base": 0.08
+    },
+    "6": {
+     "base": 0.02
     }
    },
    "pricingEquivalent": {
@@ -4435,6 +4623,92 @@
     "往期限定 5 倍权值：三名往期限定在 6★ 剩余 30% 中以 5 倍权值出现（itemWeights=5，其余非 UP 常驻 6★ 权重=1，与官方“5 倍权值”公式一致）。",
     "限定寻访之间 6★ 未出计数不继承、当期结束清零（本池未设置共享 carryGroup，6★ 计数独立）。每寻访 1 次得 1 张契约（直接进钱包，井票余额=契约余额）；300 抽额外赠送 1 次塔露拉（不产契约、不影响概率，需点击里程碑领取）。",
     "交换所严格按公告价格：300 档（塔露拉/冻河/凛御银灰/新约能天使/荒芜拉普兰德/维什戴尔/塑心/缪尔赛思）、200 档（缄默德克萨斯/归溟幽灵鲨/耀骑士临光/浊心斯卡蒂/迷迭香/W）、75 档（奥尔佳）；剩余契约 1:6 转为寻访参数模型（点交换所「结算井票」模拟过期结算）。"
+   ],
+   "poolCategory": "special",
+   "pullActionLabel": "寻访",
+   "rewardRules": [
+    {
+     "id": "ak-r3-green",
+     "rarity": 3,
+     "give": {
+      "greenCert": 5
+     },
+     "label": "3★ 干员：资质凭证×5"
+    },
+    {
+     "id": "ak-r4-new",
+     "rarity": 4,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 4★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r4-dup",
+     "rarity": 4,
+     "ownedBeforeMin": 1,
+     "give": {
+      "greenCert": 30
+     },
+     "label": "重复获得 4★ 干员：资质凭证×30"
+    },
+    {
+     "id": "ak-r5-new",
+     "rarity": 5,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 5★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r5-dup",
+     "rarity": 5,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 5
+     },
+     "label": "第 2~6 次获得 5★ 干员：高级凭证×5"
+    },
+    {
+     "id": "ak-r5-max",
+     "rarity": 5,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 13
+     },
+     "label": "满潜后重复 5★ 干员：高级凭证×13（含信物折算）"
+    },
+    {
+     "id": "ak-r6-new",
+     "rarity": 6,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 6★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r6-dup",
+     "rarity": 6,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 10
+     },
+     "label": "第 2~6 次获得 6★ 干员：高级凭证×10"
+    },
+    {
+     "id": "ak-r6-max",
+     "rarity": 6,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 25
+     },
+     "label": "满潜后重复 6★ 干员：高级凭证×25（含信物折算）"
+    }
    ]
   },
   {
@@ -4444,10 +4718,10 @@
    "tagline": "carryGroup=ak-classic · 与标准/限定均不互通",
    "accent": "#c084fc",
    "rarityLabels": {
-    "6": "6★",
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★",
+    "6": "6★"
    },
    "itemIds": [
     "ak-char_362_saga",
@@ -4695,10 +4969,10 @@
     "ak-char_283_midn"
    ],
    "baseRates": {
-    "6": 0.02,
-    "5": 0.08,
+    "3": 0.4,
     "4": 0.5,
-    "3": 0.4
+    "5": 0.08,
+    "6": 0.02
    },
    "pityRules": [
     {
@@ -4744,11 +5018,11 @@
     }
    },
    "officialReferenceRates": {
-    "6": {
-     "base": 0.02
-    },
     "5": {
      "base": 0.08
+    },
+    "6": {
+     "base": 0.02
     }
    },
    "pricingEquivalent": {
@@ -4758,6 +5032,92 @@
    "notes": [
     "中坚寻访独立于标准寻访与限定寻访：官方规则调整公告（ak.hypergryph.com/news/2023033352）确认中坚寻访之间共享“连续 50 次未出 6★ 后每次 +2%”的 6★ 计数，不与其他类型寻访继承，没有米系大保底。消耗中坚寻访凭证（可用合成玉按 600:1 兑换）。",
     "6★ UP 取自游戏数据当期中坚双 UP（main/sub 六星），6★ 候选取中坚移出范围名单；5★ 非 UP 名册为近似候选（可在工作台按当期详情增删）。中坚寻访额外给通用凭证，未单独建通用凭证商店。"
+   ],
+   "poolCategory": "standard",
+   "pullActionLabel": "寻访",
+   "rewardRules": [
+    {
+     "id": "ak-r3-green",
+     "rarity": 3,
+     "give": {
+      "greenCert": 5
+     },
+     "label": "3★ 干员：资质凭证×5"
+    },
+    {
+     "id": "ak-r4-new",
+     "rarity": 4,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 4★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r4-dup",
+     "rarity": 4,
+     "ownedBeforeMin": 1,
+     "give": {
+      "greenCert": 30
+     },
+     "label": "重复获得 4★ 干员：资质凭证×30"
+    },
+    {
+     "id": "ak-r5-new",
+     "rarity": 5,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 5★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r5-dup",
+     "rarity": 5,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 5
+     },
+     "label": "第 2~6 次获得 5★ 干员：高级凭证×5"
+    },
+    {
+     "id": "ak-r5-max",
+     "rarity": 5,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 13
+     },
+     "label": "满潜后重复 5★ 干员：高级凭证×13（含信物折算）"
+    },
+    {
+     "id": "ak-r6-new",
+     "rarity": 6,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 6★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r6-dup",
+     "rarity": 6,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 10
+     },
+     "label": "第 2~6 次获得 6★ 干员：高级凭证×10"
+    },
+    {
+     "id": "ak-r6-max",
+     "rarity": 6,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 25
+     },
+     "label": "满潜后重复 6★ 干员：高级凭证×25（含信物折算）"
+    }
    ]
   },
   {
@@ -4767,10 +5127,10 @@
    "tagline": "新手池固定名单 · 消耗合成玉直接抽",
    "accent": "#f6c453",
    "rarityLabels": {
-    "6": "6★",
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★",
+    "6": "6★"
    },
    "itemIds": [
     "ak-char_172_svrash",
@@ -4826,10 +5186,10 @@
     "ak-char_278_orchid"
    ],
    "baseRates": {
-    "6": 0.02,
-    "5": 0.08,
+    "3": 0.4,
     "4": 0.5,
-    "3": 0.4
+    "5": 0.08,
+    "6": 0.02
    },
    "pityRules": [
     {
@@ -4859,11 +5219,11 @@
     }
    },
    "officialReferenceRates": {
-    "6": {
-     "base": 0.02
-    },
     "5": {
      "base": 0.08
+    },
+    "6": {
+     "base": 0.02
     }
    },
    "pricingEquivalent": {
@@ -4873,6 +5233,92 @@
    "notes": [
     "取自游戏数据 newbeeGachaPoolClient：gachaPrice=380（单抽 380 合成玉，十连 3800），gachaTimes=21，官方标题「全部寻访必定获得至少1名5★以上干员和至少1名6★干员！」。",
     "硬保底设为 21 次内必出 6★，前 10 抽内必得一名 5★+，总抽取上限 21 次用完后关闭（不是出第一个 6★ 就关，因为官方写的是“至少1名”）。若解析出的物品名单缺失可在工作台检查 itemIds。"
+   ],
+   "poolCategory": "newbie",
+   "pullActionLabel": "寻访",
+   "rewardRules": [
+    {
+     "id": "ak-r3-green",
+     "rarity": 3,
+     "give": {
+      "greenCert": 5
+     },
+     "label": "3★ 干员：资质凭证×5"
+    },
+    {
+     "id": "ak-r4-new",
+     "rarity": 4,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 4★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r4-dup",
+     "rarity": 4,
+     "ownedBeforeMin": 1,
+     "give": {
+      "greenCert": 30
+     },
+     "label": "重复获得 4★ 干员：资质凭证×30"
+    },
+    {
+     "id": "ak-r5-new",
+     "rarity": 5,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 5★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r5-dup",
+     "rarity": 5,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 5
+     },
+     "label": "第 2~6 次获得 5★ 干员：高级凭证×5"
+    },
+    {
+     "id": "ak-r5-max",
+     "rarity": 5,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 13
+     },
+     "label": "满潜后重复 5★ 干员：高级凭证×13（含信物折算）"
+    },
+    {
+     "id": "ak-r6-new",
+     "rarity": 6,
+     "ownedBeforeMax": 0,
+     "give": {
+      "yellowCert": 1
+     },
+     "label": "首次获得 6★ 干员：高级凭证×1"
+    },
+    {
+     "id": "ak-r6-dup",
+     "rarity": 6,
+     "ownedBeforeMin": 1,
+     "ownedBeforeMax": 5,
+     "give": {
+      "yellowCert": 10
+     },
+     "label": "第 2~6 次获得 6★ 干员：高级凭证×10"
+    },
+    {
+     "id": "ak-r6-max",
+     "rarity": 6,
+     "ownedBeforeMin": 6,
+     "give": {
+      "yellowCert": 25
+     },
+     "label": "满潜后重复 6★ 干员：高级凭证×25（含信物折算）"
+    }
    ]
   }
  ],

@@ -459,7 +459,8 @@
    "category": "weapon",
    "categoryLabel": "音擎",
    "weight": 1,
-   "limited": false
+   "limited": false,
+   "accent": "#c084fc"
   },
   {
    "id": "zzz-e-d727d7a1a1",
@@ -596,7 +597,7 @@
    "name": "「月相」-望",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/1/16/fc6nhb8iproi10omlqh5l3yxlg62vpp.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%9C%88%E7%9B%B8%E3%80%8D-%E6%9C%9B.png"
@@ -606,7 +607,7 @@
    "name": "「月相」-晦",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/c/ca/eav2gcdxnlq85t3othp8rdug3xvtm0h.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%9C%88%E7%9B%B8%E3%80%8D-%E6%99%A6.png"
@@ -616,7 +617,7 @@
    "name": "「月相」-朔",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/33/tpq9g45f66kffu6ajg7orngoe06t0gz.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%9C%88%E7%9B%B8%E3%80%8D-%E6%9C%94.png"
@@ -626,7 +627,7 @@
    "name": "「残响」-Ⅰ型",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/ee/j91t9qhq7r4r4k8u48cfrd4k5fmuc0y.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%AE%8B%E5%93%8D%E3%80%8D-%E2%85%A0%E5%9E%8B.png"
@@ -636,7 +637,7 @@
    "name": "「残响」-Ⅱ型",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/6/6f/q942zm99h03gcqiwjypur3jj0xp10yw.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%AE%8B%E5%93%8D%E3%80%8D-%E2%85%A1%E5%9E%8B.png"
@@ -646,7 +647,7 @@
    "name": "「残响」-Ⅲ型",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/6/60/tg12sopam2crx2sg0r1un1bn8m6dk9o.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%AE%8B%E5%93%8D%E3%80%8D-%E2%85%A2%E5%9E%8B.png"
@@ -656,7 +657,7 @@
    "name": "「湍流」-铳型",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/8/88/dk5e9lsyxkuifv2fq36dxev8bdpp8wk.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%B9%8D%E6%B5%81%E3%80%8D-%E9%93%B3%E5%9E%8B.png"
@@ -666,7 +667,7 @@
    "name": "「湍流」-矢型",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/e2/5ifytz49biay5aljoa9mzl7vd4t4gnu.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%B9%8D%E6%B5%81%E3%80%8D-%E7%9F%A2%E5%9E%8B.png"
@@ -676,7 +677,7 @@
    "name": "「湍流」-斧型",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/3/3c/lexajj77p0cy5i4zi5jendswofi3ayi.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%B9%8D%E6%B5%81%E3%80%8D-%E6%96%A7%E5%9E%8B.png"
@@ -686,7 +687,7 @@
    "name": "「电磁暴」-壹式",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b4/bhsnugt1v52d710yvic71txpcx3srcf.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%94%B5%E7%A3%81%E6%9A%B4%E3%80%8D-%E5%A3%B9%E5%BC%8F.png"
@@ -696,7 +697,7 @@
    "name": "「电磁暴」-贰式",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/b/b8/hk86gwv70d93qfd0bmt1hrks2pylj2u.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%94%B5%E7%A3%81%E6%9A%B4%E3%80%8D-%E8%B4%B0%E5%BC%8F.png"
@@ -706,7 +707,7 @@
    "name": "「电磁暴」-叁式",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/e1/k2hzqivgwm690p91eqpsadgtyulmfdt.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%94%B5%E7%A3%81%E6%9A%B4%E3%80%8D-%E5%8F%81%E5%BC%8F.png"
@@ -716,7 +717,7 @@
    "name": "「恒等式」-本格",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/e/ed/gw3u73rih12jlgabzouyuonzjv5k9cd.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%81%92%E7%AD%89%E5%BC%8F%E3%80%8D-%E6%9C%AC%E6%A0%BC.png"
@@ -726,7 +727,7 @@
    "name": "「恒等式」-变格",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/2/20/7j8gtwaf4bqmqstve283zoye7o6wpbi.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E6%81%92%E7%AD%89%E5%BC%8F%E3%80%8D-%E5%8F%98%E6%A0%BC.png"
@@ -736,7 +737,7 @@
    "name": "「灰烬」-钴蓝",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
    "limited": false,
    "imageUrl": "https://patchwiki.biligame.com/images/zzz/thumb/9/97/2m2lsa3pqzg0m2iiga4bhpyvay6o8km.png/200px-%E6%AD%A6%E5%99%A8%E7%AB%8B%E7%BB%98-%E3%80%8C%E7%81%B0%E7%83%AC%E3%80%8D-%E9%92%B4%E8%93%9D.png"
@@ -746,9 +747,10 @@
    "name": "「月相」-弦",
    "rarity": 3,
    "category": "weapon",
-   "categoryLabel": "B级信号",
+   "categoryLabel": "音擎",
    "weight": 1,
-   "limited": false
+   "limited": false,
+   "accent": "#65bfff"
   },
   {
    "id": "zzz-a-f5b11e30c5",
@@ -1007,7 +1009,8 @@
    "category": "bangboo",
    "categoryLabel": "邦布",
    "weight": 1,
-   "limited": false
+   "limited": false,
+   "accent": "#f6c453"
   },
   {
    "id": "zzz-b-e837e402c9",
@@ -1138,9 +1141,9 @@
    "tagline": "同频段多池共享保底",
    "accent": "#c4f178",
    "rarityLabels": {
-    "5": "S级",
+    "3": "B级",
     "4": "A级",
-    "3": "B级"
+    "5": "S级"
    },
    "itemIds": [
     "zzz-a-f5b11e30c5",
@@ -1244,9 +1247,9 @@
     "zzz-a-a4fb8425cd": 1
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.9,
     "4": 0.094,
-    "3": 0.9
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -1353,13 +1356,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.094,
      "consolidated": 0.144
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -1370,7 +1373,9 @@
     "核对日期 2026-12-24：绝区零「独家频段」官方公示：S级代理人基础 0.6%（综合 1.6%，UP 综合 1.067%），90 抽 S 硬保底；50% 概率为本期限定 UP，非 UP 后下次 S 代理人必为 UP。同属「独家频段」的卡池（本包燃夜为昼与璨光清音）共享调频保底计数，与其他频段独立。",
     "A级信号基础 9.4%（官方细分 A级代理人基础 7.05%、A级音擎基础 2.35%），综合 14.4%，10 抽必出 A 或 S。A 级物品 50% 为 UP 代理人组（露西、本均等），非 UP 后下一次 A 级必为 UP；非 UP 分支用权重使非 UP 代理人与 A 音擎各占一半，恰好还原 7.05% / 2.35% 基础细分！",
     "官方公示未给出软保底线性阈值；74 抽起 +6% 为拟合 1.6% 综合率的常见假设参数（纯 0.6% 无软保底的综合率约 1.44%），可在规则工作台关闭或修改。官方「定制调频」可自定义非 UP 的 S 代理人和 UP 的 A 代理人，可在工作台调整物品候选与权重体验。"
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "调频"
   },
   {
    "id": "zzz-char-2",
@@ -1379,9 +1384,9 @@
    "tagline": "同频段多池共享保底",
    "accent": "#6cdcff",
    "rarityLabels": {
-    "5": "S级",
+    "3": "B级",
     "4": "A级",
-    "3": "B级"
+    "5": "S级"
    },
    "itemIds": [
     "zzz-a-6a1ec4fc5c",
@@ -1485,9 +1490,9 @@
     "zzz-a-a4fb8425cd": 1
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.9,
     "4": 0.094,
-    "3": 0.9
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -1594,13 +1599,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.094,
      "consolidated": 0.144
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -1611,7 +1616,9 @@
     "核对日期 2026-12-24：绝区零「独家频段」官方公示：S级代理人基础 0.6%（综合 1.6%，UP 综合 1.067%），90 抽 S 硬保底；50% 概率为本期限定 UP，非 UP 后下次 S 代理人必为 UP。同属「独家频段」的卡池（本包燃夜为昼与璨光清音）共享调频保底计数，与其他频段独立。",
     "A级信号基础 9.4%（官方细分 A级代理人基础 7.05%、A级音擎基础 2.35%），综合 14.4%，10 抽必出 A 或 S。A 级物品 50% 为 UP 代理人组（露西、本均等），非 UP 后下一次 A 级必为 UP；非 UP 分支用权重使非 UP 代理人与 A 音擎各占一半，恰好还原 7.05% / 2.35% 基础细分！",
     "官方公示未给出软保底线性阈值；74 抽起 +6% 为拟合 1.6% 综合率的常见假设参数（纯 0.6% 无软保底的综合率约 1.44%），可在规则工作台关闭或修改。官方「定制调频」可自定义非 UP 的 S 代理人和 UP 的 A 代理人，可在工作台调整物品候选与权重体验。"
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "调频"
   },
   {
    "id": "zzz-engine-1",
@@ -1620,9 +1627,9 @@
    "tagline": "同频段多池共享保底",
    "accent": "#f5b45e",
    "rarityLabels": {
-    "5": "S级",
+    "3": "B级",
     "4": "A级",
-    "3": "B级"
+    "5": "S级"
    },
    "itemIds": [
     "zzz-e-32aa2852e8",
@@ -1726,9 +1733,9 @@
     "zzz-e-446418c274": 1
    },
    "baseRates": {
-    "5": 0.01,
+    "3": 0.84,
     "4": 0.15,
-    "3": 0.84
+    "5": 0.01
    },
    "pityRules": [
     {
@@ -1844,13 +1851,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.01,
-     "consolidated": 0.02
-    },
     "4": {
      "base": 0.15,
      "consolidated": 0.18
+    },
+    "5": {
+     "base": 0.01,
+     "consolidated": 0.02
     }
    },
    "pricingEquivalent": {
@@ -1861,7 +1868,9 @@
     "核对日期 2026-12-24：绝区零「音擎频段」官方公示：S级音擎基础 1.0%（综合 2.0%，本期 UP 综合 1.6%），80 抽 S 硬保底；75% 为本期限定 UP 音擎，非 UP 后下次 S 音擎必为 UP。所有「音擎频段」之间共享保底，与独家/常驻/邦布频段独立。",
     "A级信号基础 15.0%（A级音擎 13.125%、A级代理人 1.875%），综合 18.0%，10 抽 A 或 S；A 级物品 75% 为 UP 音擎组（好斗的阿炮、比格气缸均等），非 UP 后下一次 A 级物品必为 UP 组。通过非 UP 分支内音擎与代理人各半权重，精确还原 13.125% / 1.875% 基础细分。",
     "软保底 65 起 +5.5% 为拟合官方 2.0% 综合率的演示假设（非官方公示分段），可在工作台修改。"
-   ]
+   ],
+   "poolCategory": "weapon",
+   "pullActionLabel": "调频"
   },
   {
    "id": "zzz-engine-2",
@@ -1870,9 +1879,9 @@
    "tagline": "同频段多池共享保底",
    "accent": "#b28dff",
    "rarityLabels": {
-    "5": "S级",
+    "3": "B级",
     "4": "A级",
-    "3": "B级"
+    "5": "S级"
    },
    "itemIds": [
     "zzz-e-25a8335843",
@@ -1976,9 +1985,9 @@
     "zzz-e-446418c274": 1
    },
    "baseRates": {
-    "5": 0.01,
+    "3": 0.84,
     "4": 0.15,
-    "3": 0.84
+    "5": 0.01
    },
    "pityRules": [
     {
@@ -2094,13 +2103,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.01,
-     "consolidated": 0.02
-    },
     "4": {
      "base": 0.15,
      "consolidated": 0.18
+    },
+    "5": {
+     "base": 0.01,
+     "consolidated": 0.02
     }
    },
    "pricingEquivalent": {
@@ -2111,7 +2120,9 @@
     "核对日期 2026-12-24：绝区零「音擎频段」官方公示：S级音擎基础 1.0%（综合 2.0%，本期 UP 综合 1.6%），80 抽 S 硬保底；75% 为本期限定 UP 音擎，非 UP 后下次 S 音擎必为 UP。所有「音擎频段」之间共享保底，与独家/常驻/邦布频段独立。",
     "A级信号基础 15.0%（A级音擎 13.125%、A级代理人 1.875%），综合 18.0%，10 抽 A 或 S；A 级物品 75% 为 UP 音擎组（好斗的阿炮、比格气缸均等），非 UP 后下一次 A 级物品必为 UP 组。通过非 UP 分支内音擎与代理人各半权重，精确还原 13.125% / 1.875% 基础细分。",
     "软保底 65 起 +5.5% 为拟合官方 2.0% 综合率的演示假设（非官方公示分段），可在工作台修改。"
-   ]
+   ],
+   "poolCategory": "weapon",
+   "pullActionLabel": "调频"
   },
   {
    "id": "zzz-standard",
@@ -2120,9 +2131,9 @@
    "tagline": "新人折扣 + 新人保底 + 常驻自选里程碑全实现",
    "accent": "#9aa8c7",
    "rarityLabels": {
-    "5": "S级",
+    "3": "B级",
     "4": "A级",
-    "3": "B级"
+    "5": "S级"
    },
    "itemIds": [
     "zzz-a-0da535ab1e",
@@ -2243,9 +2254,9 @@
     "zzz-e-ea6a3c8fe1": 0.041667
    },
    "baseRates": {
-    "5": 0.006,
+    "3": 0.9,
     "4": 0.094,
-    "3": 0.9
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -2376,13 +2387,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.094,
      "consolidated": 0.144
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "pricingEquivalent": {
@@ -2392,7 +2403,9 @@
    "notes": [
     "官方常驻频段公示：第 1–5 次十连享 8 折（每次 8 个原装母带，单抽不折扣）；首个 S 级信号必为代理人、最多 50 次调频内必得（插件 zzz-standard-newcomer 实现：首次出 S 前只会从 6 名常驻 S 代理人中抽取，且第 50 抽强制触发）。",
     "获得首个 S 后按常规常驻保底执行（S 0.6% 基础，代理人 0.3% / 音擎 0.3%，A 9.4% 基础，保底与其他频段独立）；累计 300 次额外自选一名 S 级代理人（在里程碑卡片下拉选择领取，仅一次）。"
-   ]
+   ],
+   "poolCategory": "standard",
+   "pullActionLabel": "调频"
   },
   {
    "id": "zzz-bangboo",
@@ -2401,9 +2414,9 @@
    "tagline": "100% 指定 S 邦布 · 用邦布券调频",
    "accent": "#ffd166",
    "rarityLabels": {
-    "5": "S级",
+    "3": "B级",
     "4": "A级",
-    "3": "B级"
+    "5": "S级"
    },
    "itemIds": [
     "zzz-b-b871abebe5",
@@ -2459,9 +2472,9 @@
    ],
    "itemWeights": {},
    "baseRates": {
-    "5": 0.01,
+    "3": 0.84,
     "4": 0.15,
-    "3": 0.84
+    "5": 0.01
    },
    "pityRules": [
     {
@@ -2543,13 +2556,13 @@
     }
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.01,
-     "consolidated": 0.02
-    },
     "4": {
      "base": 0.15,
      "consolidated": 0.18
+    },
+    "5": {
+     "base": 0.01,
+     "consolidated": 0.02
     }
    },
    "pricingEquivalent": {
@@ -2559,7 +2572,9 @@
    "notes": [
     "官方邦布频段公示：S 基础 1.0%（综合 2.0%），至多 80 抽必出所指定的 S 级邦布；随时可更换目标且已调频次数与保底继承（本框架自选切换不清抽数保底，因此匹配）。A 级基础 15%（综合 18%），A 级均等；B 级基础 84%。",
     "邦布币规则：S/A/B 信号分别附赠 50/10/2 邦布币；重复邦布转化核心的细节以游戏内为准（软保底参数为拟合 2.0% 综合率的假设）。"
-   ]
+   ],
+   "poolCategory": "special",
+   "pullActionLabel": "调频"
   }
  ],
  "defaultPoolId": "zzz-char-1"

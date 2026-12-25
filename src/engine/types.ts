@@ -1,5 +1,7 @@
 export type CurrencyMap = Record<string, number>;
 export type ScopeMode = 'banner' | 'carryGroup';
+export type ImageFitMode = 'contain' | 'cover-right' | 'cover-center' | 'cover-top';
+export type PoolCategory = 'limited' | 'weapon' | 'collab' | 'standard' | 'newbie' | 'special';
 
 export interface CurrencyDef {
   id: string;
@@ -19,6 +21,8 @@ export interface ItemDef {
   accent?: string;
   /** 物品官方/图鉴图标 URL（可选，缺省时展示 SVG 字母徽章）。 */
   imageUrl?: string;
+  /** 头像裁剪方式（例如横向条幅图使用 cover-right 聚焦右侧人物）。 */
+  imageFit?: ImageFitMode;
   /** 在所属候选组内的相对权重，默认 1。可用于“5 倍权值”或分类概率均分。 */
   weight?: number;
   limited?: boolean;
@@ -140,6 +144,10 @@ export interface BannerConfig {
   subtitle: string;
   tagline?: string;
   accent: string;
+  /** 池分类标签，用于多池切换器分组与标识。 */
+  poolCategory?: PoolCategory;
+  /** 抽卡主按钮动词（如 祈愿/唤取/跃迁/调频/寻访/申领），缺省为“抽取”。 */
+  pullActionLabel?: string;
   rarityLabels: Record<string, string>;
   itemIds: string[];
   baseRates: Record<string, number>;
@@ -194,6 +202,8 @@ export interface BannerPack {
   gameShortName?: string;
   /** 游戏或卡包图标缩略图。 */
   logoUrl?: string;
+  /** 是否在顶部展示捕获明光 55% 拟合口径开关（默认仅对包含 capturing-radiance 的内置包启用）。 */
+  supportsRadianceFitToggle?: boolean;
   description: string;
   assumptionNote: string;
   updatedAt: string;
@@ -273,7 +283,7 @@ export interface EngineState {
 }
 
 export interface PlannedOperation {
-  size: 1 | 10;
+  size: number;
   /** 本次操作代表的单位数（单抽 1、十连 10；1 次申领=10 件武器时 size=10 但 units=1）。 */
   units: number;
   cost: CurrencyMap;
@@ -286,7 +296,7 @@ export interface PullBatchOutcome {
   /** 完成抽取的单位数（普通池等于 completed；终末地申领池等于申领次数）。 */
   completedUnits: number;
   results: PullResult[];
-  /** 免费模式下按单抽/十连规则折算的理论消耗；付费模式下为钱包实际减少量。 */
+  /** 免费模式下按单抽/十连规则折算的理论消耗；付费模式下为本批实际扣费金额（不受同批返还抵消）。 */
   spent: CurrencyMap;
   converted: CurrencyMap;
   partial: boolean;
@@ -299,4 +309,25 @@ export interface MilestoneStatus extends MilestoneConfig {
   claimed: boolean;
   ready: boolean;
   claimKey: string;
+}
+
+export interface TierCurvePoint {
+  futurePull: number;
+  totalPityCount: number;
+  targetRate: number;
+  marginalProbability: number;
+  cumulativeProbability: number;
+  survivalAfter: number;
+}
+
+export interface TierCurveResult {
+  rarity: number;
+  label: string;
+  unitLabel: string;
+  startCounter: number;
+  points: TierCurvePoint[];
+  expectedFuturePulls: number;
+  quantiles: { p50?: number; p75?: number; p90?: number; p95?: number; p99?: number };
+  guaranteedWithinCap: boolean;
+  note?: string;
 }

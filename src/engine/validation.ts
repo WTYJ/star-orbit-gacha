@@ -4,6 +4,8 @@ import type { BannerPack } from './types';
 
 const currencyMapSchema = z.record(z.string(), z.number().nonnegative());
 const scopeSchema = z.enum(['banner', 'carryGroup']);
+const imageFitSchema = z.enum(['contain', 'cover-right', 'cover-center', 'cover-top']);
+const poolCategorySchema = z.enum(['limited', 'weapon', 'collab', 'standard', 'newbie', 'special']);
 
 export const bannerPackSchema = z.object({
   id: z.string().min(1),
@@ -13,6 +15,7 @@ export const bannerPackSchema = z.object({
   kind: z.enum(['original', 'mechanism-reference', 'game', 'custom']),
   gameShortName: z.string().optional(),
   logoUrl: z.string().optional(),
+  supportsRadianceFitToggle: z.boolean().optional(),
   description: z.string(),
   assumptionNote: z.string(),
   updatedAt: z.string(),
@@ -56,6 +59,7 @@ export const bannerPackSchema = z.object({
       subtitle: z.string().optional(),
       accent: z.string().optional(),
       imageUrl: z.string().optional(),
+      imageFit: imageFitSchema.optional(),
       weight: z.number().positive().optional(),
       limited: z.boolean().optional(),
     }),
@@ -67,6 +71,8 @@ export const bannerPackSchema = z.object({
       subtitle: z.string(),
       tagline: z.string().optional(),
       accent: z.string().min(1),
+      poolCategory: poolCategorySchema.optional(),
+      pullActionLabel: z.string().optional(),
       rarityLabels: z.record(z.string(), z.string()),
       itemIds: z.array(z.string().min(1)).min(1),
       baseRates: z.record(z.string(), z.number().min(0).max(1)),
@@ -146,7 +152,7 @@ export const bannerPackSchema = z.object({
         .object({
           maxPulls: z.number().int().positive().optional(),
           closeOnRarity: z.number().int().positive().optional(),
-          allowedBatchSizes: z.array(z.union([z.literal(1), z.literal(10)])).min(1).optional(),
+          allowedBatchSizes: z.array(z.number().int().positive()).min(1).optional(),
           finishCurrentBatchOnClose: z.boolean().optional(),
         })
         .optional(),
@@ -253,10 +259,16 @@ export function validateBannerPack(input: unknown): ValidationResult {
   for (const pool of pack.pools) {
     const path = `pools.${pool.id}`;
     if (!poolIds.has(pool.id)) continue;
+
     const rateSum = Object.values(pool.baseRates).reduce((a, b) => a + b, 0);
     if (Math.abs(rateSum - 1) > 1e-5) {
       add(`${path}.baseRates`, `基础概率之和应为 100%，当前为 ${(rateSum * 100).toFixed(4)}%`);
     }
+
+    for (const dupItemId of findDuplicates(pool.itemIds)) {
+      add(`${path}.itemIds`, `卡池包含重复物品 ID：${dupItemId}`);
+    }
+    const poolItemSet = new Set(pool.itemIds);
     for (const id of pool.itemIds) {
       const item = itemMap.get(id);
       if (!item) add(`${path}.itemIds`, `卡池包含未知物品 ID：${id}`);
@@ -264,6 +276,14 @@ export function validateBannerPack(input: unknown): ValidationResult {
         add(`${path}.baseRates`, `缺少 ${item.rarity} 档物品「${item.name}」的基础概率`);
       }
     }
+    if (pool.itemWeights) {
+      for (const weightItemId of Object.keys(pool.itemWeights)) {
+        if (!poolItemSet.has(weightItemId)) {
+          add(`${path}.itemWeights`, `itemWeights 引用了不在当前卡池中的物品 ID：${weightItemId}`);
+        }
+      }
+    }
+
     for (const [rarityText, rate] of Object.entries(pool.baseRates)) {
       if (rate > 0 && !pool.itemIds.some((id) => itemMap.get(id)?.rarity === Number(rarityText))) {
         add(`${path}.baseRates`, `${rarityText} 档配置了正概率，但池内没有该稀有度物品`);
@@ -285,6 +305,9 @@ export function validateBannerPack(input: unknown): ValidationResult {
       }
     }
 
+    for (const rarity of findDuplicates(pool.featuredRules.map((r) => String(r.rarity))).map(Number)) {
+      add(`${path}.featuredRules`, `稀有度 ${rarity} 存在多条 UP 规则`);
+    }
     for (const featured of pool.featuredRules) {
       const p = `${path}.featuredRules.${featured.rarity}`;
       if (!(String(featured.rarity) in pool.baseRates) || (pool.baseRates[String(featured.rarity)] ?? 0) <= 0) {
@@ -292,7 +315,7 @@ export function validateBannerPack(input: unknown): ValidationResult {
       }
       for (const upId of featured.upItemIds) {
         const item = itemMap.get(upId);
-        if (!item || !pool.itemIds.includes(upId)) add(p, `UP 物品不在当前卡池中：${upId}`);
+        if (!item || !poolItemSet.has(upId)) add(p, `UP 物品不在当前卡池中：${upId}`);
         else if (item.rarity !== featured.rarity) add(p, `UP 物品「${item.name}」稀有度与规则档位不一致`);
       }
       const offCount = pool.itemIds.filter(
@@ -305,15 +328,27 @@ export function validateBannerPack(input: unknown): ValidationResult {
         add(p, 'includeUpInOffBranch 在 chance=1 时不会触发');
       }
     }
-    if (pool.firstTenFloor && !(String(pool.firstTenFloor.rarity) in pool.baseRates)) {
-      add(`${path}.firstTenFloor`, 'firstTenFloor 稀有度必须存在于 baseRates');
+
+    if (pool.firstTenFloor) {
+      if (!(String(pool.firstTenFloor.rarity) in pool.baseRates)) {
+        add(`${path}.firstTenFloor`, 'firstTenFloor 稀有度必须存在于 baseRates');
+      }
+      const hasFloorCand = pool.itemIds.some((id) => (itemMap.get(id)?.rarity ?? 0) >= pool.firstTenFloor!.rarity);
+      if (!hasFloorCand) {
+        add(`${path}.firstTenFloor`, 'firstTenFloor 档位及以上在池内没有候选物品');
+      }
     }
     if (pool.pricingEquivalent && !currencyIds.has(pool.pricingEquivalent.currencyId)) {
       add(`${path}.pricingEquivalent`, 'pricingEquivalent 引用的货币不存在');
     }
 
     for (const key of Object.keys(pool.cost.single)) {
-      if (!currencyIds.has(key)) add(`${path}.cost`, `抽取消耗引用未知货币：${key}`);
+      if (!currencyIds.has(key)) add(`${path}.cost.single`, `单抽消耗引用未知货币：${key}`);
+    }
+    if (pool.cost.ten) {
+      for (const key of Object.keys(pool.cost.ten)) {
+        if (!currencyIds.has(key)) add(`${path}.cost.ten`, `十连消耗引用未知货币：${key}`);
+      }
     }
     if (pool.tenPullDiscount && !currencyIds.has(pool.tenPullDiscount.currencyId)) {
       add(`${path}.tenPullDiscount`, '折扣十连引用的货币不存在');
@@ -340,6 +375,9 @@ export function validateBannerPack(input: unknown): ValidationResult {
         add(`${path}.spark`, '井票绑定的钱包货币不存在');
       }
     }
+    for (const dupId of findDuplicates((pool.milestones || []).map((m) => m.id))) {
+      add(`${path}.milestones`, `存在重复的里程碑 ID：${dupId}`);
+    }
     for (const m of pool.milestones || []) {
       if (m.rewardItemId && !itemMap.has(m.rewardItemId)) {
         add(`${path}.milestones.${m.id}`, `里程碑奖励物品不存在：${m.rewardItemId}`);
@@ -357,7 +395,17 @@ export function validateBannerPack(input: unknown): ValidationResult {
         }
       }
     }
+    for (const dupId of findDuplicates((pool.rewardRules || []).map((r) => r.id))) {
+      add(`${path}.rewardRules`, `存在重复的副产物规则 ID：${dupId}`);
+    }
     for (const reward of pool.rewardRules || []) {
+      if (
+        reward.ownedBeforeMin !== undefined &&
+        reward.ownedBeforeMax !== undefined &&
+        reward.ownedBeforeMin > reward.ownedBeforeMax
+      ) {
+        add(`${path}.rewardRules.${reward.id}`, 'ownedBeforeMin 不能大于 ownedBeforeMax');
+      }
       for (const cid of Object.keys(reward.give)) {
         if (!currencyIds.has(cid)) add(`${path}.rewardRules.${reward.id}`, `副产物货币不存在：${cid}`);
       }

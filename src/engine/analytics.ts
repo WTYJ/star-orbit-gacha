@@ -4,47 +4,60 @@ import {
   createInitialState,
   exchangeSpark,
   freeBonusCurrencyId,
-  getSparkPoints,
+  freeBonusMinRarity,
   getMilestoneStatuses,
+  getSparkPoints,
   isPoolClosed,
+  lightCloneState,
   pityKey,
   pullFreeBonus,
   remainingPoolPulls,
   sparkCostFor,
 } from './engine';
+import { getMechanicPlugin, pluginStateKey } from './plugins';
 import { SeededRng } from './rng';
-import type { BannerConfig, BannerPack, EngineState, PullResult } from './types';
+import type {
+  BannerConfig,
+  BannerPack,
+  EngineState,
+  PullResult,
+  TierCurvePoint,
+  TierCurveResult,
+} from './types';
 
-export interface TierCurvePoint {
-  futurePull: number;
-  totalPityCount: number;
-  targetRate: number;
-  marginalProbability: number;
-  cumulativeProbability: number;
-  survivalAfter: number;
-}
-
-export interface TierCurveResult {
-  rarity: number;
-  label: string;
-  startCounter: number;
-  points: TierCurvePoint[];
-  expectedFuturePulls: number;
-  quantiles: { p50?: number; p75?: number; p90?: number; p95?: number; p99?: number };
-  guaranteedWithinCap: boolean;
-}
+export type { TierCurvePoint, TierCurveResult };
 
 /** 精确计算“距离下一次获得该档或以上物品”的分布，不依赖模拟。 */
 export function computeTierCurve(
   pool: BannerConfig,
   state: EngineState,
   rarity?: number,
+  fromCurrent = true,
 ): TierCurveResult {
   const sortedPity = [...pool.pityRules].sort((a, b) => b.rarity - a.rarity);
   const targetRarity = rarity ?? sortedPity[0]?.rarity ?? Math.max(...Object.keys(pool.baseRates).map(Number));
+
+  // 允许插件（如终末地武库申领包型保底）提供精确的专属解析曲线。
+  for (const entry of pool.plugins || []) {
+    if (entry.enabled === false) continue;
+    const plugin = getMechanicPlugin(entry.id);
+    if (!plugin?.computeTierCurve) continue;
+    const pluginData = state.plugins[pluginStateKey(pool, entry)] || {};
+    const customCurve = plugin.computeTierCurve({
+      pool,
+      state,
+      pluginData,
+      options: entry.options || {},
+      rarity: targetRarity,
+      fromCurrent,
+    });
+    if (customCurve) return customCurve;
+  }
+
   const rule = pool.pityRules.find((r) => r.rarity === targetRarity);
-  const startCounter = rule ? state.pity[pityKey(pool, rule)] || 0 : 0;
+  const startCounter = fromCurrent && rule ? state.pity[pityKey(pool, rule)] || 0 : 0;
   const baseRate = pool.baseRates[String(targetRarity)] ?? 0;
+  const hasBoundedPity = Boolean(rule?.hardLimit || (rule?.softStartAt && rule?.softStep));
   const maxDraws = Math.max(1, Math.min(20_000, rule?.hardLimit ?? 20_000));
   const points: TierCurvePoint[] = [];
   let survival = 1;
@@ -80,18 +93,18 @@ export function computeTierCurve(
     if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
     if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
 
-    // 已几乎不可能再往后延时可提前停止，避免无硬保底卡池生成无意义长尾。
     if (survival < 1e-10 && k >= 100) break;
   }
 
   return {
     rarity: targetRarity,
     label: pool.rarityLabels[String(targetRarity)] || `${targetRarity} 档`,
+    unitLabel: pool.unitLabel || '抽',
     startCounter,
     points,
     expectedFuturePulls: expected,
     quantiles,
-    guaranteedWithinCap: survival < 1e-10,
+    guaranteedWithinCap: hasBoundedPity && survival < 1e-10,
   };
 }
 
@@ -134,6 +147,8 @@ export interface MonteCarloResult {
   currency: { currencyId: string; perPull: number; mean: number; p50: number; p90: number; p95: number };
   meanSparkExchanges: number;
   sparkUsageRate: number;
+  /** 累计达成概率曲线（用于“给定预算反查达成概率”滑块）。 */
+  cdf: Array<{ units: number; rate: number }>;
   /** 独立运行、不在首次达成目标处停止的长期稳态采样；有限生命周期卡池为 null。 */
   longRun: {
     burnInPulls: number;
@@ -148,39 +163,6 @@ export interface MonteCarloResult {
   censoredCount: number;
   totalSimulatedPulls: number;
   durationMs: number;
-}
-
-function lightCloneForTrial(base: EngineState): EngineState {
-  const plugins: EngineState['plugins'] = {};
-  for (const [key, value] of Object.entries(base.plugins)) plugins[key] = structuredClone(value);
-  return {
-    ...base,
-    pity: { ...base.pity },
-    guarantee: { ...base.guarantee },
-    sparkPoints: { ...base.sparkPoints },
-    scopePulls: { ...base.scopePulls },
-    poolPulls: { ...base.poolPulls },
-    scopeDrawSeq: { ...base.scopeDrawSeq },
-    lastTierHitSeq: { ...base.lastTierHitSeq },
-    distanceStats: Object.fromEntries(
-      Object.entries(base.distanceStats).map(([k, v]) => [k, { ...v }]),
-    ),
-    fatePoints: { ...base.fatePoints },
-    selections: { ...base.selections },
-    tenPullsCompleted: { ...base.tenPullsCompleted },
-    claimedMilestones: { ...base.claimedMilestones },
-    floorMet: { ...(base.floorMet || {}) },
-    bonusPullsTotal: base.bonusPullsTotal || 0,
-    closedPools: { ...base.closedPools },
-    owned: { ...base.owned },
-    wallet: { ...base.wallet },
-    plugins,
-    history: [],
-    rarityCounts: {},
-    upCounts: {},
-    offBannerCounts: {},
-    totalSpent: {},
-  };
 }
 
 export function runMonteCarlo(
@@ -200,7 +182,7 @@ export function runMonteCarlo(
   const unitLabel = pool.unitLabel || '抽';
   const rng = new SeededRng(seed);
   const cleanState = createInitialState(pack);
-  const template = options.initialState ? lightCloneForTrial(options.initialState) : cleanState;
+  const template = options.initialState ? lightCloneState(options.initialState) : cleanState;
   const itemNameMap = new Map(pack.items.map((item) => [item.id, item.name]));
 
   const pullAt = new Uint32Array(maxPulls + 1);
@@ -245,15 +227,10 @@ export function runMonteCarlo(
   };
 
   const freeCurrencyId = freeBonusCurrencyId(pool);
-  let freeMinRarity = 5;
-  for (const pl of pool.plugins || []) {
-    if (pl.enabled !== false && typeof pl.options?.freeMinRarity === 'number') {
-      freeMinRarity = pl.options.freeMinRarity;
-    }
-  }
+  const freeMinRarity = freeBonusMinRarity(pool);
 
   for (let trial = 0; trial < trials; trial += 1) {
-    const state = lightCloneForTrial(template);
+    const state = lightCloneState(template);
     const baselineOwned =
       options.target.kind === 'item' ? state.owned[options.target.itemId] || 0 : 0;
     let trialUnits = 0;
@@ -342,7 +319,6 @@ export function runMonteCarlo(
     }
   }
 
-  // 只在成功达成目标的样本中计算“完成抽数”分位数；cap/关池比例单独列出。
   const targetCum = (q: number): number | undefined => {
     if (achieved === 0) return undefined;
     const threshold = Math.ceil(achieved * q);
@@ -354,9 +330,20 @@ export function runMonteCarlo(
     return maxPulls;
   };
 
-  const widthCandidates = [5, 10, 20, 25, 50, 100];
+  // 构建累计达成概率序列（<=600 全保留，超出则按步长采样，保证端点精确）
+  const cdf: Array<{ units: number; rate: number }> = [];
+  const cdfStep = maxPulls <= 600 ? 1 : Math.ceil(maxPulls / 400);
+  let cumCount = 0;
+  for (let p = 1; p <= maxPulls; p += 1) {
+    cumCount += pullAt[p];
+    if (p === 1 || p === maxPulls || p % cdfStep === 0) {
+      cdf.push({ units: p, rate: cumCount / trials });
+    }
+  }
+
+  const widthCandidates = [1, 2, 5, 10, 20, 25, 50, 100];
   const bucketWidth =
-    widthCandidates.find((width) => Math.ceil(maxPulls / width) <= 36) ||
+    (maxPulls <= 36 ? 1 : widthCandidates.find((width) => width >= 5 && Math.ceil(maxPulls / width) <= 36)) ||
     Math.ceil(maxPulls / 30 / 50) * 50;
   const bucketCount = Math.ceil(maxPulls / bucketWidth);
   const histogram = Array.from({ length: bucketCount }, (_, index) => {
@@ -385,7 +372,6 @@ export function runMonteCarlo(
     targetLabel = `获得任一 ${pool.rarityLabels[String(options.target.rarity)] || options.target.rarity} 物品`;
   }
 
-  // 独立做“长期不中断抽卡”的稳态采样，避免“达成目标即停”对档位/UP 率造成截尾偏差。
   let longRun: MonteCarloResult['longRun'] = null;
   if (pool.lifecycle?.maxPulls === undefined && pool.lifecycle?.closeOnRarity === undefined) {
     const longState = createInitialState(pack);
@@ -454,6 +440,7 @@ export function runMonteCarlo(
     },
     meanSparkExchanges: totalSparks / trials,
     sparkUsageRate: sparkUsedTrials / trials,
+    cdf,
     longRun,
     histogram,
     censoredCount: capped + closedBeforeTarget,

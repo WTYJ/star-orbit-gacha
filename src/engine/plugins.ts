@@ -1,4 +1,12 @@
-import type { BannerConfig, BannerPack, EngineState, ItemDef, PluginConfig, ScopeMode } from './types';
+import type {
+  BannerConfig,
+  BannerPack,
+  EngineState,
+  ItemDef,
+  PluginConfig,
+  ScopeMode,
+  TierCurveResult,
+} from './types';
 import type { RandomSource } from './rng';
 
 export interface BasePluginContext {
@@ -42,6 +50,77 @@ export interface AfterPullPluginContext extends BeforeFeaturedContext {
   tags: string[];
 }
 
+export interface PluginInspectContext {
+  pack: BannerPack;
+  pool: BannerConfig;
+  itemCatalog: Map<string, ItemDef>;
+  state: EngineState;
+  pluginData: Record<string, unknown>;
+  options: Record<string, unknown>;
+  entry: PluginConfig;
+}
+
+export interface PluginStatusBadge {
+  label: string;
+  tone?: 'neutral' | 'info' | 'success' | 'warning' | 'gold';
+}
+
+export interface PluginMetricCard {
+  id: string;
+  title: string;
+  value: string;
+  unit?: string;
+  subtitle?: string;
+  detail?: string;
+  footnote?: string;
+  progress?: number;
+  accent?: string;
+  badge?: PluginStatusBadge;
+}
+
+export interface PluginSelectorSlot {
+  key: string;
+  label: string;
+  value: string;
+  options: Array<{ value: string; label: string }>;
+}
+
+export interface PluginControlGroup {
+  id: string;
+  title: string;
+  description?: string;
+  stats?: string[];
+  layout?: 'inline' | 'grid';
+  slots: PluginSelectorSlot[];
+}
+
+export interface PluginEditableField {
+  id: string;
+  label: string;
+  hint?: string;
+  type: 'number' | 'boolean';
+  min?: number;
+  max?: number;
+  value: number | boolean;
+  apply: (draft: EngineState, nextValue: number | boolean) => void;
+}
+
+export interface PluginInspection {
+  metrics?: PluginMetricCard[];
+  controls?: PluginControlGroup[];
+  editableFields?: PluginEditableField[];
+  pityChipOverrides?: Record<number, string>;
+}
+
+export interface PluginCurveContext {
+  pool: BannerConfig;
+  state: EngineState;
+  pluginData: Record<string, unknown>;
+  options: Record<string, unknown>;
+  rarity: number;
+  fromCurrent: boolean;
+}
+
 export interface MechanicPlugin {
   id: string;
   name: string;
@@ -64,6 +143,17 @@ export interface MechanicPlugin {
    */
   beforeFeatured?(ctx: BeforeFeaturedContext): FeaturedDecision | void;
   afterPull?(ctx: AfterPullPluginContext): void;
+  /** 向 UI 暴露声明式的状态卡片、交互选择器与状态编辑项（消除组件中的游戏硬编码）。 */
+  inspectState?(ctx: PluginInspectContext): PluginInspection | void;
+  /** 重置当前池计数时精确清理自身插件数据，不误删其他池或系列的状态。 */
+  resetScope?(ctx: {
+    pool: BannerConfig;
+    state: EngineState;
+    entry: PluginConfig;
+    options: Record<string, unknown>;
+  }): void;
+  /** 当插件自身主导高档位保底时（如包型申领保底），提供精确解析分布曲线。 */
+  computeTierCurve?(ctx: PluginCurveContext): TierCurveResult | undefined;
 }
 
 const registry = new Map<string, MechanicPlugin>();
@@ -90,6 +180,57 @@ export function scopeKeyFor(scope: ScopeMode | undefined, pool: BannerConfig): s
 
 export function pluginStateKey(pool: BannerConfig, entry: PluginConfig): string {
   return `${scopeKeyFor(entry.scope, pool)}::plugin:${entry.id}`;
+}
+
+export function inspectPoolPlugins(
+  pack: BannerPack,
+  pool: BannerConfig,
+  state: EngineState,
+  itemCatalog?: Map<string, ItemDef>,
+): {
+  metrics: PluginMetricCard[];
+  controls: PluginControlGroup[];
+  editableFields: PluginEditableField[];
+  pityChipOverrides: Record<number, string>;
+} {
+  const catalog = itemCatalog ?? new Map(pack.items.map((i) => [i.id, i]));
+  const metrics: PluginMetricCard[] = [];
+  const controls: PluginControlGroup[] = [];
+  const editableFields: PluginEditableField[] = [];
+  const pityChipOverrides: Record<number, string> = {};
+
+  for (const entry of pool.plugins || []) {
+    if (entry.enabled === false) continue;
+    const plugin = getMechanicPlugin(entry.id);
+    if (!plugin?.inspectState) continue;
+    const key = pluginStateKey(pool, entry);
+    const pluginData = state.plugins[key] || {};
+    const res = plugin.inspectState({
+      pack,
+      pool,
+      itemCatalog: catalog,
+      state,
+      pluginData,
+      options: entry.options || {},
+      entry,
+    });
+    if (!res) continue;
+    if (res.metrics) metrics.push(...res.metrics);
+    if (res.controls) controls.push(...res.controls);
+    if (res.editableFields) editableFields.push(...res.editableFields);
+    if (res.pityChipOverrides) Object.assign(pityChipOverrides, res.pityChipOverrides);
+  }
+
+  return { metrics, controls, editableFields, pityChipOverrides };
+}
+
+export function resetPoolPluginStates(pool: BannerConfig, state: EngineState): void {
+  for (const entry of pool.plugins || []) {
+    const key = pluginStateKey(pool, entry);
+    delete state.plugins[key];
+    const plugin = getMechanicPlugin(entry.id);
+    plugin?.resetScope?.({ pool, state, entry, options: entry.options || {} });
+  }
 }
 
 function asNumber(value: unknown, fallback: number): number {
@@ -139,5 +280,47 @@ registerMechanicPlugin({
       ctx.pluginData.delayedCycles = asNumber(ctx.pluginData.delayedCycles, 0) + 1;
     }
     ctx.pluginData.offBannerInCycle = false;
+  },
+  inspectState(ctx) {
+    const limit = asNumber(ctx.options.consecutiveDelayedCycles, 3);
+    const cycles = asNumber(ctx.pluginData.delayedCycles, 0);
+    const randomChance = asNumber(ctx.options.randomChance, 0);
+    const ready = limit > 0 && cycles >= limit;
+    const key = pluginStateKey(ctx.pool, ctx.entry);
+    return {
+      metrics: [
+        {
+          id: 'capturing-radiance-cycles',
+          title: '捕获明光',
+          value: `${cycles}`,
+          unit: `/ ${limit} 连歪周期`,
+          subtitle: ready ? '下次非必得 5★ 必触发' : randomChance > 0 ? '已开启 55% 拟合' : '仅确定性保护',
+          detail: ready ? '已蓄满周期保护' : `还差 ${Math.max(0, limit - cycles)} 轮连歪触发必中`,
+          footnote:
+            randomChance > 0
+              ? `连续 ${limit} 次“先歪后大保底”下次必触发；当前随机明光简化拟合 ${(randomChance * 100).toFixed(2)}%`
+              : `连续 ${limit} 次“先歪后大保底”后下次非必得 5★ 必触发（已关闭随机拟合）`,
+          progress: limit > 0 ? Math.min(100, (cycles / limit) * 100) : 0,
+          accent: '#c084fc',
+          badge: ready
+            ? { label: '明光必触发', tone: 'gold' }
+            : { label: `随机拟合 ${randomChance > 0 ? '开' : '关'}`, tone: 'info' },
+        },
+      ],
+      editableFields: [
+        {
+          id: 'cr-delayed-cycles',
+          label: '捕获明光：已连续延迟周期数',
+          hint: `达到 ${limit} 后，下次非必得 5★ 必触发捕获明光`,
+          type: 'number',
+          min: 0,
+          max: Math.max(limit, 10),
+          value: cycles,
+          apply: (draft, nextVal) => {
+            draft.plugins[key] = { ...(draft.plugins[key] || {}), delayedCycles: Math.max(0, Number(nextVal) || 0) };
+          },
+        },
+      ],
+    };
   },
 });

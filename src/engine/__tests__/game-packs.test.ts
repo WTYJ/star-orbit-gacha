@@ -5,8 +5,10 @@ import {
   pityKey,
   pullFreeBonus,
   pullMany,
+  resetPoolCounters,
 } from '../engine';
-import { runMonteCarlo } from '../analytics';
+import { computeTierCurve, runMonteCarlo } from '../analytics';
+import { inspectPoolPlugins } from '../plugins';
 import { SeededRng } from '../rng';
 import { validateBannerPack } from '../validation';
 import { gamePacks } from '../../presets/games';
@@ -368,5 +370,129 @@ describe('明日方舟：终末地正式服特殊池族与包型保底', () => {
     expect(fourth.some((r) => r.rarity === 6)).toBe(true); // 4 次申领保底
     const eighth = out.results.slice(70, 80);
     expect(eighth.some((r) => r.rarity === 6 && r.isUp)).toBe(true); // 8 次申领 UP 保底
+  });
+});
+
+describe('Phase 1 重构回归测试：引擎纠偏、插件契约与卡包数据修复', () => {
+  it('方舟 150 定向选调按寻访抽数累计：连续 150 抽未出 UP 后，下一次 6★ 必为 UP', () => {
+    const pack = findPack('game-arknights');
+    const pool = findPool(pack, 'ak-std-single');
+    const st = createInitialState(pack);
+    // 构造“总是抽低星，第 151 抽给 6★ 且若不改判会歪”的序列：
+    // 前 150 抽用 rng=0.95（会正常触发软保底出非 UP 6★，但绝不出 UP 6★）
+    const lowRng = { next: () => 0.95 };
+    let offBannerSixCount = 0;
+    for (let i = 0; i < 150; i += 1) {
+      const r = applyPull(pack, pool, st, lowRng, { recordHistory: false });
+      expect(r.rarity === 6 && r.isUp).toBe(false);
+      if (r.rarity === 6) offBannerSixCount += 1;
+    }
+    expect(offBannerSixCount).toBeGreaterThan(0);
+    const inspection = inspectPoolPlugins(pack, pool, st);
+    expect(inspection.metrics.some((m) => m.id === 'ak-selector-pity-metric' && m.value === '150')).toBe(true);
+
+    // 第 151 抽：第一随机数 0.001 命中 6★，后续 0.99 若无定向选调必歪非 UP；触发定向选调必须出娜斯提！
+    const seq = [0.001, 0.99, 0.99];
+    let idx = 0;
+    const hit = applyPull(pack, pool, st, { next: () => seq[idx++] ?? 0.99 }, { recordHistory: false });
+    expect(hit.rarity).toBe(6);
+    expect(hit.isUp).toBe(true);
+    expect(hit.tags.some((t) => t.includes('定向选调'))).toBe(true);
+  });
+
+  it('方舟 firstTenFloor 第 10 抽保持 6★ 2% 比例并正常走 5★ 50% UP 规则（不再 28% 畸高 6★）', () => {
+    const pack = findPack('game-arknights');
+    const pool = findPool(pack, 'ak-std-single');
+    let sixCount = 0;
+    let fiveCount = 0;
+    let fiveUpCount = 0;
+    const trials = 3000;
+    const rng = new SeededRng('ak-floor-distribution');
+    for (let t = 0; t < trials; t += 1) {
+      const st = createInitialState(pack);
+      // 模拟前 9 抽未出 5★+（直接置 poolPulls=9, floorMet=false）
+      st.poolPulls[pool.id] = 9;
+      const p10 = applyPull(pack, pool, st, rng, { recordHistory: false });
+      expect(p10.rarity).toBeGreaterThanOrEqual(5);
+      expect(p10.tags.some((tag) => tag.includes('前 10 次保底'))).toBe(true);
+      if (p10.rarity === 6) sixCount += 1;
+      if (p10.rarity === 5) {
+        fiveCount += 1;
+        if (p10.isUp) fiveUpCount += 1;
+      }
+    }
+    // 6★ 应保持在 ~2% 左右（绝对不是旧实现的 ~28%！）
+    expect(sixCount / trials).toBeLessThan(0.04);
+    expect(fiveCount / trials).toBeGreaterThan(0.96);
+    // 5★ UP 应接近 50%（而非旧实现的 ~1.5%！）
+    expect(fiveUpCount / fiveCount).toBeGreaterThan(0.45);
+    expect(fiveUpCount / fiveCount).toBeLessThan(0.55);
+  });
+
+  it('终末地武库申领解析曲线由插件精确提供（1–4 次申领，E[T] ≈ 2.40）', () => {
+    const pack = findPack('game-endfield');
+    const pool = findPool(pack, 'ef-weapon-reforge');
+    const st = createInitialState(pack);
+    const curve = computeTierCurve(pool, st, 6, true);
+    expect(curve.unitLabel).toBe('次申领');
+    expect(curve.points.length).toBe(4);
+    expect(curve.guaranteedWithinCap).toBe(true);
+    expect(curve.expectedFuturePulls).toBeCloseTo(2.4006, 3);
+    expect(curve.quantiles.p50).toBe(2);
+    expect(curve.quantiles.p90).toBe(4);
+  });
+
+  it('付费模式下同批返还凭证不会抵消实际支出统计（终末地 60 抽情报书）', () => {
+    const pack = findPack('game-endfield');
+    const pool = findPool(pack, 'ef-charter-kay');
+    const st = createInitialState(pack);
+    st.wallet.charterTicket = 100;
+    const out = pullMany(pack, pool, st, 60, new SeededRng('ef-paid-60'), {
+      mode: 'ten',
+      free: false,
+      autoConvert: false,
+      recordHistory: false,
+    });
+    expect(out.completed).toBe(60);
+    // 实际扣费 60 张（第 60 抽返还 +10 张情报书后余额为 50，但支出必须是 60 而非 50！）
+    expect(out.spent.charterTicket).toBe(60);
+    expect(st.totalSpent.charterTicket).toBe(60);
+    expect(st.wallet.charterTicket).toBe(50);
+  });
+
+  it('resetPoolCounters 按系列精确重置插件状态，不误删同包其他独立池', () => {
+    const pack = findPack('game-endfield');
+    const charter = findPool(pack, 'ef-charter-kay');
+    const luoxi = findPool(pack, 'ef-reforge-luoxi-1');
+    const st = createInitialState(pack);
+    pullMany(pack, charter, st, 25, new SeededRng('ef-keep'), { free: true, recordHistory: false });
+    pullMany(pack, luoxi, st, 15, new SeededRng('ef-clear'), { free: true, recordHistory: false });
+    resetPoolCounters(luoxi, st);
+    const luoxiMetrics = inspectPoolPlugins(pack, luoxi, st).metrics;
+    const charterMetrics = inspectPoolPlugins(pack, charter, st).metrics;
+    expect(luoxiMetrics.find((m) => m.id === 'ef-120-up-pity')?.value).toBe('0');
+    expect(charterMetrics.find((m) => m.id === 'ef-120-up-pity')?.value).toBe('25');
+  });
+
+  it('六游戏卡包数据修复生效：原神相遇之缘、鸣潮联动幻梦珊瑚、绝区零音擎标签、方舟黄绿票、星铁裁剪模式', () => {
+    const gs = findPack('game-genshin');
+    expect(gs.supportsRadianceFitToggle).toBe(true);
+    expect(findPool(gs, 'gs-standard').cost.single).toEqual({ acquaintFate: 1 });
+
+    const ww = findPack('game-wuwa');
+    const lucyOffRule = findPool(ww, 'ww-lucy-collab').rewardRules?.find((r) => r.id === 'ww-off5-bonus');
+    expect(lucyOffRule?.give).toEqual({ dreamCoral: 30 });
+
+    const zzz = findPack('game-zzz');
+    expect(zzz.items.some((i) => i.categoryLabel === 'B级信号')).toBe(false);
+
+    const ak = findPack('game-arknights');
+    expect(ak.currencies.some((c) => c.id === 'yellowCert')).toBe(true);
+    expect(findPool(ak, 'ak-std-single').rewardRules?.length).toBeGreaterThan(0);
+
+    const hsr = findPack('game-hsr');
+    const opChars = hsr.items.filter((i) => i.imageUrl?.includes('operation-webstatic.mihoyo.com/gacha_info/'));
+    expect(opChars.length).toBeGreaterThan(0);
+    expect(opChars.every((i) => i.imageFit === 'cover-right')).toBe(true);
   });
 });

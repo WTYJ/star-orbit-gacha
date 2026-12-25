@@ -55,6 +55,23 @@ describe('内置预设与配置校验', () => {
     expect(result.issues.map((i) => i.message).join('\n')).toMatch(/稀有度与规则档位不一致/);
     expect(result.issues.map((i) => i.message).join('\n')).toMatch(/未注册/);
   });
+
+  it('校验器能拦截未知 cost.ten 货币、重复 itemIds、孤儿 itemWeights 与非法 ownedBefore 区间', () => {
+    const bad = deepClone(labPack);
+    bad.pools[0].cost.ten = { ghostCurrency: 10 };
+    bad.pools[0].itemIds.push(bad.pools[0].itemIds[0]);
+    bad.pools[0].itemWeights = { 'non-existent-item': 5 };
+    bad.pools[0].rewardRules = [
+      { id: 'bad-range', rarity: 4, ownedBeforeMin: 5, ownedBeforeMax: 2, give: { stardust: 1 } },
+    ];
+    const result = validateBannerPack(bad);
+    expect(result.success).toBe(false);
+    const msg = result.issues.map((i) => i.message).join('\n');
+    expect(msg).toMatch(/十连消耗引用未知货币/);
+    expect(msg).toMatch(/重复物品 ID/);
+    expect(msg).toMatch(/itemWeights/);
+    expect(msg).toMatch(/ownedBeforeMin/);
+  });
 });
 
 describe('逐抽结算：互斥档位概率与多档保底', () => {

@@ -1,5 +1,5 @@
-import { registerMechanicPlugin } from '../engine/plugins';
-import type { EngineState } from '../engine/types';
+import { pluginStateKey, registerMechanicPlugin } from '../engine/plugins';
+import type { EngineState, TierCurvePoint, TierCurveResult } from '../engine/types';
 
 function num(v: unknown, fallback: number): number {
   return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
@@ -65,6 +65,47 @@ registerMechanicPlugin({
       reason: '星缘相邀 8 槽均等抽取',
     };
   },
+  inspectState(ctx) {
+    const rarity = num(ctx.options.rarity, 5);
+    const groupKey = str(ctx.options.groupKey, 'hsr-starlink-main');
+    const defaults = strArr(ctx.options.selectedIds);
+    const slots = getStarLinkSlots(ctx.state, groupKey, defaults);
+    const featured = ctx.pool.featuredRules.find((f) => f.rarity === rarity);
+    const upId = str(ctx.options.upItemId) || featured?.upItemIds[0] || '';
+    const candIds = ctx.pool.itemIds.filter((id) => ctx.itemCatalog.get(id)?.rarity === rarity);
+    const upInSlots = slots.filter((id) => id === upId).length;
+    const upSlotCount = Math.min(8, 1 + upInSlots);
+    const q = 0.5 + 0.5 * (upSlotCount / 8);
+    const consUp = 0.016 / (2 - q);
+    const options = candIds.map((cid) => ({
+      value: cid,
+      label: ctx.itemCatalog.get(cid)?.name || cid,
+    }));
+    return {
+      pityChipOverrides: {
+        [rarity]: `50% 触发 · 非必得综合 ${(q * 100).toFixed(2)}%`,
+      },
+      controls: [
+        {
+          id: 'hsr-star-link-slots',
+          title: '「星缘相邀」7 个自定义角色槽',
+          description:
+            '抽中 5★ 且未处于大保底时：50% 直接获得当期 UP，50% 从“下方 7 槽 + 当期 UP 槽”共 8 个等权槽位抽取。若把当期 UP 选入 7 槽，其在 8 槽内占比提升；无论哪个分支出 UP 均重置保底。',
+          stats: [
+            `非必得综合 UP：${(q * 100).toFixed(2)}%`,
+            `单 UP 综合率约：${(consUp * 100).toFixed(3)}%（默认公示 1.113%）`,
+          ],
+          layout: 'grid',
+          slots: slots.map((sid, idx) => ({
+            key: starLinkSlotSelectionKey(groupKey, idx),
+            label: `自定义槽 #${idx + 1}${sid === upId ? '（当期 UP）' : ''}`,
+            value: sid,
+            options,
+          })),
+        },
+      ],
+    };
+  },
 });
 
 /* -------------------------------------------------------------------------- */
@@ -75,7 +116,7 @@ registerMechanicPlugin({
   id: 'ak-selector-pity',
   name: '明日方舟 150 选调 / 定向选调',
   description:
-    'mode=consecutive：连续 150 次未获得该 UP 后，下一次 6★ 必为该 UP（定向选调，当期一次）；mode=cumulative：累计 150 次寻访后，下一 6★ 必为选调 UP。均不跨池继承，只改判 6★ 归属而不强改非 6★ 抽的档位概率。',
+    'mode=consecutive：连续 150 次寻访未获得该 UP 6★ 后，下一次 6★ 必为该 UP（定向选调，当期一次）；mode=cumulative：累计 150 次寻访后，下一 6★ 必为选调 UP。均不跨池继承，只改判 6★ 归属而不强改非 6★ 抽的档位概率。',
   optionsDescription: '{ mode: "consecutive" | "cumulative", atCount?: 150, rarity?: 6 }',
   beforeFeatured(ctx) {
     if (ctx.isFreeBonus) return;
@@ -99,13 +140,73 @@ registerMechanicPlugin({
   afterPull(ctx) {
     if (ctx.isFreeBonus) return;
     const rarity = num(ctx.options.rarity, 6);
-    if (ctx.rarity !== rarity) return;
-    if (str(ctx.options.mode, 'consecutive') === 'consecutive') {
-      const count = num(ctx.pluginData.consecutiveSinceUp, 0) + 1;
-      ctx.pluginData.consecutiveSinceUp = ctx.isUp ? 0 : count;
+    const mode = str(ctx.options.mode, 'consecutive');
+    if (mode === 'consecutive') {
+      // 官方规则按“连续未获得当期 UP 6★ 的寻访次数”累计，而非按 6★ 出现次数累计。
+      if (ctx.rarity === rarity && ctx.isUp) {
+        ctx.pluginData.consecutiveSinceUp = 0;
+      } else {
+        ctx.pluginData.consecutiveSinceUp = num(ctx.pluginData.consecutiveSinceUp, 0) + 1;
+      }
     } else {
       ctx.pluginData.cumulativeCount = ctx.pullsInPool;
     }
+  },
+  inspectState(ctx) {
+    const atCount = num(ctx.options.atCount, 150);
+    const mode = str(ctx.options.mode, 'consecutive');
+    const used = ctx.pluginData.used === true;
+    const current =
+      mode === 'consecutive'
+        ? num(ctx.pluginData.consecutiveSinceUp, 0)
+        : ctx.state.poolPulls[ctx.pool.id] || 0;
+    const ready = !used && current >= atCount;
+    const key = pluginStateKey(ctx.pool, ctx.entry);
+    return {
+      metrics: [
+        {
+          id: 'ak-selector-pity-metric',
+          title: mode === 'consecutive' ? '150 定向选调' : '150 累计选调',
+          value: used ? '已触发' : `${current}`,
+          unit: used ? '' : `/ ${atCount} 抽`,
+          subtitle: used ? '当期一次已消耗' : ready ? '下次 6★ 必为 UP' : `还差 ${Math.max(0, atCount - current)} 抽激活`,
+          detail: '仅改判下一次 6★ 归属，不强改档位率',
+          footnote: '不跨池继承；当期寻访仅生效一次',
+          progress: used ? 100 : Math.min(100, (current / atCount) * 100),
+          accent: '#67e3ad',
+          badge: used
+            ? { label: '当期已用', tone: 'neutral' }
+            : ready
+              ? { label: '下次 6★ 必 UP', tone: 'gold' }
+              : { label: '累计中', tone: 'info' },
+        },
+      ],
+      editableFields: [
+        {
+          id: 'ak-selector-count',
+          label: `定向选调：连续未出 UP 抽数（上限 ${atCount}）`,
+          type: 'number',
+          min: 0,
+          max: atCount * 2,
+          value: current,
+          apply: (draft, nextVal) => {
+            draft.plugins[key] = {
+              ...(draft.plugins[key] || {}),
+              consecutiveSinceUp: Math.max(0, Number(nextVal) || 0),
+            };
+          },
+        },
+        {
+          id: 'ak-selector-used',
+          label: '定向选调已消耗（当期不再触发）',
+          type: 'boolean',
+          value: used,
+          apply: (draft, nextVal) => {
+            draft.plugins[key] = { ...(draft.plugins[key] || {}), used: Boolean(nextVal) };
+          },
+        },
+      ],
+    };
   },
 });
 
@@ -145,6 +246,34 @@ registerMechanicPlugin({
     if (ctx.isFreeBonus) return;
     if (ctx.rarity === num(ctx.options.rarity, 6)) ctx.pluginData.firstSixDone = true;
   },
+  inspectState(ctx) {
+    const done = Boolean(ctx.pluginData.firstSixDone);
+    const key = pluginStateKey(ctx.pool, ctx.entry);
+    return {
+      metrics: [
+        {
+          id: 'ak-unowned-first-six-metric',
+          title: '首次 6★ 未拥有保护',
+          value: done ? '已完成' : '生效中',
+          subtitle: done ? '后续 6★ 按常规概率分配' : '首个 6★ 必从未拥有干员中出',
+          progress: done ? 100 : 0,
+          accent: '#67e3ad',
+          badge: done ? { label: '已触发', tone: 'neutral' } : { label: '首金保护', tone: 'success' },
+        },
+      ],
+      editableFields: [
+        {
+          id: 'ak-unowned-done',
+          label: '首次 6★ 未拥有保护已消耗',
+          type: 'boolean',
+          value: done,
+          apply: (draft, nextVal) => {
+            draft.plugins[key] = { ...(draft.plugins[key] || {}), firstSixDone: Boolean(nextVal) };
+          },
+        },
+      ],
+    };
+  },
 });
 
 /* -------------------------------------------------------------------------- */
@@ -160,6 +289,12 @@ interface HeadhuntScopeState {
   _forceUp120?: boolean;
 }
 
+function headhuntBucketKey(poolId: string, options: Record<string, unknown>): string {
+  const mode = str(options.mode, 'chartered');
+  const seriesKey = str(options.seriesKey, `pool:${poolId}`);
+  return `ef-headhunt::${mode}::${seriesKey}`;
+}
+
 registerMechanicPlugin({
   id: 'ef-headhunt-guarantees',
   name: '终末地角色寻访 120 井 / 加急招募 / 信物',
@@ -170,10 +305,9 @@ registerMechanicPlugin({
   beforeRarityRoll(ctx) {
     if (ctx.isFreeBonus) return;
     const rarity = num(ctx.options.rarity, 6);
-    const seriesKey = str(ctx.options.seriesKey, `pool:${ctx.pool.id}`);
     const ss = getSharedPluginBucket(
       ctx.state,
-      `ef-headhunt::${str(ctx.options.mode, 'chartered')}::${seriesKey}`,
+      headhuntBucketKey(ctx.pool.id, ctx.options),
     ) as unknown as HeadhuntScopeState;
     ss.normalPulls = num(ss.normalPulls, 0);
     ss.up120Done = Boolean(ss.up120Done);
@@ -187,10 +321,9 @@ registerMechanicPlugin({
     if (ctx.isFreeBonus) return;
     const rarity = num(ctx.options.rarity, 6);
     if (ctx.rarity !== rarity) return;
-    const seriesKey = str(ctx.options.seriesKey, `pool:${ctx.pool.id}`);
     const ss = getSharedPluginBucket(
       ctx.state,
-      `ef-headhunt::${str(ctx.options.mode, 'chartered')}::${seriesKey}`,
+      headhuntBucketKey(ctx.pool.id, ctx.options),
     ) as unknown as HeadhuntScopeState;
     if (ss._forceUp120) {
       ss._forceUp120 = false;
@@ -202,10 +335,9 @@ registerMechanicPlugin({
     if (ctx.isFreeBonus) return;
     const rarity = num(ctx.options.rarity, 6);
     const mode = str(ctx.options.mode, 'chartered');
-    const seriesKey = str(ctx.options.seriesKey, `pool:${ctx.pool.id}`);
     const ss = getSharedPluginBucket(
       ctx.state,
-      `ef-headhunt::${mode}::${seriesKey}`,
+      headhuntBucketKey(ctx.pool.id, ctx.options),
     ) as unknown as HeadhuntScopeState;
     ss.normalPulls = num(ss.normalPulls, 0) + 1;
     ss.grantedFreeAt = Array.isArray(ss.grantedFreeAt) ? ss.grantedFreeAt : [];
@@ -250,6 +382,88 @@ registerMechanicPlugin({
       ctx.tags.push('240 抽信物赠礼：+1 当期 UP 信物');
     }
   },
+  inspectState(ctx) {
+    const mode = str(ctx.options.mode, 'chartered');
+    const bKey = headhuntBucketKey(ctx.pool.id, ctx.options);
+    const ss = (ctx.state.plugins[bKey] || {}) as Partial<HeadhuntScopeState>;
+    const normalPulls = num(ss.normalPulls, 0);
+    const up120Done = Boolean(ss.up120Done);
+    const defaultFreeAt = mode === 'reforge' ? [30, 60, 90] : [30];
+    const freeAt = Array.isArray(ctx.options.freePullsAt)
+      ? ctx.options.freePullsAt.map((x) => num(x, 0)).filter((x) => x > 0)
+      : defaultFreeAt;
+    const grantedFreeAt = Array.isArray(ss.grantedFreeAt) ? ss.grantedFreeAt : [];
+    const nextFree = freeAt.find((t) => !grantedFreeAt.includes(t));
+    const nextTokenAt = num(ss.nextTokenAt, 240) || 240;
+    const scopeHint = mode === 'reforge' ? '同名重构系列继承' : '仅当期特许池独立';
+
+    return {
+      metrics: [
+        {
+          id: 'ef-120-up-pity',
+          title: '120 抽当期 UP 大保底',
+          value: up120Done ? '已达成' : `${normalPulls}`,
+          unit: up120Done ? '' : '/ 120 抽',
+          subtitle: up120Done ? '首次 UP 大保底已消耗' : `至多再抽 ${Math.max(0, 120 - normalPulls)} 抽必得 UP`,
+          detail: scopeHint,
+          footnote: '加急招募免费十连不计入也不消耗 120 大保底',
+          progress: up120Done ? 100 : Math.min(100, (normalPulls / 120) * 100),
+          accent: '#f59e0b',
+          badge: up120Done
+            ? { label: '单次大保已用', tone: 'neutral' }
+            : { label: scopeHint, tone: 'gold' },
+        },
+        {
+          id: 'ef-gifts-progress',
+          title: '累计寻访赠礼',
+          value: `${normalPulls}`,
+          unit: '正常抽',
+          subtitle: nextFree
+            ? `距下档加急免费十连还差 ${Math.max(0, nextFree - normalPulls)} 抽`
+            : '本轮加急十连已领齐',
+          detail: `距下次 240 信物赠礼还差 ${Math.max(0, nextTokenAt - normalPulls)} 抽`,
+          footnote:
+            mode === 'chartered'
+              ? `30 抽加急十连 · 60 抽情报书（${ss.grantedInfoBook ? '已领' : '未领'}）· 每 240 抽循环送 UP 信物`
+              : `30 / 60 / 90 抽各送加急十连 · 每 240 抽循环送 UP 信物（${scopeHint}）`,
+          progress: Math.min(100, ((normalPulls % 240) / 240) * 100),
+          accent: '#4ade80',
+          badge: nextFree ? { label: `下档 ${nextFree} 抽加急`, tone: 'success' } : { label: `下档 ${nextTokenAt} 信物`, tone: 'info' },
+        },
+      ],
+      editableFields: [
+        {
+          id: 'ef-normal-pulls',
+          label: `120 井 / 赠礼累计正常抽数（${scopeHint}）`,
+          type: 'number',
+          min: 0,
+          max: 9999,
+          value: normalPulls,
+          apply: (draft, nextVal) => {
+            const safe = Math.max(0, Math.floor(Number(nextVal) || 0));
+            const cur = (draft.plugins[bKey] || {}) as Partial<HeadhuntScopeState>;
+            draft.plugins[bKey] = {
+              ...cur,
+              normalPulls: safe,
+              nextTokenAt: Math.max(240, (Math.floor(safe / 240) + 1) * 240),
+            };
+          },
+        },
+        {
+          id: 'ef-up120-done',
+          label: '120 首次 UP 大保底已消耗',
+          type: 'boolean',
+          value: up120Done,
+          apply: (draft, nextVal) => {
+            draft.plugins[bKey] = { ...(draft.plugins[bKey] || {}), up120Done: Boolean(nextVal) };
+          },
+        },
+      ],
+    };
+  },
+  resetScope({ pool, state, options }) {
+    delete state.plugins[headhuntBucketKey(pool.id, options)];
+  },
 });
 
 /* -------------------------------------------------------------------------- */
@@ -270,6 +484,23 @@ interface ArsenalSeriesState {
   up8Done: boolean;
 }
 
+function arsenalSeriesKey(poolId: string, options: Record<string, unknown>): string {
+  const mode = str(options.mode, 'normal');
+  const seriesKey = str(options.seriesKey, `pool:${poolId}`);
+  return mode === 'reforge'
+    ? `ef-arsenal-series::${seriesKey}`
+    : `ef-arsenal-series::pool:${poolId}`;
+}
+
+function nextArsenalGiftAt(bundlesDone: number): { at: number; kind: 'box' | 'up' } {
+  if (bundlesDone < 10) return { at: 10, kind: 'box' };
+  if (bundlesDone < 18) return { at: 18, kind: 'up' };
+  const step = Math.floor((bundlesDone - 18) / 8) + 1;
+  const at = 18 + step * 8;
+  const isUp = step % 2 === 0;
+  return { at, kind: isUp ? 'up' : 'box' };
+}
+
 registerMechanicPlugin({
   id: 'ef-arsenal',
   name: '终末地武库/重构申领（一次 10 件武器）',
@@ -286,12 +517,7 @@ registerMechanicPlugin({
     pd.curHasUp = Boolean(pd.curHasUp);
     pd.miss6Bundles = num(pd.miss6Bundles, 0);
 
-    const mode = str(ctx.options.mode, 'normal');
-    const seriesKey = str(ctx.options.seriesKey, `pool:${ctx.pool.id}`);
-    const ssKey =
-      mode === 'reforge'
-        ? `ef-arsenal-series::${seriesKey}`
-        : `ef-arsenal-series::pool:${ctx.pool.id}`;
+    const ssKey = arsenalSeriesKey(ctx.pool.id, ctx.options);
     const ss = getSharedPluginBucket(ctx.state, ssKey) as unknown as ArsenalSeriesState;
     ss.up8Miss = num(ss.up8Miss, 0);
     ss.up8Done = Boolean(ss.up8Done);
@@ -334,12 +560,7 @@ registerMechanicPlugin({
     pd.bundlesDone = num(pd.bundlesDone, 0) + 1;
     pd.miss6Bundles = pd.curHas6 ? 0 : num(pd.miss6Bundles, 0) + 1;
 
-    const mode = str(ctx.options.mode, 'normal');
-    const seriesKey = str(ctx.options.seriesKey, `pool:${ctx.pool.id}`);
-    const ssKey =
-      mode === 'reforge'
-        ? `ef-arsenal-series::${seriesKey}`
-        : `ef-arsenal-series::pool:${ctx.pool.id}`;
+    const ssKey = arsenalSeriesKey(ctx.pool.id, ctx.options);
     const ss = getSharedPluginBucket(ctx.state, ssKey) as unknown as ArsenalSeriesState;
     ss.up8Miss = pd.curHasUp ? 0 : num(ss.up8Miss, 0) + 1;
     if (pd.curHasUp) ss.up8Done = true;
@@ -373,6 +594,190 @@ registerMechanicPlugin({
     pd.curHasUp = false;
     pd._forceUpNow = false;
   },
+  computeTierCurve(ctx): TierCurveResult | undefined {
+    const itemsPerUnit = Math.max(1, ctx.pool.itemsPerUnit || 10);
+    if (ctx.rarity === 5) {
+      return {
+        rarity: 5,
+        label: ctx.pool.rarityLabels['5'] || '5★',
+        unitLabel: ctx.pool.unitLabel || '次申领',
+        startCounter: 0,
+        points: [
+          {
+            futurePull: 1,
+            totalPityCount: 1,
+            targetRate: 1,
+            marginalProbability: 1,
+            cumulativeProbability: 1,
+            survivalAfter: 0,
+          },
+        ],
+        expectedFuturePulls: 1,
+        quantiles: { p50: 1, p75: 1, p90: 1, p95: 1, p99: 1 },
+        guaranteedWithinCap: true,
+        note: `每次申领（${itemsPerUnit} 件武器）必定包含至少 1 件 5★ 或以上武器。`,
+      };
+    }
+    if (ctx.rarity !== 6) return undefined;
+    const singleSixRate = ctx.pool.baseRates['6'] ?? 0.04;
+    const bundleNaturalSix = 1 - Math.pow(1 - singleSixRate, itemsPerUnit);
+    const pd = ctx.pluginData as Partial<ArsenalInstanceState>;
+    const startCounter = ctx.fromCurrent ? Math.min(3, Math.max(0, num(pd.miss6Bundles, 0))) : 0;
+    const maxFutureBundles = Math.max(1, 4 - startCounter);
+    const points: TierCurvePoint[] = [];
+    let survival = 1;
+    let cumulative = 0;
+    let expected = 0;
+    const quantiles: TierCurveResult['quantiles'] = {};
+
+    for (let k = 1; k <= maxFutureBundles; k += 1) {
+      const totalPityCount = startCounter + k;
+      const targetRate = totalPityCount >= 4 ? 1 : bundleNaturalSix;
+      expected += survival;
+      const marginalProbability = survival * targetRate;
+      cumulative += marginalProbability;
+      survival *= 1 - targetRate;
+      points.push({
+        futurePull: k,
+        totalPityCount,
+        targetRate,
+        marginalProbability,
+        cumulativeProbability: Math.min(1, cumulative),
+        survivalAfter: survival,
+      });
+      if (quantiles.p50 === undefined && cumulative >= 0.5) quantiles.p50 = k;
+      if (quantiles.p75 === undefined && cumulative >= 0.75) quantiles.p75 = k;
+      if (quantiles.p90 === undefined && cumulative >= 0.9) quantiles.p90 = k;
+      if (quantiles.p95 === undefined && cumulative >= 0.95) quantiles.p95 = k;
+      if (quantiles.p99 === undefined && cumulative >= 0.99) quantiles.p99 = k;
+    }
+
+    return {
+      rarity: 6,
+      label: ctx.pool.rarityLabels['6'] || '6★',
+      unitLabel: ctx.pool.unitLabel || '次申领',
+      startCounter,
+      points,
+      expectedFuturePulls: expected,
+      quantiles,
+      guaranteedWithinCap: true,
+      note: `按“1 次申领 = ${itemsPerUnit} 件武器”精确建模：单次申领自然出 6★ 概率 ${(bundleNaturalSix * 100).toFixed(2)}%，连续 3 次未出则第 4 次申领必出 6★。`,
+    };
+  },
+  inspectState(ctx) {
+    const mode = str(ctx.options.mode, 'normal');
+    const pd = ctx.pluginData as Partial<ArsenalInstanceState>;
+    const bundlesDone = num(pd.bundlesDone, 0);
+    const miss6 = num(pd.miss6Bundles, 0);
+    const ssKey = arsenalSeriesKey(ctx.pool.id, ctx.options);
+    const ss = (ctx.state.plugins[ssKey] || {}) as Partial<ArsenalSeriesState>;
+    const up8Miss = num(ss.up8Miss, 0);
+    const up8Done = Boolean(ss.up8Done);
+    const nextGift = nextArsenalGiftAt(bundlesDone);
+
+    const upId =
+      str(ctx.options.upItemId, '') ||
+      ctx.pool.featuredRules.find((f) => f.rarity === 6)?.upItemIds[0] ||
+      '';
+    const offSix = ctx.pool.itemIds.filter((id) => ctx.itemCatalog.get(id)?.rarity === 6 && id !== upId);
+    const boxKey = `ef-box::${ctx.pool.id}`;
+    const currentBox = ctx.state.selections[boxKey] || offSix[0] || '';
+    const instKey = pluginStateKey(ctx.pool, ctx.entry);
+
+    return {
+      metrics: [
+        {
+          id: 'ef-arsenal-4-pity',
+          title: '6★ 申领小保底',
+          value: `${miss6}`,
+          unit: '/ 4 次申领',
+          subtitle: miss6 >= 3 ? '下次申领必出 6★（100%）' : '单次申领自然 6★ 约 33.52%',
+          detail: `至多再申领 ${Math.max(1, 4 - miss6)} 次必出 6★`,
+          footnote: '单件 6★ 4%（UP 占 25%）；4 次 6★ 保底仅当期池有效',
+          progress: Math.min(100, (miss6 / 4) * 100),
+          accent: '#ff986b',
+          badge: miss6 >= 3 ? { label: '下次必 6★', tone: 'gold' } : { label: '每申领必 5★+', tone: 'info' },
+        },
+        {
+          id: 'ef-arsenal-8-up',
+          title: '8 次申领 UP 保底',
+          value: up8Done ? '已达成' : `${up8Miss}`,
+          unit: up8Done ? '' : '/ 8 次申领',
+          subtitle: up8Done ? '首次 UP 保底已消耗' : `至多再申领 ${Math.max(1, 8 - up8Miss)} 次必得 UP`,
+          detail: mode === 'reforge' ? '同名重构申领系列继承' : '普通申领仅本池独立',
+          footnote: `累计已申领 ${bundlesDone} 次 · 下档第 ${nextGift.at} 次送${nextGift.kind === 'up' ? '当期 UP 武器' : '补充武库箱'}（还差 ${Math.max(0, nextGift.at - bundlesDone)} 次）`,
+          progress: up8Done ? 100 : Math.min(100, (up8Miss / 8) * 100),
+          accent: '#f59e0b',
+          badge: up8Done
+            ? { label: `下档 ${nextGift.at} 次赠礼`, tone: 'success' }
+            : { label: mode === 'reforge' ? '同名继承' : '仅本池', tone: 'gold' },
+        },
+      ],
+      controls: offSix.length
+        ? [
+            {
+              id: 'ef-arsenal-box',
+              title: '补充武库箱自选目标（非 UP 6★ 武器）',
+              description: '第 10 次申领送 1 箱，之后在 26 / 42 次等交替赠礼时发放此自选 6★ 武器；不影响保底计数。',
+              layout: 'inline',
+              slots: [
+                {
+                  key: boxKey,
+                  label: '武库箱目标',
+                  value: currentBox,
+                  options: offSix.map((id) => ({
+                    value: id,
+                    label: ctx.itemCatalog.get(id)?.name || id,
+                  })),
+                },
+              ],
+            },
+          ]
+        : [],
+      editableFields: [
+        {
+          id: 'ef-arsenal-miss6',
+          label: '武库申领：已连续未出 6★ 申领次数（0–3）',
+          type: 'number',
+          min: 0,
+          max: 3,
+          value: miss6,
+          apply: (draft, nextVal) => {
+            draft.plugins[instKey] = {
+              ...(draft.plugins[instKey] || {}),
+              miss6Bundles: Math.min(3, Math.max(0, Math.floor(Number(nextVal) || 0))),
+            };
+          },
+        },
+        {
+          id: 'ef-arsenal-up8miss',
+          label: '武库申领：未出 UP 申领次数（0–7）',
+          type: 'number',
+          min: 0,
+          max: 7,
+          value: up8Miss,
+          apply: (draft, nextVal) => {
+            draft.plugins[ssKey] = {
+              ...(draft.plugins[ssKey] || {}),
+              up8Miss: Math.min(7, Math.max(0, Math.floor(Number(nextVal) || 0))),
+            };
+          },
+        },
+        {
+          id: 'ef-arsenal-up8done',
+          label: '8 次申领首次 UP 保底已消耗',
+          type: 'boolean',
+          value: up8Done,
+          apply: (draft, nextVal) => {
+            draft.plugins[ssKey] = { ...(draft.plugins[ssKey] || {}), up8Done: Boolean(nextVal) };
+          },
+        },
+      ],
+    };
+  },
+  resetScope({ pool, state, options }) {
+    delete state.plugins[arsenalSeriesKey(pool.id, options)];
+  },
 });
 
 /* -------------------------------------------------------------------------- */
@@ -400,11 +805,53 @@ registerMechanicPlugin({
       ctx.tags.push(`启程寻访完成 ${at} 抽：自选补给获得「${item.name}」`);
     }
   },
+  inspectState(ctx) {
+    const at = num(ctx.options.atPulls, 40);
+    const claimed = Boolean(ctx.pluginData[`ef-journey-claimed::${ctx.pool.id}`]);
+    const pulls = ctx.state.poolPulls[ctx.pool.id] || 0;
+    const ids = strArr(ctx.options.weaponItemIds);
+    const selKey = `ef-journey::${ctx.pool.id}`;
+    const cur = ctx.state.selections[selKey] || ids[0] || '';
+    return {
+      metrics: [
+        {
+          id: 'ef-journey-progress',
+          title: '启程武器补给',
+          value: claimed ? '已发放' : `${Math.min(pulls, at)}`,
+          unit: claimed ? '' : `/ ${at} 抽`,
+          subtitle: claimed ? '自选 6★ 武器已入库' : `还差 ${Math.max(0, at - pulls)} 抽自动发放自选 6★ 武器`,
+          progress: claimed ? 100 : Math.min(100, (pulls / at) * 100),
+          accent: '#facc15',
+          badge: claimed ? { label: '已完成', tone: 'success' } : { label: '40 抽毕业礼', tone: 'gold' },
+        },
+      ],
+      controls: ids.length
+        ? [
+            {
+              id: 'ef-journey-weapon-select',
+              title: `启程武器补给自选（满 ${at} 抽赠送一把 6★ 武器）`,
+              description: `累计正常寻访满 ${at} 次时自动发放所选武器到图鉴（免费赠送不计额外抽数）。`,
+              layout: 'inline',
+              slots: [
+                {
+                  key: selKey,
+                  label: '补给武器',
+                  value: cur,
+                  options: ids.map((id) => ({
+                    value: id,
+                    label: ctx.itemCatalog.get(id)?.name || id,
+                  })),
+                },
+              ],
+            },
+          ]
+        : [],
+    };
+  },
 });
 
 /* -------------------------------------------------------------------------- */
 /* 绝区零 —— 常驻频段新人保底：首个 S 信号必为代理人（至多 50 抽，仅限一次）      */
-/* 官方公示：首个 S 必为代理人，至多 50 抽；获得首个 S 后按常驻普通保底规则执行。  */
 /* -------------------------------------------------------------------------- */
 
 registerMechanicPlugin({
@@ -433,5 +880,40 @@ registerMechanicPlugin({
   afterPull(ctx) {
     if (ctx.isFreeBonus) return;
     if (ctx.rarity === num(ctx.options.rarity, 5)) ctx.pluginData.firstSDone = true;
+  },
+  inspectState(ctx) {
+    const done = Boolean(ctx.pluginData.firstSDone);
+    const hardAt = num(ctx.options.hardAt, 50);
+    const rarity = num(ctx.options.rarity, 5);
+    const pRule = ctx.pool.pityRules.find((r) => r.rarity === rarity);
+    const group = pRule?.carryGroup || ctx.pool.carryGroup || ctx.pool.id;
+    const counter = ctx.state.pity[`${group}::rarity:${rarity}`] || 0;
+    const key = pluginStateKey(ctx.pool, ctx.entry);
+    return {
+      metrics: [
+        {
+          id: 'zzz-std-newcomer-metric',
+          title: '常驻新人首 S 代理人',
+          value: done ? '已完成' : `${Math.min(counter, hardAt)}`,
+          unit: done ? '' : `/ ${hardAt} 抽`,
+          subtitle: done ? '已切回常规常驻 90 抽规则' : `至多再抽 ${Math.max(1, hardAt - counter)} 抽必出常驻 S 代理人`,
+          footnote: '永久生效仅限一次，首个 S 不会歪常驻 S 音擎',
+          progress: done ? 100 : Math.min(100, (counter / hardAt) * 100),
+          accent: '#c4f178',
+          badge: done ? { label: '已毕业', tone: 'neutral' } : { label: '首 S 必代理人', tone: 'success' },
+        },
+      ],
+      editableFields: [
+        {
+          id: 'zzz-first-s-done',
+          label: '常驻新人首 S 代理人保底已触发',
+          type: 'boolean',
+          value: done,
+          apply: (draft, nextVal) => {
+            draft.plugins[key] = { ...(draft.plugins[key] || {}), firstSDone: Boolean(nextVal) };
+          },
+        },
+      ],
+    };
   },
 });

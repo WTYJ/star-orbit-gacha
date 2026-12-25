@@ -46,6 +46,13 @@
    "color": "#f6c86e"
   },
   {
+   "id": "acquaintFate",
+   "name": "相遇之缘",
+   "symbol": "✧",
+   "color": "#9cb4ff",
+   "description": "常驻祈愿「奔行世间」专用"
+  },
+  {
    "id": "starlight",
    "name": "无主的星辉",
    "symbol": "✧",
@@ -69,7 +76,8 @@
   "ticket": 30,
   "starlight": 0,
   "stardust": 0,
-  "stella": 0
+  "stella": 0,
+  "acquaintFate": 40
  },
  "exchangeRules": [
   {
@@ -79,6 +87,14 @@
    "fromAmount": 160,
    "toAmount": 1,
    "label": "160 原石 → 1 纠缠之缘"
+  },
+  {
+   "id": "gs-ex-2",
+   "from": "primogem",
+   "to": "acquaintFate",
+   "fromAmount": 160,
+   "toAmount": 1,
+   "label": "160 原石 → 1 相遇之缘"
   }
  ],
  "pricing": {
@@ -1157,9 +1173,9 @@
    "tagline": "官方公示当期卡池",
    "accent": "#35aacc",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "gs-dc92a2f03b60",
@@ -1253,9 +1269,9 @@
     "gs-8ff991c24078"
    ],
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -1466,13 +1482,13 @@
     "4★ 非 UP 候选在角色与武器之间按权重各半分配，与官方“4★ 角色基础 2.55% + 4★ 武器基础 2.55%”对齐。命星/星辉/星尘副产物按官方规则结算；无主的命星折算为星辉展示。"
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "plugins": [
@@ -1486,7 +1502,9 @@
       "randomChance": 0.04212200316174691
      }
     }
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "祈愿"
   },
   {
    "id": "gs-char-2",
@@ -1495,9 +1513,9 @@
    "tagline": "官方公示当期卡池",
    "accent": "#6957c2",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "gs-1cb4131af2e7",
@@ -1591,9 +1609,9 @@
     "gs-8ff991c24078"
    ],
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -1804,13 +1822,13 @@
     "4★ 非 UP 候选在角色与武器之间按权重各半分配，与官方“4★ 角色基础 2.55% + 4★ 武器基础 2.55%”对齐。命星/星辉/星尘副产物按官方规则结算；无主的命星折算为星辉展示。"
    ],
    "officialReferenceRates": {
-    "5": {
-     "base": 0.006,
-     "consolidated": 0.016
-    },
     "4": {
      "base": 0.051,
      "consolidated": 0.13
+    },
+    "5": {
+     "base": 0.006,
+     "consolidated": 0.016
     }
    },
    "plugins": [
@@ -1824,7 +1842,9 @@
       "randomChance": 0.04212200316174691
      }
     }
-   ]
+   ],
+   "poolCategory": "limited",
+   "pullActionLabel": "祈愿"
   },
   {
    "id": "gs-weapon",
@@ -1833,9 +1853,9 @@
    "tagline": "官方公示当期卡池",
    "accent": "#ef7c1a",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "gs-c26f9e8370e6",
@@ -1933,9 +1953,9 @@
     "gs-8ff991c24078"
    ],
    "baseRates": {
-    "5": 0.007,
+    "3": 0.933,
     "4": 0.06,
-    "3": 0.933
+    "5": 0.007
    },
    "pityRules": [
     {
@@ -2154,16 +2174,18 @@
     "maxPoints": 1
    },
    "officialReferenceRates": {
-    "5": {
-     "base": 0.007,
-     "consolidated": 0.0185
-    },
     "4": {
      "base": 0.06,
      "consolidated": 0.145
+    },
+    "5": {
+     "base": 0.007,
+     "consolidated": 0.0185
     }
    },
-   "plugins": []
+   "plugins": [],
+   "poolCategory": "weapon",
+   "pullActionLabel": "祈愿"
   },
   {
    "id": "gs-standard",
@@ -2172,9 +2194,9 @@
    "tagline": "官方公示当期卡池",
    "accent": "#9aa8c7",
    "rarityLabels": {
-    "5": "5★",
+    "3": "3★",
     "4": "4★",
-    "3": "3★"
+    "5": "5★"
    },
    "itemIds": [
     "gs-1d39546fb11a",
@@ -2280,9 +2302,9 @@
     "gs-8ff991c24078"
    ],
    "baseRates": {
-    "5": 0.006,
+    "3": 0.943,
     "4": 0.051,
-    "3": 0.943
+    "5": 0.006
    },
    "pityRules": [
     {
@@ -2403,10 +2425,10 @@
    "carryGroup": "gs-standard",
    "cost": {
     "single": {
-     "ticket": 1
+     "acquaintFate": 1
     },
     "ten": {
-     "ticket": 10
+     "acquaintFate": 10
     }
    },
    "rewardRules": [
@@ -2489,8 +2511,11 @@
     "常驻祈愿「奔行世间」官方公示：5★ 总基础 0.6%（角色 0.3%、武器各半权重模拟 0.3%），综合 1.6%，90 硬保底；4★ 5.1%（角色 2.55%、武器 2.55%），综合 13%，10 抽 4★+。",
     "常驻池保底计数独立于角色活动祈愿与武器活动祈愿，也不存在歪后必中的大保底（featuredRules 为空）。物品头像来自官方观测枢与图鉴库。"
    ],
-   "plugins": []
+   "plugins": [],
+   "poolCategory": "standard",
+   "pullActionLabel": "祈愿"
   }
  ],
- "defaultPoolId": "gs-char-1"
+ "defaultPoolId": "gs-char-1",
+ "supportsRadianceFitToggle": true
 }
