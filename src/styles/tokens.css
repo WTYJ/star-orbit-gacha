@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --bg: #070c15;
+  --bg-elevated: #0c1322;
+  --surface-1: rgba(16, 24, 40, 0.92);
+  --surface-2: rgba(22, 33, 54, 0.94);
+  --surface-3: #1b2842;
+  --surface-inset: rgba(6, 11, 20, 0.62);
+
+  --border: rgba(154, 178, 224, 0.13);
+  --border-strong: rgba(154, 178, 224, 0.25);
+  --border-glow: rgba(99, 216, 255, 0.42);
+
+  --text: #eff4ff;
+  --text-soft: #cad5ec;
+  --muted: #8a9bb8;
+
+  --cyan: #63d8ff;
+  --violet: #a290ff;
+  --gold: #f6c453;
+  --amber: #ff986b;
+  --green: #67e3ad;
+  --red: #ff7789;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.22);
+  --shadow-modal: 0 28px 90px rgba(0, 0, 0, 0.58);
+  --focus-ring: 0 0 0 2px #070c15, 0 0 0 4px rgba(99, 216, 255, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

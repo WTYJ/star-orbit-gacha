@@ -31,10 +31,11 @@
 
 ```bash
 pnpm install
-pnpm dev        # 开发服务器
-pnpm test       # 38 项引擎/边界/六款正式游戏真实规则与概率校准单测
-pnpm build      # 严格 TypeScript 检查 + 生产构建
-pnpm preview    # 预览 dist 构建
+pnpm dev            # 开发服务器
+pnpm test           # 45 项引擎/边界/六款正式游戏真实规则与概率校准单测
+pnpm validate:packs # 离线校验六款游戏 JSON 卡包结构完整性
+pnpm build          # 严格 TypeScript 检查 + 按需分块生产构建
+pnpm preview        # 预览 dist 构建
 ```
 
 > 本机 `PATH` 默认没有 `node`，而 DSH 自带 Node 的 Team ID 与 Rollup 原生模块不同。`start.sh` 会自动处理运行时查找和 `/tmp` 临时 ad-hoc 签名副本，无需手动折腾。
@@ -88,28 +89,33 @@ pnpm preview    # 预览 dist 构建
 ```text
 src/
   engine/             # 纯 TypeScript 规则核心（不依赖 React / 具体游戏）
-    types.ts          # 配置与状态类型
-    engine.ts         # 逐抽状态机、档位概率、支付、井、里程碑
-    plugins.ts        # 插件注册表 + 捕获明光插件
-    analytics.ts      # 精确分布 + 蒙特卡洛
-    validation.ts     # Zod 结构校验 + 跨字段引用校验
+    types.ts          # 配置、状态、解析曲线与 UI 展示元数据类型
+    engine.ts         # 逐抽状态机、互斥档位、前 N 抽保底、支付、井、里程碑与重置
+    plugins.ts        # 声明式插件注册表（含 inspectState/resetScope/computeTierCurve）+ 捕获明光
+    analytics.ts      # 精确解析分布（支持插件接管）+ 蒙特卡洛（含 CDF 预算反查与 20 万件稳态）
+    validation.ts     # Zod 结构校验 + 跨字段引用/重复 ID/权重键校验
     rng.ts            # 可复现 SeededRng 与加权抽样
-  presets/            # 原创卡包与机制参考卡包
-  components/         # 四个主页面、卡牌、SVG 图与弹窗
-  hooks/              # Worker 生命周期 Hook
-  workers/            # 蒙特卡洛 Web Worker
-  storage.ts          # localStorage、导入导出与存档归一化
+  plugins/            # 六游戏专属机制插件（星缘相邀、方舟 150、终末地 120/武库申领、ZZZ 新人首金）
+  presets/            # registry.ts 按需懒加载清单 + 六游戏正式 JSON + 原创/机制参考包
+  state/              # GachaStore 统一状态管理、URL Hash 路由与防丢档持久化
+  components/         # 模拟器子模块（components/simulator/）、概率分析、规则工作台、弹窗与 ErrorBoundary
+  styles/             # 模块化 CSS 设计体系（tokens/base/layout/simulator/analytics/workshop/research）
+  hooks/ & workers/   # Web Worker 蒙特卡洛生命周期与后台线程
+  storage.ts          # localStorage 防御性归一化、导入导出与偏好持久化
+scripts/
+  with-node.sh        # 统一 Node 运行时包装器
+  validate_packs.mjs  # 零外部依赖卡包结构自检 CLI
 docs/
   RESEARCH.md
   ARCHITECTURE.md
-  screenshots/        # 无头浏览器实跑截图
 ```
 
 ## 验证情况
 
-- `tsc --noEmit` 严格模式通过；
-- Vitest 21 项测试全部通过（含多档保底互斥、5★ 不清 4★ UP 大保底、跨池继承、定轨、连歪周期保护、新手折扣关池、分档井价、里程碑、过期转化、预算事务、200 井理论交叉验证、新手关池蒙特卡洛样本闭合、CR 拟合参数的解析稳态精确校验，以及 20 万抽长期采样复现官方约 1.6% / 1.103% 综合概率）；
-- Microsoft Edge 无头浏览器 E2E 实跑通过：十连结果弹窗、共享池切换、分档井票、Worker 蒙特卡洛实跑渲染、自定义包保存载入、移动端 390px 布局均无横向溢出且控制台 0 错误。
+- `tsc -b` 严格模式通过（0 错误）；
+- `scripts/validate_packs.mjs` 六款正式游戏卡包离线完整性自检通过；
+- Vitest **45 项**单元测试全部通过（含多档保底互斥、5★ 不清 4★ UP 大保底、跨池继承、定轨、捕获明光周期保护、方舟 150 定向选调按抽数触发、方舟前 10 抽 5★+ 保底不畸高 6★ 且正常走 UP、终末地武库申领 1–4 次精确解析曲线、付费模式返还凭证不抵消实际支出、按系列精确重置插件、20 万抽稳态复现官方综合概率等）；
+- 生产构建支持六游戏按需代码分割（主包从 853 KB 降至 474 KB），浏览器端覆盖六游戏切换、星铁星缘相邀、方舟 150 状态编辑、终末地申领保底与 Worker 蒙特卡洛预算滑块、规则工作台大池搜索分页与 390px 移动端布局，控制台 0 错误。
 
 ## 非官方声明
 

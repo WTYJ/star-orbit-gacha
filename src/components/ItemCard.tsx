@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ItemDef, PullResult } from '../engine/types';
 import { monogram, percent, rarityColor } from '../utils/format';
 
@@ -9,20 +9,41 @@ interface ItemCardProps {
   compact?: boolean;
   badge?: string;
   revealed?: boolean;
+  animDelayMs?: number;
+  noAnim?: boolean;
 }
 
-export function ItemCard({ item, pull, count, compact = false, badge, revealed = true }: ItemCardProps) {
+export function ItemCard({
+  item,
+  pull,
+  count,
+  compact = false,
+  badge,
+  revealed = true,
+  animDelayMs = 0,
+  noAnim = false,
+}: ItemCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
+
+  // 修复：复用组件实例切换不同 imageUrl 时必须重置加载失败标记。
+  useEffect(() => {
+    setImgFailed(false);
+  }, [item.imageUrl]);
+
   const rarity = item.rarity;
   const color = rarityColor(rarity);
   const accent = item.accent || color;
   const stars = '★'.repeat(Math.min(rarity, 6));
   const showImg = Boolean(item.imageUrl) && !imgFailed;
   const gradId = `glow-${item.id.replace(/[^a-zA-Z0-9]/g, '')}`;
+  const fitClass = item.imageFit && item.imageFit !== 'contain' ? `fit-${item.imageFit}` : '';
 
   if (!revealed) {
     return (
-      <div className={`item-card unrevealed ${compact ? 'compact' : ''}`} style={{ ['--rarity-color' as string]: color }}>
+      <div
+        className={`item-card unrevealed ${compact ? 'compact' : ''} ${noAnim ? 'no-anim' : ''}`}
+        style={{ ['--rarity-color' as string]: color }}
+      >
         <div className="card-back-sigil">✦</div>
         <span>点击揭晓</span>
       </div>
@@ -31,8 +52,12 @@ export function ItemCard({ item, pull, count, compact = false, badge, revealed =
 
   return (
     <div
-      className={`item-card rarity-${rarity} ${compact ? 'compact' : ''} ${pull?.isUp ? 'is-up' : ''} ${pull?.isFreeBonus ? 'is-free-bonus' : ''}`}
-      style={{ ['--rarity-color' as string]: color, ['--item-accent' as string]: accent }}
+      className={`item-card rarity-${rarity} ${compact ? 'compact' : ''} ${pull?.isUp ? 'is-up' : ''} ${pull?.isFreeBonus ? 'is-free-bonus' : ''} ${noAnim ? 'no-anim' : ''}`}
+      style={{
+        ['--rarity-color' as string]: color,
+        ['--item-accent' as string]: accent,
+        animationDelay: !noAnim && animDelayMs > 0 ? `${animDelayMs}ms` : undefined,
+      }}
     >
       <div className="item-card-glow" />
       <div className="item-card-topline">
@@ -48,7 +73,7 @@ export function ItemCard({ item, pull, count, compact = false, badge, revealed =
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setImgFailed(true)}
-              className={`item-portrait-img ${item.category === 'weapon' || item.category === 'lightcone' ? 'weapon-img' : ''}`}
+              className={`item-portrait-img ${fitClass} ${item.category === 'weapon' || item.category === 'lightcone' ? 'weapon-img' : ''}`}
             />
           </div>
         ) : (
@@ -61,7 +86,9 @@ export function ItemCard({ item, pull, count, compact = false, badge, revealed =
             </defs>
             <rect width="120" height="130" fill={`url(#${gradId})`} />
             <circle cx="60" cy="58" r="38" fill="none" stroke={accent} strokeOpacity="0.32" strokeWidth="1" />
-            <text x="60" y="69" textAnchor="middle" fontSize="30" fontWeight="700" fill="#f4f7ff">{monogram(item.name)}</text>
+            <text x="60" y="69" textAnchor="middle" fontSize="30" fontWeight="700" fill="#f4f7ff">
+              {monogram(item.name)}
+            </text>
           </svg>
         )}
         {item.limited && <span className="limited-pill">限定</span>}
@@ -85,7 +112,9 @@ export function ItemCard({ item, pull, count, compact = false, badge, revealed =
         )}
         {!compact && pull?.tags.length ? (
           <div className="item-tags">
-            {pull.tags.slice(0, 2).map((tag) => <em key={tag}>{tag}</em>)}
+            {pull.tags.slice(0, 2).map((tag, idx) => (
+              <em key={`${tag}-${idx}`}>{tag}</em>
+            ))}
           </div>
         ) : null}
       </div>

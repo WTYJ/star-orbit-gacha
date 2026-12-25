@@ -169,14 +169,14 @@ export function ResearchView() {
           <div className="arch-node"><small>消费层</small><strong>React UI / Worker / Storage</strong><span>抽卡动画与历史、Web Worker 蒙特卡洛、精确分布曲线、localStorage 与 JSON/CSV 导入导出</span></div>
         </div>
         <div className="code-map-grid">
-          <div><code>src/engine/types.ts</code><span>全部可序列化配置与状态类型（不依赖 React / 游戏名）</span></div>
-          <div><code>src/engine/engine.ts</code><span>状态键、档位概率、applyPull、pullMany、兑换与井结算</span></div>
-          <div><code>src/engine/plugins.ts</code><span>插件注册表与「捕获明光」示例实现</span></div>
-          <div><code>src/engine/analytics.ts</code><span>精确分布曲线与蒙特卡洛纯函数（UI 和 Worker 共用）</span></div>
-          <div><code>src/engine/validation.ts</code><span>JSON Schema 与跨引用校验</span></div>
-          <div><code>src/presets/</code><span>原创实验室与 5 组机制参考卡包，可作为新游戏模板复制</span></div>
-          <div><code>src/workers/</code><span>蒙特卡洛 Web Worker 消息封装</span></div>
-          <div><code>docs/RESEARCH.md / ARCHITECTURE.md</code><span>仓库内的详细调研笔记、字段说明和接入指南</span></div>
+          <div><code>src/engine/types.ts &amp; engine.ts</code><span>纯 TS 逐抽状态机、互斥档位分配、前 N 抽保底、包型单位与事务扣费</span></div>
+          <div><code>src/engine/plugins.ts &amp; src/plugins/gameMechanics.ts</code><span>声明式插件契约（含状态 HUD、解析曲线与作用域重置）及六游戏机制实现</span></div>
+          <div><code>src/engine/analytics.ts &amp; src/workers/</code><span>精确解析曲线、Web Worker 蒙特卡洛、CDF 预算反查与 20 万件稳态采样</span></div>
+          <div><code>src/engine/validation.ts &amp; scripts/validate_packs.mjs</code><span>Zod Schema + 跨表引用/重复 ID/权重键严格校验与 CLI 自检</span></div>
+          <div><code>src/presets/registry.ts &amp; src/presets/games/*.json</code><span>六款正式游戏按需懒加载清单与 JSON 卡包 + 早期原创/参考模板</span></div>
+          <div><code>src/state/GachaStore.tsx &amp; src/storage.ts</code><span>统一状态 Store、URL Hash 路由同步、撤销栈与防丢档本地持久化</span></div>
+          <div><code>src/components/simulator/ &amp; src/styles/</code><span>高内聚拆分组件、零游戏硬编码 HUD 与模块化 CSS 设计体系</span></div>
+          <div><code>docs/RESEARCH.md &amp; ARCHITECTURE.md</code><span>调研出处索引、公式推导与新游戏接入文档</span></div>
         </div>
       </section>
 
@@ -195,7 +195,7 @@ export function ResearchView() {
       </section>
 
       <div className="disclaimer-box">
-        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星等厂商无关联。卡包名称中的游戏名仅用于说明公开规则的机制参考来源；占位角色与美术图形均为本项目原创。抽卡模拟结果不构成抽卡建议或消费建议。
+        本项目是非商业、非官方的机制模拟与学习框架，与米哈游、鹰角网络、库洛、悠星等厂商无关联。六款正式游戏卡包依据 2026-12-24 官方概率公示与公开资料建模，未公开的软保底参数均已显式标注为可关闭假设；早期原创实验室与机制参考模板保留在模板下拉菜单中。抽卡模拟结果不构成消费建议，请理性消费。
       </div>
     </div>
   );
