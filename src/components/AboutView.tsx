@@ -3,7 +3,7 @@ import { GAME_MANIFEST } from '../presets/registry';
 import { useGachaStore } from '../state/GachaStore';
 import { BrandMark } from './BrandMark';
 
-const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.1.0';
+const APP_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.2.0';
 const DATA_VERSION_DATE = '2026-12-25';
 const REPO_URL = 'https://github.com/WTYJ/star-orbit-gacha';
 const RELEASES_URL = `${REPO_URL}/releases`;

@@ -180,7 +180,7 @@ export function SettingsPopover() {
               }}
             >
               <Info size={14} />
-              <span>关于星轨工坊（v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.1.0'}）</span>
+              <span>关于星轨工坊（v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.2.0'}）</span>
             </button>
           </div>
         </div>
