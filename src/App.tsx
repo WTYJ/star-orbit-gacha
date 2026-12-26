@@ -1,15 +1,16 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { BarChart3, History, Info, Power, SlidersHorizontal, Sparkles, Undo2 } from 'lucide-react';
-import { AboutView } from './components/AboutView';
-import { AnalyticsView } from './components/AnalyticsView';
 import { BrandMark } from './components/BrandMark';
 import { GameSwitcherPopover } from './components/chrome/GameSwitcherPopover';
 import { SettingsPopover } from './components/chrome/SettingsPopover';
 import { WalletPopover } from './components/chrome/WalletPopover';
-import { ResearchView } from './components/ResearchView';
 import { SimulatorView } from './components/SimulatorView';
-import { WorkshopView } from './components/WorkshopView';
 import { useGachaStore } from './state/GachaStore';
+
+const AnalyticsView = lazy(() => import('./components/AnalyticsView').then((m) => ({ default: m.AnalyticsView })));
+const WorkshopView = lazy(() => import('./components/WorkshopView').then((m) => ({ default: m.WorkshopView })));
+const ResearchView = lazy(() => import('./components/ResearchView').then((m) => ({ default: m.ResearchView })));
+const AboutView = lazy(() => import('./components/AboutView').then((m) => ({ default: m.AboutView })));
 
 const LOCAL_CONTROL_ENABLED = typeof __GACHA_LOCAL_CONTROL__ !== 'undefined' && __GACHA_LOCAL_CONTROL__;
 
@@ -175,10 +176,21 @@ export function App() {
       <div className="page-container">
         {loadError && <div className="error-banner">卡包加载失败：{loadError}</div>}
         {tab === 'simulator' && <SimulatorView mobilePane={mobileSimPane} />}
-        {tab === 'analytics' && <AnalyticsView />}
-        {tab === 'workshop' && <WorkshopView />}
-        {tab === 'research' && <ResearchView />}
-        {tab === 'about' && <AboutView />}
+        {tab !== 'simulator' && (
+          <Suspense
+            fallback={
+              <div className="loading-shell">
+                <div className="loading-spinner" />
+                <span>正在按需加载视图…</span>
+              </div>
+            }
+          >
+            {tab === 'analytics' && <AnalyticsView />}
+            {tab === 'workshop' && <WorkshopView />}
+            {tab === 'research' && <ResearchView />}
+            {tab === 'about' && <AboutView />}
+          </Suspense>
+        )}
         {isPackLoading && !activePack && (
           <div className="loading-shell">
             <div className="loading-spinner" />

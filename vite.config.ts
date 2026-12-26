@@ -6,6 +6,7 @@ import { createLocalControlPlugin } from './scripts/vite-local-control.mjs';
 const localControl = createLocalControlPlugin();
 
 export default defineConfig({
+  base: './',
   plugins: [react(), localControl.plugin],
   define: {
     __GACHA_LOCAL_CONTROL__: JSON.stringify(localControl.enabled),

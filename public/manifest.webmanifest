@@ -1,0 +1,17 @@
+{
+  "name": "星轨工坊 · 二游抽卡模拟器与概率测算台",
+  "short_name": "星轨工坊",
+  "description": "纯前端、规则与游戏解耦的二游抽卡模拟器、蒙特卡洛概率测算台与可视化规则工坊。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070c15",
+  "theme_color": "#0b101b",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

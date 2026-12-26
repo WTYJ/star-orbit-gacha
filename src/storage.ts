@@ -1,6 +1,5 @@
 import { createInitialState } from './engine/engine';
 import type { BannerPack, DistanceStat, EngineState } from './engine/types';
-import { validateBannerPack } from './engine/validation';
 
 const PREFIX = 'gacha-lab:v1:';
 const CUSTOM_KEY = `${PREFIX}custom-packs`;
@@ -93,13 +92,33 @@ function sanitizePluginsMap(raw: unknown): Record<string, Record<string, unknown
   return out;
 }
 
+/**
+ * 轻量结构守卫：用于本地缓存自定义卡包读取与快速校验，避免将 Zod 校验库打进首屏主包。
+ * 规则工坊编辑保存前仍会执行完整 Zod + 跨表业务校验（validateBannerPack）。
+ */
+export function isStoredBannerPackShape(raw: unknown): raw is BannerPack {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return false;
+  const p = raw as Partial<BannerPack>;
+  return (
+    typeof p.id === 'string' &&
+    p.id.length > 0 &&
+    typeof p.title === 'string' &&
+    typeof p.shortTitle === 'string' &&
+    typeof p.defaultPoolId === 'string' &&
+    Array.isArray(p.currencies) &&
+    p.currencies.length > 0 &&
+    Array.isArray(p.items) &&
+    p.items.length > 0 &&
+    Array.isArray(p.pools) &&
+    p.pools.length > 0 &&
+    p.pools.some((pool) => pool && typeof pool.id === 'string' && pool.id === p.defaultPoolId)
+  );
+}
+
 export function loadCustomPacks(): BannerPack[] {
   const raw = readJson(CUSTOM_KEY);
   if (!Array.isArray(raw)) return [];
-  return raw
-    .map((entry) => validateBannerPack(entry))
-    .filter((result): result is { success: true; data: BannerPack; issues: [] } => result.success && Boolean(result.data))
-    .map((result) => result.data);
+  return raw.filter(isStoredBannerPackShape);
 }
 
 export function saveCustomPacks(packs: BannerPack[]): boolean {

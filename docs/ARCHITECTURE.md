@@ -383,8 +383,9 @@ pullFreeBonus(pack, pool, state, count, currencyId, rng, { recordHistory, minRar
 | `ef-beginner-journey` | 终末地启程寻访满 40 抽自动发自选 6★ 武器；`options: { atPulls: 40, weaponItemIds }` | 目标存 `selections['ef-journey::'+pool.id]` |
 | `zzz-standard-newcomer` | 绝区零常驻首个 S 必为代理人且 ≤50 抽；`options: { agentItemIds, rarity: 5, hardAt: 50 }` | `scope: 'banner'`，`pluginData.firstSDone` |
 
-## 5. 卡包文件与再生成
+## 5. 卡包文件与插件分层
 
-- 六个正式卡包静态存放于 `src/presets/games/{genshin,wuwa,hsr,zzz,arknights,endfield}.json`，由 `src/presets/games/index.ts` 导入并引入 `gameMechanics` 完成注册。
+- 八款正式卡包静态存放于 `src/presets/games/{arknights,genshin,hsr,wuwa,zzz,endfield,nte,silverpalace}.json`，由 `src/presets/registry.ts` 按官方公测时间排序并动态 `import()` 按需加载。
+- 各游戏专属机制插件按游戏拆分为 `src/plugins/games/{arknights,hsr,zzz,endfield,nte,silverpalace}.ts`，由 `src/plugins/gameMechanics.ts` 统一注册。
 - 游戏版本换期后，可按新公示调整对应池的 `itemIds`、`featuredRules[].upItemIds`、`subtitle/notes`；`itemWeights` 用来精确控制非 UP 候选的类别分配。
-- 规则与单测覆盖见 `src/engine/__tests__/game-packs.test.ts` 与 `scripts/validate_packs.mjs`。
+- 规则与单测覆盖见 `src/engine/__tests__/`、`src/storage.test.ts`、`src/utils/chart.test.ts`、`src/components/analytics/analyticsHelpers.test.ts`、`src/state/GachaStore.test.ts` 与 `scripts/validate_packs.mjs`。

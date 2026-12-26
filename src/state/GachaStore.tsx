@@ -29,7 +29,6 @@ import {
 } from '../engine/engine';
 import { SeededRng } from '../engine/rng';
 import type { BannerConfig, BannerPack, EngineState, PullBatchOutcome } from '../engine/types';
-import { validateBannerPack } from '../engine/validation';
 import {
   BUILTIN_IDS,
   BUILTIN_MANIFEST,
@@ -39,6 +38,7 @@ import {
 } from '../presets/registry';
 import {
   clearAllSessions,
+  isStoredBannerPackShape,
   loadCustomPacks,
   loadPrefs,
   loadSession,
@@ -65,8 +65,8 @@ interface ParsedHash {
   poolId?: string;
 }
 
-function parseLocationHash(): ParsedHash {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
+export function parseLocationHash(hash = window.location.hash): ParsedHash {
+  const raw = hash.replace(/^#\/?/, '').trim();
   if (!raw) return {};
   const [tabSeg, packSeg, poolSeg] = raw.split('/').map((s) => decodeURIComponent(s || ''));
   return {
@@ -76,7 +76,7 @@ function parseLocationHash(): ParsedHash {
   };
 }
 
-function formatLocationHash(tab: AppTab, packId: string, poolId?: string): string {
+export function formatLocationHash(tab: AppTab, packId: string, poolId?: string): string {
   if (tab === 'research' || tab === 'about') return `#/${tab}`;
   const base = `#/${tab}/${encodeURIComponent(packId)}`;
   return poolId ? `${base}/${encodeURIComponent(poolId)}` : base;
@@ -617,9 +617,9 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
 
   const saveCustomPack = useCallback(
     (draft: BannerPack, targetTab: AppTab = 'simulator'): { ok: boolean; message: string; packId?: string } => {
-      const validation = validateBannerPack({ ...draft, kind: 'custom' });
-      if (!validation.success || !validation.data) {
-        return { ok: false, message: `配置未通过校验（${validation.issues.length} 处问题），未保存` };
+      const candidate: BannerPack = { ...draft, kind: 'custom' };
+      if (!isStoredBannerPackShape(candidate)) {
+        return { ok: false, message: '配置结构不完整，未保存' };
       }
       const existsCustom = customPacks.some((p) => p.id === draft.id);
       const collidesBuiltin = BUILTIN_IDS.has(draft.id);
@@ -627,7 +627,7 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
         existsCustom && !collidesBuiltin
           ? draft.id
           : `${draft.id.replace(/-custom-[a-z0-9]+$/i, '')}-custom-${Date.now().toString(36)}`;
-      const saved: BannerPack = { ...validation.data, id, kind: 'custom' };
+      const saved: BannerPack = { ...structuredClone(candidate), id, kind: 'custom' };
       const nextCustom =
         existsCustom && !collidesBuiltin
           ? customPacks.map((p) => (p.id === id ? saved : p))
