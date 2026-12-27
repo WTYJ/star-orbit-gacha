@@ -19,15 +19,20 @@ export function createLocalControlPlugin() {
       }
 
       const host = String(req.headers.host || '');
+      const origin = String(req.headers.origin || '');
+      const secFetchSite = String(req.headers['sec-fetch-site'] || '');
+      const controlHeader = String(req.headers['x-gacha-local-control'] || '');
       const remote = String(req.socket?.remoteAddress || '');
       const isLoopbackHost = /^((127\.0\.0\.1)|(localhost))(?::\d+)?$/i.test(host);
       const isLoopbackRemote =
         remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1' || remote === '';
+      const isValidOrigin = !origin || origin === `http://${host}`;
+      const isSameOriginRequest = controlHeader === '1' && isValidOrigin && secFetchSite !== 'cross-site';
 
-      if (!isLoopbackHost || !isLoopbackRemote) {
+      if (!isLoopbackHost || !isLoopbackRemote || !isSameOriginRequest) {
         res.statusCode = 403;
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        res.end(JSON.stringify({ ok: false, message: 'Forbidden: loopback only' }));
+        res.end(JSON.stringify({ ok: false, message: 'Forbidden: same-origin loopback control header required' }));
         return;
       }
 

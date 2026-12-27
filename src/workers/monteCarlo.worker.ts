@@ -9,13 +9,13 @@ import {
 import type { BannerPack } from '../engine/types';
 
 export type MonteCarloWorkerRequest =
-  | { kind?: 'single'; pack: BannerPack; poolId: string; options: MonteCarloOptions }
-  | { kind: 'combo'; pack: BannerPack; options: ComboMonteCarloOptions };
+  | { requestId?: number; kind?: 'single'; pack: BannerPack; poolId: string; options: MonteCarloOptions }
+  | { requestId?: number; kind: 'combo'; pack: BannerPack; options: ComboMonteCarloOptions };
 
 export type MonteCarloWorkerMessage =
-  | { type: 'progress'; ratio: number; completed: number }
-  | { type: 'done'; result: MonteCarloResult }
-  | { type: 'error'; message: string };
+  | { requestId?: number; type: 'progress'; ratio: number; completed: number }
+  | { requestId?: number; type: 'done'; result: MonteCarloResult }
+  | { requestId?: number; type: 'error'; message: string };
 
 const scope = self as unknown as {
   onmessage: ((event: MessageEvent<MonteCarloWorkerRequest>) => void) | null;
@@ -24,9 +24,10 @@ const scope = self as unknown as {
 
 scope.onmessage = (event) => {
   const payload = event.data;
+  const requestId = payload.requestId;
   try {
     const onProgress = (ratio: number, completed: number) => {
-      scope.postMessage({ type: 'progress', ratio, completed });
+      scope.postMessage({ requestId, type: 'progress', ratio, completed });
     };
     const result =
       payload.kind === 'combo'
@@ -36,8 +37,12 @@ scope.onmessage = (event) => {
             if (!pool) throw new Error('未找到要模拟的卡池');
             return runMonteCarlo(payload.pack, pool, payload.options, onProgress);
           })();
-    scope.postMessage({ type: 'done', result });
+    scope.postMessage({ requestId, type: 'done', result });
   } catch (error) {
-    scope.postMessage({ type: 'error', message: error instanceof Error ? error.message : String(error) });
+    scope.postMessage({
+      requestId,
+      type: 'error',
+      message: error instanceof Error ? error.message : String(error),
+    });
   }
 };

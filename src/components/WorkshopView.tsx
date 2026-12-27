@@ -24,6 +24,7 @@ export function WorkshopView() {
 
   const [poolId, setPoolId] = useState(selectedPoolId || pack?.defaultPoolId || '');
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const syncTimer = useRef<number | null>(null);
   const lastPackKey = useRef<string>('');
@@ -40,6 +41,7 @@ export function WorkshopView() {
     setValidation(validateBannerPack(cloned));
     setPoolId(selectedPoolId && cloned.pools.some((p) => p.id === selectedPoolId) ? selectedPoolId : pack.defaultPoolId);
     setFeedback(null);
+    setConfirmDelete(false);
   }, [pack, selectedPoolId, draftObj?.id]);
 
   useEffect(() => {
@@ -259,13 +261,35 @@ export function WorkshopView() {
             <Download size={14} /> 导出
           </button>
           {pack.kind === 'custom' && customPacks.some((p) => p.id === pack.id) && (
-            <button
-              type="button"
-              className="button danger-ghost small"
-              onClick={() => deleteCustomPack(pack.id)}
-            >
-              <Trash2 size={14} /> 删除
-            </button>
+            confirmDelete ? (
+              <div className="inline-actions">
+                <button
+                  type="button"
+                  className="button danger small"
+                  onClick={() => {
+                    setConfirmDelete(false);
+                    deleteCustomPack(pack.id);
+                  }}
+                >
+                  确认删除
+                </button>
+                <button
+                  type="button"
+                  className="button ghost small"
+                  onClick={() => setConfirmDelete(false)}
+                >
+                  取消
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="button danger-ghost small"
+                onClick={() => setConfirmDelete(true)}
+              >
+                <Trash2 size={14} /> 删除
+              </button>
+            )
           )}
           <button
             type="button"

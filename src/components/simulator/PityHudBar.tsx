@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pencil, ShieldCheck, Sliders } from 'lucide-react';
 import { fateKey, guaranteeKey, resolveTierDetails } from '../../engine/engine';
 import type { PluginEditableField, PluginMetricCard } from '../../engine/plugins';
 import type { BannerConfig, EngineState } from '../../engine/types';
+import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { percent, rarityColor } from '../../utils/format';
 
 export function PityHudBar({
@@ -33,23 +34,8 @@ export function PityHudBar({
     setOpen(false);
   }, [pool.id]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    window.addEventListener('mousedown', onPointerDown);
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('mousedown', onPointerDown);
-      window.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+  const close = useCallback(() => setOpen(false), []);
+  useDismissableLayer(wrapRef, open, close);
 
   const tierDetails = useMemo(() => resolveTierDetails(pool, state), [pool, state]);
   const pityDetails = useMemo(

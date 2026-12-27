@@ -1,10 +1,19 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, Info, Sparkles } from 'lucide-react';
 import { carryGroupOf, fateKey, isPoolClosed, selectionKey } from '../../engine/engine';
 import type { PluginControlGroup } from '../../engine/plugins';
 import type { BannerConfig, BannerPack, EngineState, ItemDef } from '../../engine/types';
 import { monogram, rarityColor } from '../../utils/format';
 import { BannerArt } from '../BannerArt';
+
+function hasSharedPityTrack(pool: BannerConfig): boolean {
+  if (pool.pityRules.length > 0) return true;
+  return (pool.plugins || []).some(
+    (p) =>
+      p.enabled !== false &&
+      (p.id === 'sp-non-reset-pity' || p.id === 'nte-board-pity' || p.id === 'nte-arc-research'),
+  );
+}
 
 export function BannerHero({
   pack,
@@ -27,10 +36,19 @@ export function BannerHero({
   onOpenPoolInfo: () => void;
   onOpenPluginConfig: () => void;
 }) {
+  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    setFailedImages(new Set());
+  }, [pool.id]);
+
   const closed = isPoolClosed(state, pool);
+  const poolHasPityTrack = hasSharedPityTrack(pool);
   const sharedPoolCount = useMemo(
-    () => pack.pools.filter((p) => carryGroupOf(p) === carryGroupOf(pool) && pool.pityRules.length > 0).length,
-    [pack.pools, pool],
+    () =>
+      poolHasPityTrack
+        ? pack.pools.filter((p) => carryGroupOf(p) === carryGroupOf(pool) && hasSharedPityTrack(p)).length
+        : 0,
+    [pack.pools, pool, poolHasPityTrack],
   );
 
   const sortedRules = useMemo(
@@ -76,7 +94,7 @@ export function BannerHero({
         <div className="hero-top-row">
           <div className="hero-badges">
             <span className="glass-badge">{pool.tagline || pool.subtitle}</span>
-            {sharedPoolCount > 1 && pool.pityRules.length > 0 && (
+            {sharedPoolCount > 1 && poolHasPityTrack && (
               <span className="glass-badge accent">与同组 {sharedPoolCount - 1} 个池共享保底</span>
             )}
             {closed && <span className="glass-badge danger">卡池已关闭</span>}
@@ -134,7 +152,7 @@ export function BannerHero({
                       )}
                     </div>
                     <div className="feature-media-row">
-                      {item.imageUrl ? (
+                      {item.imageUrl && !failedImages.has(item.id) ? (
                         <div className="feature-portrait">
                           <img
                             src={item.imageUrl}
@@ -142,6 +160,13 @@ export function BannerHero({
                             loading="lazy"
                             referrerPolicy="no-referrer"
                             className={fitClass}
+                            onError={() =>
+                              setFailedImages((prev) => {
+                                const next = new Set(prev);
+                                next.add(item.id);
+                                return next;
+                              })
+                            }
                           />
                         </div>
                       ) : (

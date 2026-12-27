@@ -35,7 +35,10 @@ export function App() {
   const handleShutdownServer = async () => {
     setShuttingDown(true);
     try {
-      const res = await fetch('/__local/shutdown', { method: 'POST' });
+      const res = await fetch('/__local/shutdown', {
+        method: 'POST',
+        headers: { 'X-Gacha-Local-Control': '1' },
+      });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setServerStopped(true);
     } catch {

@@ -20,15 +20,20 @@ import type {
 const MAX_HISTORY = 3000;
 
 interface CachedItemMap {
+  itemsRef: ItemDef[];
   length: number;
-  firstId?: string;
-  lastId?: string;
+  firstRef?: ItemDef;
+  midRef?: ItemDef;
+  lastRef?: ItemDef;
   map: Map<string, ItemDef>;
 }
 
 interface CachedPoolItems {
+  idsRef: string[];
+  packItemsRef: ItemDef[];
   length: number;
   firstId?: string;
+  midId?: string;
   lastId?: string;
   packItemCount: number;
   items: ItemDef[];
@@ -38,37 +43,60 @@ const itemMapCache = new WeakMap<BannerPack, CachedItemMap>();
 const poolItemsCache = new WeakMap<BannerConfig, CachedPoolItems>();
 
 function getItemMap(pack: BannerPack): Map<string, ItemDef> {
-  const len = pack.items.length;
-  const firstId = pack.items[0]?.id;
-  const lastId = pack.items[len - 1]?.id;
+  const items = pack.items;
+  const len = items.length;
+  const firstRef = items[0];
+  const midRef = items[len >> 1];
+  const lastRef = items[len - 1];
   const cached = itemMapCache.get(pack);
-  if (cached && cached.length === len && cached.firstId === firstId && cached.lastId === lastId) {
+  if (
+    cached &&
+    cached.itemsRef === items &&
+    cached.length === len &&
+    cached.firstRef === firstRef &&
+    cached.midRef === midRef &&
+    cached.lastRef === lastRef
+  ) {
     return cached.map;
   }
-  const map = new Map(pack.items.map((item) => [item.id, item]));
-  itemMapCache.set(pack, { length: len, firstId, lastId, map });
+  const map = new Map(items.map((item) => [item.id, item]));
+  itemMapCache.set(pack, { itemsRef: items, length: len, firstRef, midRef, lastRef, map });
   return map;
 }
 
 function getPoolItems(pack: BannerPack, pool: BannerConfig): ItemDef[] {
-  const len = pool.itemIds.length;
-  const firstId = pool.itemIds[0];
-  const lastId = pool.itemIds[len - 1];
+  const ids = pool.itemIds;
+  const len = ids.length;
+  const firstId = ids[0];
+  const midId = ids[len >> 1];
+  const lastId = ids[len - 1];
   const cached = poolItemsCache.get(pool);
   if (
     cached &&
+    cached.idsRef === ids &&
+    cached.packItemsRef === pack.items &&
     cached.length === len &&
     cached.firstId === firstId &&
+    cached.midId === midId &&
     cached.lastId === lastId &&
     cached.packItemCount === pack.items.length
   ) {
     return cached.items;
   }
   const map = getItemMap(pack);
-  const items = pool.itemIds
+  const items = ids
     .map((id) => map.get(id))
     .filter((item): item is ItemDef => Boolean(item));
-  poolItemsCache.set(pool, { length: len, firstId, lastId, packItemCount: pack.items.length, items });
+  poolItemsCache.set(pool, {
+    idsRef: ids,
+    packItemsRef: pack.items,
+    length: len,
+    firstId,
+    midId,
+    lastId,
+    packItemCount: pack.items.length,
+    items,
+  });
   return items;
 }
 

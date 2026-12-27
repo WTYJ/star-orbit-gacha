@@ -627,7 +627,12 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
         existsCustom && !collidesBuiltin
           ? draft.id
           : `${draft.id.replace(/-custom-[a-z0-9]+$/i, '')}-custom-${Date.now().toString(36)}`;
-      const saved: BannerPack = { ...structuredClone(candidate), id, kind: 'custom' };
+      const saved: BannerPack = {
+        ...structuredClone(candidate),
+        id,
+        kind: 'custom',
+        updatedAt: new Date().toISOString().slice(0, 19),
+      };
       const nextCustom =
         existsCustom && !collidesBuiltin
           ? customPacks.map((p) => (p.id === id ? saved : p))
@@ -654,7 +659,6 @@ export function GachaStoreProvider({ children }: { children: ReactNode }) {
 
   const deleteCustomPack = useCallback(
     (packId: string) => {
-      if (!window.confirm('确认删除这个自定义卡包？内置游戏不会受影响。')) return;
       const next = customPacks.filter((p) => p.id !== packId);
       saveCustomPacks(next);
       clearAllSessions([packId]);

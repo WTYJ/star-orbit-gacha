@@ -4,6 +4,7 @@ import type { BannerConfig, BannerPack, EngineState, ItemDef } from '../../engin
 import { useDismissableLayer } from '../../hooks/useDismissableLayer';
 import { downloadText } from '../../storage';
 import { escapeCsv, integer, monogram, percent, rarityColor } from '../../utils/format';
+import { computeGoldTimeline } from './historyHelpers';
 
 export function SimulatorSidebar({
   pack,
@@ -78,75 +79,23 @@ export function SimulatorSidebar({
       .reverse();
   }, [state.history, pool.id, poolOnlyHistory, historyRarity]);
 
-  const timelineData = useMemo(() => {
-    const scopeHistory = state.history.filter(
-      (p) => !p.isFreeBonus && (!poolOnlyHistory || p.poolId === pool.id),
-    );
-    const drops: Array<{
-      seq: number;
-      name: string;
-      interval: number;
-      isUp: boolean;
-      usedGuarantee: boolean;
-      rarity: number;
-      poolName: string;
-    }> = [];
-    let pullsSinceLast = 0;
-    for (const p of scopeHistory) {
-      pullsSinceLast += 1;
-      if (p.rarity === topRarityNum) {
-        drops.push({
-          seq: p.seq,
-          name: p.name,
-          interval: pullsSinceLast,
-          isUp: p.isUp,
-          usedGuarantee: p.usedGuarantee,
-          rarity: p.rarity,
-          poolName: pack.pools.find((pl) => pl.id === p.poolId)?.name || p.poolId,
-        });
-        pullsSinceLast = 0;
-      }
-    }
-    const avg = drops.length ? drops.reduce((s, d) => s + d.interval, 0) / drops.length : 0;
-    const nonGuar = drops.filter((d) => !d.usedGuarantee);
-    const nonGuarWinRate = nonGuar.length ? nonGuar.filter((d) => d.isUp).length / nonGuar.length : 0;
-    return {
-      drops: drops.reverse().slice(0, 80),
-      total: drops.length,
-      avg,
-      nonGuarCount: nonGuar.length,
-      nonGuarWinRate,
-    };
-  }, [state.history, poolOnlyHistory, pool.id, topRarityNum, pack.pools]);
+  const timelineData = useMemo(
+    () => computeGoldTimeline(pack, pool, state.history, topRarityNum, poolOnlyHistory),
+    [pack, pool, state.history, topRarityNum, poolOnlyHistory],
+  );
 
   const currentPoolSummary = useMemo(() => {
-    const poolHistory = state.history.filter((p) => !p.isFreeBonus && p.poolId === pool.id);
-    let since = 0;
-    let totalGold = 0;
-    let sumInterval = 0;
-    let nonGuar = 0;
-    let nonGuarUp = 0;
-    for (const p of poolHistory) {
-      since += 1;
-      if (p.rarity === topRarityNum) {
-        totalGold += 1;
-        sumInterval += since;
-        since = 0;
-        if (!p.usedGuarantee) {
-          nonGuar += 1;
-          if (p.isUp) nonGuarUp += 1;
-        }
-      }
-    }
+    const poolPullsCount = state.history.filter((p) => !p.isFreeBonus && p.poolId === pool.id).length;
+    const poolTimeline = computeGoldTimeline(pack, pool, state.history, topRarityNum, true);
     return {
-      pulls: poolHistory.length,
-      totalGold,
-      avg: totalGold > 0 ? sumInterval / totalGold : 0,
-      nonGuarWinRate: nonGuar > 0 ? nonGuarUp / nonGuar : null,
+      pulls: poolPullsCount,
+      totalGold: poolTimeline.total,
+      avg: poolTimeline.avg,
+      nonGuarWinRate: poolTimeline.nonGuarCount > 0 ? poolTimeline.nonGuarWinRate : null,
       hasGuaranteeChain: pool.featuredRules.some((r) => r.rarity === topRarityNum && r.guaranteeEnabled),
       uniqueOwned: pool.itemIds.filter((id) => (state.owned[id] || 0) > 0).length,
     };
-  }, [state.history, state.owned, pool.id, pool.itemIds, pool.featuredRules, topRarityNum]);
+  }, [pack, pool, state.history, state.owned, topRarityNum]);
 
   const filteredCodex = useMemo(() => {
     const q = codexQuery.trim().toLowerCase();

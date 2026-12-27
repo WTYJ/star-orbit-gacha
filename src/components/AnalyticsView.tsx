@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, BarChart3, CheckCircle2, Pencil, TrendingUp } from 'lucide-react';
 import {
   computeTierCurve,
@@ -187,6 +187,9 @@ export function AnalyticsView() {
 
   const { running, progress, result, error, run, runCombo } = useMonteCarlo();
 
+  const latestStateRef = useRef(state);
+  latestStateRef.current = state;
+
   const stateFingerprint = useMemo(() => {
     if (!state || !useCurrentState) return 'fresh';
     return JSON.stringify({
@@ -204,6 +207,7 @@ export function AnalyticsView() {
   useEffect(() => {
     if (!pack || !activePlan) return;
     const timer = window.setTimeout(() => {
+      const snapshot = useCurrentState && latestStateRef.current ? structuredClone(latestStateRef.current) : undefined;
       if (activePlan.kind === 'combo') {
         runCombo(
           pack,
@@ -212,7 +216,7 @@ export function AnalyticsView() {
             trials,
             maxPulls: activePlan.maxPulls,
             seed: seed || 'planner-2026',
-            initialState: useCurrentState && state ? structuredClone(state) : undefined,
+            initialState: snapshot,
             autoSpark,
             autoMilestones,
             autoUseFreePulls,
@@ -228,7 +232,7 @@ export function AnalyticsView() {
             trials,
             maxPulls: activePlan.maxPulls,
             seed: seed || 'planner-2026',
-            initialState: useCurrentState && state ? structuredClone(state) : undefined,
+            initialState: snapshot,
             autoSpark,
             autoMilestones,
             autoUseFreePulls,
@@ -239,9 +243,8 @@ export function AnalyticsView() {
       }
     }, 180);
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    pack?.id,
+    pack,
     activePlan,
     trials,
     seed,

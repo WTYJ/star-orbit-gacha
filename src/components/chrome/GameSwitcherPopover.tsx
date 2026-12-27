@@ -12,8 +12,12 @@ export function GameSwitcherPopover() {
     deleteCustomPack,
   } = useGachaStore();
   const [open, setOpen] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    setOpen(false);
+    setConfirmDeleteId(null);
+  }, []);
   useDismissableLayer(wrapRef, open, close);
 
   const activeEntry = packManifest.find((p) => p.id === activePackId);
@@ -119,17 +123,43 @@ export function GameSwitcherPopover() {
                       <strong>{cp.shortTitle}</strong>
                       <small>{cp.poolCount} 池</small>
                     </button>
-                    <button
-                      type="button"
-                      className="icon-button small"
-                      title="删除自定义规则"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        deleteCustomPack(cp.id);
-                      }}
-                    >
-                      <Trash2 size={12} />
-                    </button>
+                    {confirmDeleteId === cp.id ? (
+                      <div className="inline-actions">
+                        <button
+                          type="button"
+                          className="button danger tiny"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setConfirmDeleteId(null);
+                            deleteCustomPack(cp.id);
+                          }}
+                        >
+                          确认
+                        </button>
+                        <button
+                          type="button"
+                          className="button ghost tiny"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setConfirmDeleteId(null);
+                          }}
+                        >
+                          取消
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="icon-button small"
+                        title="删除自定义规则"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setConfirmDeleteId(cp.id);
+                        }}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>
